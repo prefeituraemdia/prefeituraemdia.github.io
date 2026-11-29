@@ -361,6 +361,22 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
 .chip{font-weight:600}
 #tip{background:#111A2C;border-color:var(--borda-2);box-shadow:0 12px 30px rgba(0,0,0,.5)}
 /* barras horizontais */
+.cobertura{margin:4px 0 18px}
+.cobertura h3{margin:14px 0 6px}
+.cob-escala{display:flex;justify-content:space-between;font-size:12px;color:var(--texto-3);font-family:var(--f-num);
+  margin:0 0 4px;padding-left:calc(min(190px,34%) + 16px)}
+.coberturas{display:grid;gap:4px}
+.cob{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);grid-template-areas:"nome trilho" "nome valor";column-gap:10px;
+  align-items:center;border-radius:8px;padding:4px 6px;font-size:14px}
+.cob:hover,.cob:focus-visible{background:rgba(255,255,255,.04)}
+.cob .nome{grid-area:nome;overflow:hidden;text-overflow:ellipsis}
+.cob .trilho{grid-area:trilho;height:10px;border-radius:99px;background:repeating-linear-gradient(135deg,rgba(148,163,184,.10) 0 6px,rgba(148,163,184,.22) 6px 12px);overflow:hidden}
+.cob .barra{display:block;height:100%;background:var(--ok-pt);border-radius:99px}
+.cob .valor{grid-area:valor;font-size:12.5px;color:var(--texto-3)}
+.cob.parado .nome{color:#fff;font-weight:700}
+.cob.parado .barra{background:var(--at-pt)}
+.cob.parado .valor{color:var(--at-tx)}
+@media (max-width:560px){.cob{grid-template-columns:1fr;grid-template-areas:"nome" "trilho" "valor";row-gap:4px}.cob-escala{padding-left:6px}}
 .hbarras{display:grid;gap:6px;margin:8px 0}
 .hb{display:grid;grid-template-columns:minmax(110px,190px) 1fr auto;gap:10px;align-items:center;border-radius:8px;padding:3px 6px;font-size:14px}
 .hb:hover,.hb:focus-visible{background:rgba(255,255,255,.04)}
@@ -470,11 +486,11 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
   <section class="arrecadometro" aria-label="Arrecadômetro">
   <div class="arrec-grade"><div class="arrec" data-arrec data-meta="205213565.62" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Placas">
       <div class="arrec-cab"><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span><span class="arrec-muni">Prefeitura de Placas</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>187.067.855,43</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.158%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>187.074.127,12</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.161%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 205,2 mi</b></span>
         <span data-pct class="num">91,2% do ano</span>
-        <span>cerca de <b class="num">R$ 6,51</b> por segundo, <b class="num">R$ 562 mil</b> por dia</span></p>
+        <span>cerca de <b class="num">R$ 6,51</b> por segundo, <b class="num">R$ 23 mil</b> por hora e <b class="num">R$ 562 mil</b> por dia</span></p>
       <p class="arrec-fonte">Fonte: LOA, Lei nº 369/2025, de 02/12/2025 (R$ 205,2 mi).<br>Arrecadação efetiva declarada até 31/08/2026: <b class="num">R$ 138,0 mi</b>. Esse valor chega com atraso: depende de a contabilidade da Prefeitura registrar as receitas e enviar o RREO ao SICONFI, e o último RREO de 2026 entregue por Placas é o do 4º bimestre.</p>
       <a class="arrec-link" href="arrecadometro-placas.html">Ver para onde vai o orçamento, área por área<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div></div>
