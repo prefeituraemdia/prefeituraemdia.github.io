@@ -160,9 +160,6 @@ main.conteudo{max-width:none;margin:0;padding:0}
   background-size:auto,auto,44px 44px,44px 44px}
 .hero::before{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hero .dentro{position:relative;z-index:1}
-.hero-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
-.hero-grade>*{min-width:0}
-@media (max-width:980px){.hero-grade{grid-template-columns:minmax(0,1fr);gap:44px}}
 .selo-topo{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--acento-2);background:rgba(16,185,129,.08);
   border:1px solid rgba(16,185,129,.35);border-radius:999px;padding:6px 14px 6px 12px;margin:0 0 22px}
 .selo-topo i{width:7px;height:7px;border-radius:50%;background:var(--ok-pt);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
@@ -181,43 +178,34 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .hero-mun h1{font-size:clamp(38px,5.6vw,62px)}
 .etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
 .etiquetas li{background:rgba(255,255,255,.04);border:1px solid var(--borda);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--texto-2);font-weight:500}
-/* vitrine: tela do painel com cartões flutuantes */
-.vitrine{position:relative;padding:0}
-.janela{background:var(--card);border:1px solid var(--borda-2);border-radius:18px;overflow:hidden;
-  box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(16,185,129,.08),0 0 80px rgba(16,185,129,.14)}
-.janela-cab{display:flex;align-items:center;gap:7px;padding:11px 14px;background:var(--card-2);border-bottom:1px solid var(--borda)}
-.janela-cab i{width:10px;height:10px;border-radius:50%;background:#2B3447}
-.janela-cab span{margin-left:10px;font-family:var(--f-num);font-size:12px;color:var(--texto-3);background:rgba(255,255,255,.04);border-radius:7px;padding:3px 10px;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.janela-corpo{padding:18px 18px 10px}
-.j-tit{margin:0 0 12px;font-weight:800;font-size:17px;color:#fff;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
-.j-tit small{font-size:12px;color:var(--texto-3);font-weight:600}
-.j-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
-.j-kpis div{background:var(--card-2);border:1px solid var(--borda);border-radius:11px;padding:10px 12px;display:grid;gap:2px;min-width:0}
-.j-nota{margin:-6px 0 12px;font-size:11.5px;line-height:1.45;color:var(--texto-3)}
-.j-kpis span{font-size:11.5px;color:var(--texto-3);font-weight:600}
-.j-kpis b{font-family:var(--f-num);font-size:clamp(15px,1.7vw,19px);color:#fff;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
-.j-sub{margin:0;font-size:12.5px;font-weight:700;color:var(--texto-2)}
-.totais-vitrine{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
-.flutua{position:relative;background:rgba(14,21,36,.92);border:1px solid var(--borda-2);border-radius:14px;padding:12px 16px;display:grid;gap:2px;
-  box-shadow:0 20px 50px rgba(0,0,0,.5);backdrop-filter:blur(8px);min-width:0}
-.flutua span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
-.flutua b{font-family:var(--f-num);font-size:30px;font-weight:600;color:#fff;letter-spacing:-.03em;line-height:1.1}
-.flutua small{font-size:12px;color:var(--texto-2)}
-.flutua.f1 b{color:var(--di-tx)} .flutua.f2 b{color:var(--at-tx)}
-.legenda-vitrine{margin:14px 0 0;font-size:12.5px;color:var(--texto-3);max-width:62ch}
-@media (max-width:420px){.totais-vitrine{grid-template-columns:1fr}}
-@media (max-width:560px){.j-kpis{grid-template-columns:1fr 1fr}.j-kpis div:last-child{grid-column:1 / -1}}
-/* destaques por município (número grande) */
-.destaques{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:8px 0 0}
-.dq{display:grid;gap:8px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--borda);border-radius:18px;
-  padding:22px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
-.dq:hover{border-color:rgba(16,185,129,.55);transform:translateY(-2px)}
-.dq .eb{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-3);display:flex;justify-content:space-between;gap:8px}
-.dq .eb span:last-child{color:var(--acento-2)}
-.dq .grande-num{font-family:var(--f-num);font-weight:600;font-size:clamp(32px,4vw,42px);letter-spacing:-.04em;color:#fff;line-height:1.05}
-.dq p{margin:0;font-size:14px;color:var(--texto-2)}
-.dq .pontos{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.intro{max-width:860px;margin:40px 0 0}
+.intro h1{font-size:clamp(32px,4.8vw,54px);margin:0 0 14px}
+.intro .lead{margin:0 0 6px}
+/* "O que você quer saber?": atalhos diretos para as abas de cada município */
+.explorar{margin:30px 0 0}
+.exp-cab{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:0 0 16px}
+.exp-cab h2{margin:0;font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.03em;color:#fff}
+.exp-sel{display:none}
+.js .exp-sel{display:inline-flex}
+.exp-grupo+.exp-grupo{margin-top:22px}
+.exp-grupo[hidden]{display:none}
+.exp-grupo h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
+.js .exp-grupo h3{display:none}
+.perguntas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.pergunta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;height:100%;box-sizing:border-box;
+  background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:15px 16px;text-decoration:none;color:inherit;
+  transition:border-color .15s,transform .15s,background .15s}
+.pergunta:hover{border-color:rgba(16,185,129,.6);background:var(--card-2);transform:translateY(-2px)}
+.pergunta .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(16,185,129,.12);color:#6EE7B7}
+.pergunta .tx{display:grid;gap:3px;min-width:0}
+.pergunta b{font-size:15.5px;font-weight:700;color:#fff;line-height:1.3}
+.pergunta small{font-size:13px;color:var(--texto-3);line-height:1.35}
+.pergunta .carimbo{justify-self:start;margin-top:3px}
+.pergunta .vai{color:var(--texto-3)}
+.pergunta:hover .vai{color:var(--acento-2)}
+@media (prefers-reduced-motion:reduce){.pergunta:hover{transform:none}}
+[data-abas]{scroll-margin-top:84px}
+.painel-aba [id]{scroll-margin-top:150px}
 /* públicos */
 .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:900px){.publicos{grid-template-columns:1fr}}
@@ -266,7 +254,7 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .cidades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media (max-width:900px){.cidades{grid-template-columns:1fr}}
 .cidade{background:var(--card);border:1px solid var(--borda);border-radius:20px;display:flex;flex-direction:column;min-width:0;overflow:hidden;box-shadow:var(--sombra)}
-.cidade[hidden],.dq[hidden]{display:none}
+.cidade[hidden]{display:none}
 .cab-cidade{padding:22px 22px 18px;border-bottom:1px solid var(--borda);display:grid;gap:10px;
   background:radial-gradient(420px 160px at 0% 0%,rgba(16,185,129,.16),transparent 70%),var(--card-2)}
 .cab-cidade h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.035em;display:flex;align-items:center;gap:10px;line-height:1.1;color:#fff}
@@ -435,7 +423,7 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
 .metodo dd{margin:0 0 4px;color:var(--texto-2);font-weight:400}
 .metodo table{border-collapse:collapse;width:100%;font-size:15px}
 .metodo th,.metodo td{text-align:left;border-bottom:1px solid var(--borda);padding:9px 8px 9px 0;vertical-align:top}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.dq:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .topo nav{margin:0;font-size:inherit}
 /* arrecadômetro: receita prevista no orçamento distribuída por igual ao longo do ano */
 .arrecadometro{margin:0 0 36px}
@@ -482,8 +470,8 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
   <section class="arrecadometro" aria-label="Arrecadômetro">
   <div class="arrec-grade"><div class="arrec" data-arrec data-meta="285193707.60" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Rurópolis">
       <div class="arrec-cab"><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span><span class="arrec-muni">Prefeitura de Rurópolis</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>259.968.728,32</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.155%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>259.975.869,88</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.158%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 285,2 mi</b></span>
         <span data-pct class="num">91,2% do ano</span>
         <span>cerca de <b class="num">R$ 9,04</b> por segundo, <b class="num">R$ 781 mil</b> por dia</span></p>
@@ -491,8 +479,8 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
       <a class="arrec-link" href="arrecadometro-ruropolis.html">Ver para onde vai o orçamento, área por área<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div><div class="arrec" data-arrec data-meta="205213565.62" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Placas">
       <div class="arrec-cab"><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span><span class="arrec-muni">Prefeitura de Placas</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>187.062.716,56</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.155%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>187.067.855,33</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.158%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 205,2 mi</b></span>
         <span data-pct class="num">91,2% do ano</span>
         <span>cerca de <b class="num">R$ 6,51</b> por segundo, <b class="num">R$ 562 mil</b> por dia</span></p>
@@ -501,49 +489,16 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
     </div></div>
   <p class="arrec-nota">Estimativa: o orçamento do ano (lei orçamentária mais os créditos adicionais aprovados por lei com recurso novo) distribuído por igual entre 1º de janeiro e 31 de dezembro, no horário de Brasília. Não é a arrecadação efetiva, que entra em ritmo diferente ao longo dos meses.</p>
 </section>
-  <div class="hero-grade">
-    <div>
-      <p class="selo-topo"><i aria-hidden="true"></i>Base atualizada · última coleta em <span class="num">29/11/2026</span></p>
-      <h1>A sua prefeitura está <span class="destaque">em dia</span>?</h1>
-      <p class="lead">Um observatório independente que acompanha, com dados oficiais, a educação, a previdência, os relatórios fiscais e o orçamento
-      dos municípios. O mesmo número, conferido em cada fonte oficial, com a data da coleta.</p>
-      <div class="acoes"><a class="btn btn-1" href="#municipios">Ver a situação dos municípios<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <a class="btn btn-2" href="#como-funciona">Como funciona</a></div>
-    </div>
-    <div>
-  <div class="vitrine">
-    <div class="janela" role="group" aria-label="Exemplo do painel de Rurópolis">
-      <div class="janela-cab"><i></i><i></i><i></i><span>prefeituraemdia.com.br/ruropolis.html</span></div>
-      <div class="janela-corpo">
-        <p class="j-tit">Rurópolis · PA <small>situação em 29/11/2026</small></p>
-        <div class="j-kpis"><div><span>Orçamento 2026</span><b>R$ 285,2 mi</b></div><div><span>Comprometido até 30/04</span><b>35,1%</b></div><div><span>Relatórios não entregues</span><b>9</b></div></div>
-        <p class="j-nota">Orçamento: LOA mais Lei nº 511/2026 e Lei nº 523/2026. A suplementação da Lei nº 523/2026 (R$ 68,9 mi) ainda não foi lançada nos relatórios contábeis: o último RREO entregue pela Prefeitura (até 30/04/2026) registra R$ 212,3 mi.</p>
-        <p class="j-sub" id="vit-ent">Relatórios fiscais por ano e situação da entrega</p>
-        <svg viewBox="0 0 440 260" role="img" aria-labelledby="vit-ent" class="chart"><desc>Relatórios fiscais de Rurópolis por ano e situação da entrega. 2021: no prazo 8, com atraso 11, não entregue 0, retificado ou prazo aberto 0; 2022: no prazo 11, com atraso 8, não entregue 0, retificado ou prazo aberto 0; 2023: no prazo 10, com atraso 8, não entregue 0, retificado ou prazo aberto 1; 2024: no prazo 9, com atraso 9, não entregue 0, retificado ou prazo aberto 1; 2025: no prazo 0, com atraso 15, não entregue 2, retificado ou prazo aberto 2; 2026: no prazo 0, com atraso 5, não entregue 7, retificado ou prazo aberto 2</desc><line x1="32" x2="432" y1="228.0" y2="228.0" class="grid"/><text x="24" y="232.0" class="tick" text-anchor="end">0</text><line x1="32" x2="432" y1="176.5" y2="176.5" class="grid"/><text x="24" y="180.5" class="tick" text-anchor="end">5</text><line x1="32" x2="432" y1="125.0" y2="125.0" class="grid"/><text x="24" y="129.0" class="tick" text-anchor="end">10</text><line x1="32" x2="432" y1="73.5" y2="73.5" class="grid"/><text x="24" y="77.5" class="tick" text-anchor="end">15</text><line x1="32" x2="432" y1="22.0" y2="22.0" class="grid"/><text x="24" y="26.0" class="tick" text-anchor="end">20</text><text x="65.3" y="248" class="tick" text-anchor="middle">2021</text><rect x="43.3" y="146.6" width="44.0" height="81.4" style="fill:var(--good)"/><rect x="42.3" y="145.6" width="46.0" height="82.4" class="alvo-r" tabindex="0" data-tip="2021: no prazo|8 de 19 relatórios"/><path d="M43.3,144.6 L43.3,36.3 Q43.3,32.3 47.3,32.3 L83.3,32.3 Q87.3,32.3 87.3,36.3 L87.3,144.6 Z" class="barra" style="fill:var(--warning)"/><rect x="42.3" y="32.3" width="46.0" height="113.3" class="alvo-r" tabindex="0" data-tip="2021: com atraso|11 de 19 relatórios"/><text x="65.3" y="26.3" class="rotulo-barra" text-anchor="middle">19</text><text x="132.0" y="248" class="tick" text-anchor="middle">2022</text><rect x="110.0" y="115.7" width="44.0" height="112.3" style="fill:var(--good)"/><rect x="109.0" y="114.7" width="46.0" height="113.3" class="alvo-r" tabindex="0" data-tip="2022: no prazo|11 de 19 relatórios"/><path d="M110.0,113.7 L110.0,36.3 Q110.0,32.3 114.0,32.3 L150.0,32.3 Q154.0,32.3 154.0,36.3 L154.0,113.7 Z" class="barra" style="fill:var(--warning)"/><rect x="109.0" y="32.3" width="46.0" height="82.4" class="alvo-r" tabindex="0" data-tip="2022: com atraso|8 de 19 relatórios"/><text x="132.0" y="26.3" class="rotulo-barra" text-anchor="middle">19</text><text x="198.7" y="248" class="tick" text-anchor="middle">2023</text><rect x="176.7" y="126.0" width="44.0" height="102.0" style="fill:var(--good)"/><rect x="175.7" y="125.0" width="46.0" height="103.0" class="alvo-r" tabindex="0" data-tip="2023: no prazo|10 de 19 relatórios"/><rect x="176.7" y="43.6" width="44.0" height="80.4" style="fill:var(--warning)"/><rect x="175.7" y="42.6" width="46.0" height="82.4" class="alvo-r" tabindex="0" data-tip="2023: com atraso|8 de 19 relatórios"/><path d="M176.7,41.6 L176.7,36.3 Q176.7,32.3 180.7,32.3 L216.7,32.3 Q220.7,32.3 220.7,36.3 L220.7,41.6 Z" class="barra" style="fill:var(--in-pt)"/><rect x="175.7" y="32.3" width="46.0" height="10.3" class="alvo-r" tabindex="0" data-tip="2023: retificado ou prazo aberto|1 de 19 relatórios"/><text x="198.7" y="26.3" class="rotulo-barra" text-anchor="middle">19</text><text x="265.3" y="248" class="tick" text-anchor="middle">2024</text><rect x="243.3" y="136.3" width="44.0" height="91.7" style="fill:var(--good)"/><rect x="242.3" y="135.3" width="46.0" height="92.7" class="alvo-r" tabindex="0" data-tip="2024: no prazo|9 de 19 relatórios"/><rect x="243.3" y="43.6" width="44.0" height="90.7" style="fill:var(--warning)"/><rect x="242.3" y="42.6" width="46.0" height="92.7" class="alvo-r" tabindex="0" data-tip="2024: com atraso|9 de 19 relatórios"/><path d="M243.3,41.6 L243.3,36.3 Q243.3,32.3 247.3,32.3 L283.3,32.3 Q287.3,32.3 287.3,36.3 L287.3,41.6 Z" class="barra" style="fill:var(--in-pt)"/><rect x="242.3" y="32.3" width="46.0" height="10.3" class="alvo-r" tabindex="0" data-tip="2024: retificado ou prazo aberto|1 de 19 relatórios"/><text x="265.3" y="26.3" class="rotulo-barra" text-anchor="middle">19</text><text x="332.0" y="248" class="tick" text-anchor="middle">2025</text><rect x="310.0" y="74.5" width="44.0" height="153.5" style="fill:var(--warning)"/><rect x="309.0" y="73.5" width="46.0" height="154.5" class="alvo-r" tabindex="0" data-tip="2025: com atraso|15 de 19 relatórios"/><rect x="310.0" y="53.9" width="44.0" height="18.6" style="fill:var(--critical)"/><rect x="309.0" y="52.9" width="46.0" height="20.6" class="alvo-r" tabindex="0" data-tip="2025: não entregue|2 de 19 relatórios"/><path d="M310.0,51.9 L310.0,36.3 Q310.0,32.3 314.0,32.3 L350.0,32.3 Q354.0,32.3 354.0,36.3 L354.0,51.9 Z" class="barra" style="fill:var(--in-pt)"/><rect x="309.0" y="32.3" width="46.0" height="20.6" class="alvo-r" tabindex="0" data-tip="2025: retificado ou prazo aberto|2 de 19 relatórios"/><text x="332.0" y="26.3" class="rotulo-barra" text-anchor="middle">19</text><text x="398.7" y="248" class="tick" text-anchor="middle">2026</text><rect x="376.7" y="177.5" width="44.0" height="50.5" style="fill:var(--warning)"/><rect x="375.7" y="176.5" width="46.0" height="51.5" class="alvo-r" tabindex="0" data-tip="2026: com atraso|5 de 14 relatórios"/><rect x="376.7" y="105.4" width="44.0" height="70.1" style="fill:var(--critical)"/><rect x="375.7" y="104.4" width="46.0" height="72.1" class="alvo-r" tabindex="0" data-tip="2026: não entregue|7 de 14 relatórios"/><path d="M376.7,103.4 L376.7,87.8 Q376.7,83.8 380.7,83.8 L416.7,83.8 Q420.7,83.8 420.7,87.8 L420.7,103.4 Z" class="barra" style="fill:var(--in-pt)"/><rect x="375.7" y="83.8" width="46.0" height="20.6" class="alvo-r" tabindex="0" data-tip="2026: retificado ou prazo aberto|2 de 14 relatórios"/><text x="398.7" y="77.8" class="rotulo-barra" text-anchor="middle">14</text><line x1="32" x2="432" y1="228.0" y2="228.0" class="base"/></svg>
-        <div class="legenda-status"><span><i style="background:var(--good)"></i>no prazo</span><span><i style="background:var(--warning)"></i>com atraso</span><span><i style="background:var(--critical)"></i>não entregue</span><span><i style="background:var(--in-pt)"></i>retificado ou prazo aberto</span></div>
-      </div>
-    </div>
-    <div class="totais-vitrine">
-      <div class="flutua f1"><span>Divergências entre fontes</span><b>25</b><small>indicadores, 2021 a 2025</small></div>
-      <div class="flutua f2"><span>Relatórios conferidos</span><b>202</b><small>com prazo vencido, desde 2021</small></div>
-    </div>
+  <div class="intro">
+    <p class="selo-topo"><i aria-hidden="true"></i>Base atualizada · última coleta em <span class="num">29/11/2026</span></p>
+    <h1>A sua prefeitura está <span class="destaque">em dia</span>?</h1>
+    <p class="lead">Para onde vai o dinheiro da sua cidade, com dados oficiais, fonte e data da coleta. Escolha uma pergunta e vá direto à resposta.</p>
   </div>
-  <p class="legenda-vitrine">Dados reais de Rurópolis: RREO do 2º bimestre de 2026 e extrato de entregas do SICONFI e do SIOPE. Totais dos cartões: 2 municípios,
-  conferência automática entre SIOPE, SICONFI e relatórios das Prefeituras. Coleta em 29/11/2026.</p></div>
-  </div>
-  <div style="margin-top:44px"><div class="destaques"><a class="dq" href="ruropolis.html" data-muni="ruropolis">
-      <span class="eb"><span>Rurópolis · PA</span><span>RPPS</span></span>
-      <span class="grande-num">R$ 285,2 mi</span>
-      <p>previstos com as suplementações para 2026 · 35,1% comprometido até 30/04 · 9 relatórios não entregues</p>
-      <div class="pontos"><div class="placar" aria-label="Resumo dos quatro pilares"><span class="selo pend"><i aria-hidden="true"></i>2 pendências</span><span class="selo diverg"><i aria-hidden="true"></i>1 divergência</span><span class="selo atencao"><i aria-hidden="true"></i>1 atenção</span></div></div>
-      <p style="font-size:12px;color:var(--texto-3)">LOA mais Lei nº 511/2026 e Lei nº 523/2026. A suplementação da Lei nº 523/2026 (R$ 68,9 mi) ainda não foi lançada nos relatórios contábeis: o último RREO entregue pela Prefeitura (até 30/04/2026) registra R$ 212,3 mi. Fontes: leis orçamentárias publicadas e RREO do 2º bimestre (SICONFI). Coleta em 24/11/2026.</p>
-    </a><a class="dq" href="placas.html" data-muni="placas">
-      <span class="eb"><span>Placas · PA</span><span>INSS</span></span>
-      <span class="grande-num">R$ 205,2 mi</span>
-      <p>aprovados para 2026 · 68,6% comprometido até 31/08 · 0 relatórios não entregues</p>
-      <div class="pontos"><div class="placar" aria-label="Resumo dos quatro pilares"><span class="selo diverg"><i aria-hidden="true"></i>1 divergência</span><span class="selo atencao"><i aria-hidden="true"></i>3 atenções</span></div></div>
-      <p style="font-size:12px;color:var(--texto-3)">LOA. Último RREO entregue: até 31/08/2026. Fontes: leis orçamentárias publicadas e RREO do 4º bimestre (SICONFI). Coleta em 24/11/2026.</p>
-    </a></div></div>
+  <section class="explorar" id="explorar" aria-labelledby="t-explorar">
+  <div class="exp-cab"><h2 id="t-explorar">O que você quer saber?</h2>
+    <div class="segmentado exp-sel" role="group" aria-label="Escolha o município"><button type="button" data-exp="ruropolis" aria-pressed="true">Rurópolis</button><button type="button" data-exp="placas" aria-pressed="false">Placas</button></div></div>
+  <div class="exp-grupo" data-exp-grupo="ruropolis"><h3>Rurópolis</h3><ul class="perguntas"><li><a class="pergunta" href="ruropolis.html#aba-orcamento"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span class="tx"><b>Quanto a prefeitura tem para gastar?</b><small>Orçamento do ano, receitas e despesas</small><span class="selo atencao"><i aria-hidden="true"></i>Atenção</span></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="ruropolis.html#aba-despesas"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></span><span class="tx"><b>Com o que o dinheiro é gasto?</b><small>Tipo de gasto, pagamentos e restos a pagar</small></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="ruropolis.html#fornecedores"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><span class="tx"><b>Quais empresas mais recebem?</b><small>Ranking dos fornecedores por secretaria</small></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="ruropolis.html#aba-pessoal"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="tx"><b>Quanto custa a folha de pagamento?</b><small>Servidores, comissionados e temporários</small></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="ruropolis.html#aba-diarias"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="tx"><b>Quem recebeu diárias?</b><small>Diárias por área e por pessoa</small></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="ruropolis.html#aba-educacao"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="tx"><b>A educação recebe o mínimo da lei?</b><small>25% no ensino e 70% do FUNDEB</small><span class="selo diverg"><i aria-hidden="true"></i>Fontes divergem</span></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="ruropolis.html#aba-previdencia"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tx"><b>A previdência dos servidores está em dia?</b><small>Certificado, repasses e benefícios</small><span class="selo pend"><i aria-hidden="true"></i>Pendência</span></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="ruropolis.html#aba-relatorios"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="tx"><b>A prefeitura presta contas no prazo?</b><small>Relatórios fiscais entregues por ano</small><span class="selo pend"><i aria-hidden="true"></i>Pendência</span></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="ruropolis.html#aba-atencao"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span class="tx"><b>O que merece atenção?</b><small>Pendências e divergências entre fontes</small></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li></ul></div><div class="exp-grupo" data-exp-grupo="placas"><h3>Placas</h3><ul class="perguntas"><li><a class="pergunta" href="placas.html#aba-orcamento"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span class="tx"><b>Quanto a prefeitura tem para gastar?</b><small>Orçamento do ano, receitas e despesas</small><span class="selo atencao"><i aria-hidden="true"></i>Atenção</span></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="placas.html#aba-despesas"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></span><span class="tx"><b>Com o que o dinheiro é gasto?</b><small>Tipo de gasto, pagamentos e restos a pagar</small></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="placas.html#aba-pessoal"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="tx"><b>Quanto custa a folha de pagamento?</b><small>Servidores, comissionados e temporários</small></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="placas.html#aba-diarias"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="tx"><b>Quem recebeu diárias?</b><small>Diárias por área e por pessoa</small></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="placas.html#aba-educacao"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="tx"><b>A educação recebe o mínimo da lei?</b><small>25% no ensino e 70% do FUNDEB</small><span class="selo diverg"><i aria-hidden="true"></i>Fontes divergem</span></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="placas.html#aba-previdencia"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tx"><b>Os servidores estão em dia com o INSS?</b><small>Regularidade previdenciária</small><span class="selo atencao"><i aria-hidden="true"></i>Atenção</span></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="placas.html#aba-relatorios"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="tx"><b>A prefeitura presta contas no prazo?</b><small>Relatórios fiscais entregues por ano</small><span class="selo atencao"><i aria-hidden="true"></i>Atenção</span></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li><li><a class="pergunta" href="placas.html#aba-atencao"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span class="tx"><b>O que merece atenção?</b><small>Pendências e divergências entre fontes</small></span><span class="vai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></li></ul></div>
+</section>
 </div></section>
 <section class="banda" aria-labelledby="t-publicos"><div class="dentro">
   <p class="sobre-titulo">Para quem é</p>
@@ -808,8 +763,17 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
     caminho.forEach(function(painel){
       var aba=document.querySelector('[aria-controls="'+painel.id+'"]');
       if(aba)ativar(aba.closest('[data-abas]'),aba,false,false);});
-    if(caminho.length&&alvo!==caminho[caminho.length-1])alvo.scrollIntoView();
+    // painel de aba: mostra a barra de abas junto; elemento dentro de um painel: vai até ele
+    if(caminho.length)(alvo===caminho[caminho.length-1]?alvo.closest('[data-abas]'):alvo).scrollIntoView();
   }
+  // "O que você quer saber?": um município por vez
+  var sels=[].slice.call(document.querySelectorAll('[data-exp]'));
+  function mostrarExp(v){
+    sels.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-exp')===v?'true':'false');});
+    document.querySelectorAll('[data-exp-grupo]').forEach(function(g){g.hidden=g.getAttribute('data-exp-grupo')!==v;});
+  }
+  sels.forEach(function(b){b.addEventListener('click',function(){mostrarExp(b.getAttribute('data-exp'));});});
+  if(sels.length)mostrarExp(sels[0].getAttribute('data-exp'));
   window.addEventListener('hashchange',seguir);seguir();
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click',function(){setTimeout(seguir,0);});});
