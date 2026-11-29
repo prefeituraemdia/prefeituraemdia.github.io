@@ -450,7 +450,20 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
 .arrec-rot{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acento-2)}
 .arrec-rot i{width:8px;height:8px;border-radius:50%;background:var(--ok-pt);box-shadow:0 0 0 4px rgba(16,185,129,.18);animation:pulsa 2s ease-in-out infinite}
 @keyframes pulsa{50%{box-shadow:0 0 0 7px rgba(16,185,129,.04)}}
-.arrec-muni{font-size:14px;font-weight:700;color:var(--texto)}
+.arrec-muni{margin:0;font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.1;color:#fff;letter-spacing:-.01em}
+.arrec-muni small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-3);margin-bottom:3px}
+.arrec-cab{align-items:flex-start;padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--borda)}
+.arrec-col{display:flex;flex-direction:column;gap:10px}
+.arrec-col>.arrec{flex:1}
+.fundeb-caixa{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 14px;padding:14px 18px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(14,21,36,.92) 60%);border:1px solid rgba(129,140,248,.35);
+  color:var(--texto);text-decoration:none;box-shadow:var(--sombra);transition:border-color .15s,transform .15s}
+.fundeb-caixa:hover,.fundeb-caixa:focus-visible{border-color:rgba(165,180,252,.8);transform:translateY(-1px)}
+.fundeb-caixa .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(129,140,248,.18);color:#C7D2FE;grid-row:span 2}
+.fundeb-caixa .rot{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C7D2FE}
+.fundeb-caixa .val{font-size:clamp(20px,2.6vw,26px);font-weight:800;color:#fff;line-height:1.15}
+.fundeb-caixa .det{grid-column:2/4;font-size:13px;color:var(--texto-2)}
+.fundeb-caixa .vai{grid-row:1/3;grid-column:3;color:#C7D2FE}
 .arrec-valor{margin:2px 0 10px;font-size:clamp(28px,4.6vw,46px);line-height:1.1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .arrec-valor small{font-size:.5em;color:var(--texto-2);margin-right:.25em}
 .arrec-trilho{position:relative;height:10px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden}
@@ -484,16 +497,16 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
 <main class="conteudo">
 <section class="hero hero-mun"><div class="dentro">
   <section class="arrecadometro" aria-label="Arrecadômetro">
-  <div class="arrec-grade"><div class="arrec" data-arrec data-meta="285193707.60" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Rurópolis">
-      <div class="arrec-cab"><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span><span class="arrec-muni">Prefeitura de Rurópolis</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>260.015.876,32</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.172%"></i></div>
+  <div class="arrec-grade"><div class="arrec-col"><div class="arrec" data-arrec data-meta="285193707.60" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Rurópolis">
+      <div class="arrec-cab"><p class="arrec-muni"><small>Prefeitura de</small>Rurópolis</p><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>260.020.834,48</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.173%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 285,2 mi</b></span>
         <span data-pct class="num">91,2% do ano</span>
         <span>cerca de <b class="num">R$ 9,04</b> por segundo, <b class="num">R$ 33 mil</b> por hora e <b class="num">R$ 781 mil</b> por dia</span></p>
       <p class="arrec-fonte">Fonte: LOA, Lei nº 502/2025, de 12/12/2025 (R$ 213,3 mi) + Lei nº 511/2026 (R$ 3,0 mi) + Lei nº 523/2026 (R$ 68,9 mi).<br>Arrecadação efetiva declarada até 30/04/2026: <b class="num">R$ 74,8 mi</b>. Esse valor chega com atraso: depende de a contabilidade da Prefeitura registrar as receitas e enviar o RREO ao SICONFI, e o último RREO de 2026 entregue por Rurópolis é o do 2º bimestre.</p>
       <a class="arrec-link" href="arrecadometro-ruropolis.html">Ver para onde vai o orçamento, área por área<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-    </div></div>
+    </div><a class="fundeb-caixa" href="ruropolis.html#edu-fundeb" aria-label="Saldo do FUNDEB de Rurópolis: R$ 8.436.089,60 em 26/11/2026. Ver saldo e pagamentos"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span><span class="rot">Saldo do FUNDEB</span><br><span class="val num">R$ 8.436.089,60</span></span><span class="vai" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="det">em 26/11/2026, no Banco do Brasil. Pago em 2026: R$ 91,2 mi, R$ 42,4 mi a empresas. Ver quem recebeu</span></a></div></div>
   <p class="arrec-nota">Estimativa: o orçamento do ano (lei orçamentária mais os créditos adicionais aprovados por lei com recurso novo) distribuído por igual entre 1º de janeiro e 31 de dezembro, no horário de Brasília. Não é a arrecadação efetiva, que entra em ritmo diferente ao longo dos meses.</p>
 </section>
   <p class="migalha"><a href="index.html">Início</a> / Rurópolis</p>
