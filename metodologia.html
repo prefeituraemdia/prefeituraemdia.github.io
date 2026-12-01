@@ -509,6 +509,7 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
       <tr><td>SICONFI, Tesouro Nacional</td><td>Relatório Resumido da Execução Orçamentária (RREO): orçamento, despesa por área, educação, previdência; datas de entrega do RREO, do RGF e do balanço anual</td><td>automática, pela API pública</td></tr>
       <tr><td>SICONFI, Tesouro Nacional</td><td>Relatório de Gestão Fiscal (RGF): despesa com pessoal da Prefeitura e da Câmara; balanço anual (DCA) e Matriz de Saldos Contábeis (MSC): despesa por tipo de gasto, diárias por órgão, por área e por mês; restos a pagar (RREO Anexo 07)</td><td>automática, pela API pública</td></tr>
       <tr><td>SIOPE, FNDE</td><td>indicadores de educação (mínimo de 25%, FUNDEB, VAAT) e datas de envio ao SIOPE</td><td>automática, arquivos abertos</td></tr>
+      <tr><td>SIOPS, Ministério da Saúde</td><td>aplicação mínima de 15% em saúde (RREO Anexo 12 homologado), despesa total com saúde e data de transmissão de cada bimestre</td><td>automática, pela consulta pública do SIOPS</td></tr>
       <tr><td>Ministério da Previdência</td><td>Certificado de Regularidade Previdenciária e acordos de parcelamento de todos os municípios</td><td>automática, arquivos abertos</td></tr>
       <tr><td>CADPREV</td><td>repasses ao regime próprio (DIPR), irregularidades apuradas e pagamento das parcelas</td><td>consulta pública ao sistema do Ministério, quando há um ponto a conferir</td></tr>
       <tr><td>Prefeituras e Diário Oficial dos Municípios do Pará</td><td>relatórios publicados pela própria Prefeitura, Lei Orçamentária Anual e leis de créditos adicionais</td><td>consulta aos portais, com o documento guardado como prova</td></tr>
@@ -518,7 +519,7 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
   <div class="bloco">
   <h2>Como o site chega a cada conclusão</h2>
   <p>Os números são os que o próprio município declarou ou publicou. Nada é estimado. Quando um dado não consta da fonte, o site diz "não declarado", e isso também conta como informação.</p>
-  <p>O município declara a mesma informação a órgãos diferentes. Quando as declarações levam a conclusões opostas (por exemplo, uma indica que o mínimo da educação foi cumprido e outra não), o site mostra as duas e marca "fontes divergem". Uma divergência indica que pelo menos uma declaração precisa ser conferida; não indica, por si, qual está correta.</p>
+  <p>O município declara a mesma informação a órgãos diferentes. Quando as declarações levam a conclusões opostas (por exemplo, uma indica que o mínimo da educação ou da saúde foi cumprido e outra não), o site mostra as duas e marca "fontes divergem". Uma divergência indica que pelo menos uma declaração precisa ser conferida; não indica, por si, qual está correta.</p>
   <p>O cumprimento dos mínimos é medido no ano fechado (6º bimestre). Os números do ano em curso servem só de acompanhamento.</p>
   </div>
   <div class="bloco">
@@ -534,6 +535,7 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
     <dt>Diárias</dt><dd>Valor pago a quem viaja a serviço, para hospedagem e alimentação. O total por órgão e por área é público no SICONFI; a lista de quem recebeu fica no portal da transparência do município.</dd>
     <dt>RREO e RGF</dt><dd>Relatórios fiscais obrigatórios pela Lei de Responsabilidade Fiscal: o RREO a cada dois meses e o RGF a cada quatro meses.</dd>
     <dt>MDE (Manutenção e Desenvolvimento do Ensino)</dt><dd>Gastos com educação que contam para o mínimo constitucional de 25% da receita de impostos.</dd>
+    <dt>ASPS (Ações e Serviços Públicos de Saúde)</dt><dd>Gastos com saúde que contam para o mínimo de 15% da receita de impostos e transferências constitucionais (Lei Complementar 141/2012). Não entram, por exemplo, o dinheiro do SUS repassado pela União e pelo Estado nem a merenda escolar.</dd>
     <dt>FUNDEB</dt><dd>Fundo da educação básica. Pelo menos 70% dele deve pagar os profissionais da educação.</dd>
     <dt>Regime próprio de previdência (RPPS)</dt><dd>Sistema de aposentadoria dos servidores mantido pelo próprio município, no lugar do INSS.</dd>
     <dt>CRP (Certificado de Regularidade Previdenciária)</dt><dd>Documento do Ministério da Previdência que atesta a regularidade do município com a previdência. É exigido para receber transferências voluntárias da União e contratar empréstimos.</dd>
@@ -554,7 +556,7 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
     <div><h2>Metodologia</h2>
       <p>Dados coletados de forma automática das fontes oficiais. Nenhum valor é estimado: o que não foi declarado aparece como "não declarado".</p>
       <p>Cada número traz a fonte, o exercício, o período e a data da coleta. <a href="metodologia.html">Como funciona</a>.</p></div>
-    <div><h2>Fontes oficiais</h2><ul><li><a href="https://apidatalake.tesouro.gov.br/docs/siconfi/">SICONFI, Tesouro Nacional</a></li><li><a href="https://www.fnde.gov.br/plataforma-antonieta-de-barros/dados/produtos-de-dados/visualizar/53">SIOPE, FNDE</a></li><li><a href="https://cadprev.previdencia.gov.br/">CADPREV</a></li><li><a href="https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/estatisticas-e-informacoes-dos-rpps">Ministério da Previdência</a></li><li><a href="https://www.diariomunicipal.com.br/famep/">Diário Oficial dos Municípios do Pará</a></li><li><a href="metodologia.html">Portais das Prefeituras</a></li></ul></div>
+    <div><h2>Fontes oficiais</h2><ul><li><a href="https://apidatalake.tesouro.gov.br/docs/siconfi/">SICONFI, Tesouro Nacional</a></li><li><a href="https://www.fnde.gov.br/plataforma-antonieta-de-barros/dados/produtos-de-dados/visualizar/53">SIOPE, FNDE</a></li><li><a href="https://siops.saude.gov.br/">SIOPS, Ministério da Saúde</a></li><li><a href="https://cadprev.previdencia.gov.br/">CADPREV</a></li><li><a href="https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/estatisticas-e-informacoes-dos-rpps">Ministério da Previdência</a></li><li><a href="https://www.diariomunicipal.com.br/famep/">Diário Oficial dos Municípios do Pará</a></li><li><a href="metodologia.html">Portais das Prefeituras</a></li></ul></div>
   </div>
   <div class="base"><span>Prefeitura em Dia · observatório independente de dados públicos</span><span>Última coleta: <span class="num">01/12/2026</span></span></div>
 </div></footer>
