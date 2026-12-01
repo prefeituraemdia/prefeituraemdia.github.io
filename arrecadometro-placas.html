@@ -516,6 +516,33 @@ main.conteudo:focus{outline:none}
 .arrec-det .arrec-fonte{border-top:0;padding-top:0;margin-top:6px}
 .arrec-pausa{margin-left:6px;font:inherit;font-weight:700;color:var(--link);background:transparent;border:1px solid var(--borda-2);border-radius:999px;padding:2px 12px;cursor:pointer}
 .arrec-pausa:hover{background:rgba(255,255,255,.06)}
+/* menu Municípios */
+.munis-menu{position:relative}
+.munis-menu>summary{list-style:none;cursor:pointer;color:var(--texto-2);font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:10px;display:flex;align-items:center;gap:6px}
+.munis-menu>summary::-webkit-details-marker{display:none}
+.munis-menu>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.munis-menu[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.munis-menu>summary:hover,.munis-menu[open]>summary,.munis-menu.atual>summary{color:#fff;background:rgba(255,255,255,.07)}
+.munis-lista{position:absolute;top:calc(100% + 8px);left:0;z-index:40;min-width:220px;display:flex;flex-direction:column;gap:2px;padding:6px;
+  background:var(--card);border:1px solid var(--borda-2);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.topo nav .munis-lista a{padding:10px 12px}
+@media (max-width:860px){.munis-lista{position:static;min-width:0;box-shadow:none;border:0;background:transparent;padding:0 0 4px 14px}}
+/* seletor de município no topo (precisa de JavaScript; sem ele tudo aparece) */
+.escolha{display:none;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:22px 0 0}
+.js .escolha{display:flex}
+.escolha .rot{font-family:var(--f-num);font-size:12.5px;font-weight:600;color:var(--texto-2);text-transform:uppercase;letter-spacing:.1em}
+.arrec-col[hidden],.exp-sel[hidden]{display:none}
+/* leitura: textos de apoio com no mínimo 13px (rótulos curtos em maiúsculas e gráficos ficam como estão) */
+.selo{font-size:13px}
+.pilar .fonte-mini,.fonte-valor .quem,.fonte-valor .res,td.n,th.n,.cob .valor,.area-pct,.area-det,.fonte,.cob-escala{font-size:13px}
+.celula span{font-size:12.5px}
+.pilar .fonte-mini,.area-det,.cob .valor{color:var(--texto-2)}
+/* siglas explicadas */
+abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,184,.65);text-underline-offset:3px;cursor:help;border-radius:3px}
+#sigla-pop{position:fixed;z-index:60;max-width:min(340px,calc(100vw - 16px));background:var(--card-2);color:var(--texto);border:1px solid var(--borda-2);
+  border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.5;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#sigla-pop strong{display:block;color:#fff;margin:0 0 3px;font-size:14px}
+#sigla-pop[hidden]{display:none}
 /* gráficos: traço mais grosso, grade e rótulos mais visíveis no fundo escuro */
 .linha{stroke-width:2.75}
 .ponto,.vazado,.losango{stroke-width:2.25}
@@ -523,7 +550,7 @@ main.conteudo:focus{outline:none}
 .tick{fill:var(--texto-2)}
 </style>
 </head>
-<body><a class="pular" href="#conteudo">Ir para o conteúdo principal</a><header class="topo"><div class="dentro"><div class="barra"><a class="marca-site" href="index.html"><svg width="38" height="40" viewBox="20 17 150 156" aria-hidden="true"><g transform="translate(15, 10)"><path fill="#F8FAFC" d="M80,10 C110,20 135,12 145,15 C148,40 152,80 135,115 C120,145 90,158 80,160 C70,158 40,145 25,115 C8,80 12,40 15,15 C25,12 50,20 80,10 Z"/><path fill="#0F172A" d="M80,15 C107,24 131,17 140,20 C143,42 146,78 131,110 C117,137 89,149 80,151 C71,149 43,137 29,110 C14,78 17,42 20,20 C29,17 53,24 80,15 Z"/><path fill="#E2E8F0" d="M80,21 C104,29 125,23 133,26 C136,46 138,76 125,105 C112,129 88,140 80,142 C72,140 48,129 35,105 C22,76 24,46 27,26 C35,23 56,29 80,21 Z"/><g transform="translate(48, 48)" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round"><rect x="0" y="0" width="8" height="6" stroke="none"/><line x1="14" y1="3" x2="60" y2="3"/><rect x="0" y="14" width="8" height="6" stroke="none"/><line x1="14" y1="17" x2="72" y2="17"/><rect x="0" y="28" width="8" height="6" stroke="none"/><line x1="14" y1="31" x2="52" y2="31"/><rect x="0" y="42" width="8" height="6" stroke="none"/><line x1="14" y1="45" x2="64" y2="45"/></g><path fill="#10B981" d="M72,118 L55,101 L61,95 L72,106 L101,77 L107,83 Z"/><g transform="translate(68, 115)" fill="#0F172A"><rect x="0" y="14" width="5" height="10" rx="1"/><rect x="8" y="7" width="5" height="17" rx="1"/><rect x="16" y="0" width="5" height="24" rx="1"/></g></g></svg><span class="nome-marca">Prefeitura <b>em Dia</b><small>Dados • Transparência • Cidadania</small></span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><nav id="nav-principal" aria-label="Páginas"><a href="index.html">Início</a><a href="ruropolis.html">Rurópolis</a><a href="placas.html" aria-current="page">Placas</a><a href="aveiro.html">Aveiro</a><a href="metodologia.html">Como funciona</a><a class="cta" href="index.html#municipios">Ver municípios</a></nav></div></div></header>
+<body><a class="pular" href="#conteudo">Ir para o conteúdo principal</a><header class="topo"><div class="dentro"><div class="barra"><a class="marca-site" href="index.html"><svg width="38" height="40" viewBox="20 17 150 156" aria-hidden="true"><g transform="translate(15, 10)"><path fill="#F8FAFC" d="M80,10 C110,20 135,12 145,15 C148,40 152,80 135,115 C120,145 90,158 80,160 C70,158 40,145 25,115 C8,80 12,40 15,15 C25,12 50,20 80,10 Z"/><path fill="#0F172A" d="M80,15 C107,24 131,17 140,20 C143,42 146,78 131,110 C117,137 89,149 80,151 C71,149 43,137 29,110 C14,78 17,42 20,20 C29,17 53,24 80,15 Z"/><path fill="#E2E8F0" d="M80,21 C104,29 125,23 133,26 C136,46 138,76 125,105 C112,129 88,140 80,142 C72,140 48,129 35,105 C22,76 24,46 27,26 C35,23 56,29 80,21 Z"/><g transform="translate(48, 48)" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round"><rect x="0" y="0" width="8" height="6" stroke="none"/><line x1="14" y1="3" x2="60" y2="3"/><rect x="0" y="14" width="8" height="6" stroke="none"/><line x1="14" y1="17" x2="72" y2="17"/><rect x="0" y="28" width="8" height="6" stroke="none"/><line x1="14" y1="31" x2="52" y2="31"/><rect x="0" y="42" width="8" height="6" stroke="none"/><line x1="14" y1="45" x2="64" y2="45"/></g><path fill="#10B981" d="M72,118 L55,101 L61,95 L72,106 L101,77 L107,83 Z"/><g transform="translate(68, 115)" fill="#0F172A"><rect x="0" y="14" width="5" height="10" rx="1"/><rect x="8" y="7" width="5" height="17" rx="1"/><rect x="16" y="0" width="5" height="24" rx="1"/></g></g></svg><span class="nome-marca">Prefeitura <b>em Dia</b><small>Dados • Transparência • Cidadania</small></span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><nav id="nav-principal" aria-label="Páginas"><a href="index.html">Início</a><details class="munis-menu atual"><summary>Municípios</summary><div class="munis-lista"><a href="ruropolis.html">Rurópolis</a><a href="placas.html" aria-current="page">Placas</a><a href="aveiro.html">Aveiro</a></div></details><a href="metodologia.html">Como funciona</a><a class="cta" href="index.html#municipios">Ver municípios</a></nav></div></div></header>
 <main class="conteudo" id="conteudo" tabindex="-1">
 <section class="hero hero-mun"><div class="dentro">
   <p class="migalha"><a href="index.html">Início</a> / <a href="placas.html">Placas</a> / Arrecadômetro</p>
@@ -533,14 +560,14 @@ main.conteudo:focus{outline:none}
   <section class="arrecadometro" aria-label="Arrecadômetro">
     <div class="arrec-grade um"><div class="arrec" data-arrec data-meta="205213565.62" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Placas">
       <div class="arrec-cab"><p class="arrec-muni"><small>Prefeitura de</small>Placas</p><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>187.980.612,51</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.602%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>188.001.442,50</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.613%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 205,2 mi</b></span>
         <span data-pct class="num">91,6% do ano</span>
         <span>cerca de <b class="num">R$ 6,51</b> por segundo, <b class="num">R$ 23 mil</b> por hora e <b class="num">R$ 562 mil</b> por dia</span></p>
-      <p class="arrec-fonte">Fonte: LOA de 2026.</p>
+      <p class="arrec-fonte">Fonte: <abbr class="sigla" title="Lei Orçamentária Anual" data-sigla="LOA" tabindex="0">LOA</abbr> de 2026.</p>
       <details class="arrec-det"><summary>Ver fonte e metodologia<span class="sr-only"> do arrecadômetro de Placas</span></summary>
-        <p class="arrec-fonte">LOA, Lei nº 369/2025, de 02/12/2025 (R$ 205,2 mi).<br>Arrecadação efetiva declarada até 31/08/2026: <b class="num">R$ 138,0 mi</b>. Esse valor chega com atraso: depende de a contabilidade da Prefeitura registrar as receitas e enviar o RREO ao SICONFI, e o último RREO de 2026 entregue por Placas é o do 4º bimestre.</p></details>
+        <p class="arrec-fonte"><abbr class="sigla" title="Lei Orçamentária Anual" data-sigla="LOA">LOA</abbr>, Lei nº 369/2025, de 02/12/2025 (R$ 205,2 mi).<br>Arrecadação efetiva declarada até 31/08/2026: <b class="num">R$ 138,0 mi</b>. Esse valor chega com atraso: depende de a contabilidade da Prefeitura registrar as receitas e enviar o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO" tabindex="0">RREO</abbr> ao <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI" tabindex="0">SICONFI</abbr>, e o último <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> de 2026 entregue por Placas é o do 4º bimestre.</p></details>
       
     </div></div>
     <p class="arrec-nota">Estimativa: o orçamento do ano (lei orçamentária mais os créditos adicionais aprovados por lei com recurso novo) distribuído por igual entre 1º de janeiro e 31 de dezembro, no horário de Brasília. Não é a arrecadação efetiva, que entra em ritmo diferente ao longo dos meses.</p>
@@ -553,54 +580,54 @@ main.conteudo:focus{outline:none}
     <p class="secao-sub">As 8 áreas com mais recursos e as demais somadas. Cada contador corre no mesmo ritmo do orçamento total.</p>
     <div class="arrec-grade areas"><div class="arrec area" data-arrec data-meta="91735902.00" data-ano="2026" role="group" aria-label="Educação, Placas">
       <div class="arrec-cab"><span class="area-nome">Educação</span><span class="area-pct num">44,7% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>84.032.315,29</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.602%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>84.041.626,84</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.613%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 91,7 mi</b></span><span>cerca de <b class="num">R$ 2,91</b> por segundo, <b class="num">R$ 10 mil</b> por hora e <b class="num">R$ 251 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="33201470.00" data-ano="2026" role="group" aria-label="Saúde, Placas">
       <div class="arrec-cab"><span class="area-nome">Saúde</span><span class="area-pct num">16,2% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>30.413.353,27</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.602%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>30.416.723,35</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.613%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 33,2 mi</b></span><span>cerca de <b class="num">R$ 1,05</b> por segundo, <b class="num">R$ 3,8 mil</b> por hora e <b class="num">R$ 91 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="27144656.95" data-ano="2026" role="group" aria-label="Administração, Placas">
       <div class="arrec-cab"><span class="area-nome">Administração</span><span class="area-pct num">13,2% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>24.865.165,34</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.602%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>24.867.920,63</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.613%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 27,1 mi</b></span><span>cerca de <b class="num">R$ 0,86</b> por segundo, <b class="num">R$ 3,1 mil</b> por hora e <b class="num">R$ 74 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="11094231.01" data-ano="2026" role="group" aria-label="Assistência Social, Placas">
       <div class="arrec-cab"><span class="area-nome">Assistência Social</span><span class="area-pct num">5,4% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>10.162.585,18</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.602%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>10.163.711,29</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.613%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 11,1 mi</b></span><span>cerca de <b class="num">R$ 0,35</b> por segundo, <b class="num">R$ 1,3 mil</b> por hora e <b class="num">R$ 30 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="7702000.00" data-ano="2026" role="group" aria-label="Urbanismo, Placas">
       <div class="arrec-cab"><span class="area-nome">Urbanismo</span><span class="area-pct num">3,8% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>7.055.219,15</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.602%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>7.056.000,93</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.613%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 7,7 mi</b></span><span>cerca de <b class="num">R$ 0,24</b> por segundo, <b class="num">R$ 879,22</b> por hora e <b class="num">R$ 21 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="6840000.00" data-ano="2026" role="group" aria-label="Transporte, Placas">
       <div class="arrec-cab"><span class="area-nome">Transporte</span><span class="area-pct num">3,3% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>6.265.606,20</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.602%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>6.266.300,49</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.613%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 6,8 mi</b></span><span>cerca de <b class="num">R$ 0,22</b> por segundo, <b class="num">R$ 780,82</b> por hora e <b class="num">R$ 19 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="5581000.00" data-ano="2026" role="group" aria-label="Desporto e Lazer, Placas">
       <div class="arrec-cab"><span class="area-nome">Desporto e Lazer</span><span class="area-pct num">2,7% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>5.112.331,61</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.602%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>5.112.898,10</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.613%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 5,6 mi</b></span><span>cerca de <b class="num">R$ 0,18</b> por segundo, <b class="num">R$ 637,10</b> por hora e <b class="num">R$ 15 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="5039200.00" data-ano="2026" role="group" aria-label="Gestão Ambiental, Placas">
       <div class="arrec-cab"><span class="area-nome">Gestão Ambiental</span><span class="area-pct num">2,5% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>4.616.029,65</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.602%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>4.616.541,14</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.613%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 5,0 mi</b></span><span>cerca de <b class="num">R$ 0,16</b> por segundo, <b class="num">R$ 575,25</b> por hora e <b class="num">R$ 14 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="16875105.66" data-ano="2026" role="group" aria-label="Demais áreas, Placas">
       <div class="arrec-cab"><span class="area-nome">Demais áreas</span><span class="area-pct num">8,2% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>15.458.006,83</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.602%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>15.459.719,72</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.613%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 16,9 mi</b></span><span>cerca de <b class="num">R$ 0,54</b> por segundo, <b class="num">R$ 1,9 mil</b> por hora e <b class="num">R$ 46 mil</b> por dia</span></p><p class="area-det">Câmara Municipal (função Legislativa), Agricultura, Saneamento, Reserva de Contingência, Cultura, Energia</p>
     </div></div>
-    <p class="arrec-nota">Valores por área: RREO Anexo 02 do 4º bimestre de 2026 (SICONFI), dotação inicial por função de governo, coleta em 24/11/2026, mais os créditos adicionais das leis posteriores, na área indicada
+    <p class="arrec-nota">Valores por área: <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 02 do 4º bimestre de 2026 (<abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>), dotação inicial por função de governo, coleta em 24/11/2026, mais os créditos adicionais das leis posteriores, na área indicada
     na própria lei. As áreas seguem a classificação por função de governo (Educação, Saúde, Administração e outras), a mesma dos
     relatórios oficiais; uma secretaria pode atuar em mais de uma função. Remanejamentos feitos por decreto só aparecem quando a
-    Prefeitura os declara no RREO.</p>
+    Prefeitura os declara no <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr>.</p>
   </section>
   <section class="arrec-bloco" aria-labelledby="t-comp">
     <p class="sobre-titulo">Composição</p>
@@ -608,7 +635,7 @@ main.conteudo:focus{outline:none}
     <p class="secao-sub">A lei orçamentária aprovada no ano anterior, mais os créditos adicionais aprovados por lei com recurso novo:
     excesso de arrecadação, superávit financeiro ou operação de crédito (art. 43 da Lei 4.320/1964).</p>
     <div class="tabela-rolagem"><table class="arrec-tab"><thead><tr><th>Lei</th><th>Origem do recurso</th><th>Valor</th></tr></thead>
-    <tbody><tr><td>LOA, Lei nº 369/2025, de 02/12/2025</td><td>orçamento aprovado</td><td class='num'>R$ 205.213.565,62</td></tr><tr class='total'><td>Orçamento total de 2026</td><td></td><td class='num'>R$ 205.213.565,62</td></tr></tbody></table></div>
+    <tbody><tr><td><abbr class="sigla" title="Lei Orçamentária Anual" data-sigla="LOA">LOA</abbr>, Lei nº 369/2025, de 02/12/2025</td><td>orçamento aprovado</td><td class='num'>R$ 205.213.565,62</td></tr><tr class='total'><td>Orçamento total de 2026</td><td></td><td class='num'>R$ 205.213.565,62</td></tr></tbody></table></div>
     <p class='arrec-sub'>Leis de 2026 que não alteram o total</p><ul class='arrec-lista'><li><a href="https://placas.pa.gov.br/legislacao/download-lei/1429">Lei nº 378/2026, de 31/03/2026</a> (crédito especial, R$ 600 mil): recursos de anulação de outras dotações: remaneja o orçamento, sem mudar o total.</li></ul>
   </section>
 </div>
@@ -624,7 +651,8 @@ main.conteudo:focus{outline:none}
   <div class="base"><span>Prefeitura em Dia · observatório independente de dados públicos</span><span>Última coleta: <span class="num">01/12/2026</span></span></div>
 </div></footer>
 <div id="tip" role="tooltip"></div>
-<script>
+<div id="sigla-pop" role="tooltip" hidden></div>
+<script>var SIGLAS={"LOA": ["Lei Orçamentária Anual", "A lei votada pela Câmara que estima a receita e fixa a despesa do município para o ano."], "RREO": ["Relatório Resumido da Execução Orçamentária", "Relatório que a Prefeitura entrega a cada dois meses ao Tesouro Nacional, com o que arrecadou e o que gastou."], "RGF": ["Relatório de Gestão Fiscal", "Relatório da Lei de Responsabilidade Fiscal com a despesa com pessoal e a dívida. É entregue a cada quatro meses, ou a cada seis nos municípios com menos de 50 mil habitantes que optam por isso."], "DCA": ["Declaração de Contas Anuais", "O balanço do ano inteiro que o município envia ao Tesouro Nacional."], "MSC": ["Matriz de Saldos Contábeis", "Os saldos da contabilidade do município, enviados todo mês ao Tesouro Nacional."], "SICONFI": ["Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro", "Sistema do Tesouro Nacional em que os municípios entregam o RREO, o RGF, o balanço anual e a matriz contábil."], "SIOPE": ["Sistema de Informações sobre Orçamentos Públicos em Educação", "Sistema do FNDE em que o município declara quanto aplicou em educação."], "SIOPS": ["Sistema de Informações sobre Orçamentos Públicos em Saúde", "Sistema do Ministério da Saúde em que o município declara quanto aplicou em saúde."], "FNDE": ["Fundo Nacional de Desenvolvimento da Educação", "Autarquia do Ministério da Educação responsável pelo SIOPE e por repasses à educação."], "FUNDEB": ["Fundo de Manutenção e Desenvolvimento da Educação Básica", "Fundo que reúne parte dos impostos e redistribui o dinheiro conforme o número de alunos. Pelo menos 70% dele deve pagar os profissionais da educação."], "MDE": ["Manutenção e Desenvolvimento do Ensino", "Gastos com educação que contam para o mínimo de 25% da receita de impostos (art. 212 da Constituição)."], "ASPS": ["Ações e Serviços Públicos de Saúde", "Gastos com saúde que contam para o mínimo de 15% da receita de impostos e transferências (Lei Complementar 141/2012)."], "RPPS": ["Regime Próprio de Previdência Social", "A previdência dos servidores efetivos mantida pelo próprio município, no lugar do INSS."], "RGPS": ["Regime Geral de Previdência Social", "A previdência administrada pelo INSS, que vale para os servidores dos municípios sem regime próprio."], "CRP": ["Certificado de Regularidade Previdenciária", "Documento do Ministério da Previdência que atesta a regularidade do município com a previdência dos servidores. É exigido para receber transferências voluntárias da União e contratar empréstimos."], "CADPREV": ["Sistema de Informações dos Regimes Públicos de Previdência Social", "Sistema do Ministério da Previdência em que os municípios com regime próprio prestam contas da previdência dos servidores."], "DIPR": ["Demonstrativo de Informações Previdenciárias e Repasses", "Demonstrativo em que o município informa ao Ministério da Previdência, mês a mês, as contribuições repassadas ao regime próprio e os benefícios pagos."], "RCL": ["Receita Corrente Líquida", "Receita do município nos últimos 12 meses, descontadas algumas transferências. É a base dos limites da Lei de Responsabilidade Fiscal."], "LRF": ["Lei de Responsabilidade Fiscal", "Lei Complementar 101/2000, que fixa regras e limites para as contas públicas."]};
 (function(){
   var tip=document.getElementById('tip');
   function show(el,x,y){
@@ -696,14 +724,47 @@ main.conteudo:focus{outline:none}
   var menu=document.querySelector('.menu'),nav=document.getElementById('nav-principal');
   if(menu&&nav)menu.addEventListener('click',function(){
     var aberto=nav.classList.toggle('aberto');menu.setAttribute('aria-expanded',aberto?'true':'false');});
-  // filtro de municípios
-  document.querySelectorAll('[data-filtro]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var v=b.getAttribute('data-filtro');
-      document.querySelectorAll('[data-filtro]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-      document.querySelectorAll('[data-muni]').forEach(function(c){c.hidden=!(v==='todos'||c.getAttribute('data-muni')===v);});
-    });
+  // município escolhido (seletor do topo e filtro do painel andam juntos e a escolha fica guardada no aparelho)
+  var expSel=document.querySelector('.exp-sel');
+  function filtrar(v,guardar){
+    document.querySelectorAll('[data-filtro]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-filtro')===v?'true':'false');});
+    document.querySelectorAll('[data-muni]').forEach(function(c){c.hidden=!(v==='todos'||c.getAttribute('data-muni')===v);});
+    document.querySelectorAll('.arrec-grade').forEach(function(g){
+      g.classList.toggle('um',[].filter.call(g.children,function(c){return !c.hidden;}).length===1);});
+    if(sels.length){if(v!=='todos')mostrarExp(v);if(expSel)expSel.hidden=v!=='todos';}
+    if(guardar)try{localStorage.setItem('pd-municipio',v);}catch(e){}
+  }
+  var filtros=[].slice.call(document.querySelectorAll('[data-filtro]'));
+  filtros.forEach(function(b){b.addEventListener('click',function(){filtrar(b.getAttribute('data-filtro'),true);});});
+  if(filtros.length){var salvo=null;try{salvo=localStorage.getItem('pd-municipio');}catch(e){}
+    if(salvo&&document.querySelector('[data-filtro="'+salvo+'"]'))filtrar(salvo,false);}
+  // siglas: nome por extenso e explicação ao passar o mouse, tocar ou focar
+  var pop=document.getElementById('sigla-pop'),fixa=null;
+  function abrirSigla(el){
+    var d=SIGLAS[el.getAttribute('data-sigla')];if(!d||!pop)return;
+    pop.textContent='';var b=document.createElement('strong');b.textContent=el.getAttribute('data-sigla')+': '+d[0];
+    var t=document.createElement('span');t.textContent=d[1];pop.appendChild(b);pop.appendChild(t);pop.hidden=false;
+    var r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    pop.style.left=Math.min(window.innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2))+'px';
+    pop.style.top=(r.top-h-10<8?r.bottom+10:r.top-h-10)+'px';
+  }
+  function fecharSigla(){if(pop)pop.hidden=true;fixa=null;}
+  document.querySelectorAll('abbr.sigla').forEach(function(el){
+    var sg=el.getAttribute('data-sigla');
+    el.removeAttribute('title');el.setAttribute('aria-label',sg+', '+SIGLAS[sg][0]);
+    el.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!fixa)abrirSigla(el);});
+    el.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!fixa)fecharSigla();});
+    el.addEventListener('focus',function(){abrirSigla(el);});
+    el.addEventListener('blur',function(){if(fixa!==el)fecharSigla();});
+    el.addEventListener('click',function(e){e.stopPropagation();if(fixa===el){fecharSigla();}else{abrirSigla(el);fixa=el;}});
   });
+  document.addEventListener('click',function(){if(fixa)fecharSigla();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharSigla();});
+  window.addEventListener('scroll',function(){if(pop&&!pop.hidden)fecharSigla();},{passive:true});
+  // menu Municípios: fecha ao clicar fora ou com Esc
+  var mm=document.querySelector('.munis-menu');
+  if(mm){document.addEventListener('click',function(e){if(mm.open&&!mm.contains(e.target))mm.open=false;});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.open){mm.open=false;mm.querySelector('summary').focus();}});}
   // legenda aberta no computador, recolhida no celular
   var leg=document.querySelector('details.legenda');
   if(leg&&window.matchMedia('(max-width:760px)').matches)leg.open=false;

@@ -516,6 +516,33 @@ main.conteudo:focus{outline:none}
 .arrec-det .arrec-fonte{border-top:0;padding-top:0;margin-top:6px}
 .arrec-pausa{margin-left:6px;font:inherit;font-weight:700;color:var(--link);background:transparent;border:1px solid var(--borda-2);border-radius:999px;padding:2px 12px;cursor:pointer}
 .arrec-pausa:hover{background:rgba(255,255,255,.06)}
+/* menu Municípios */
+.munis-menu{position:relative}
+.munis-menu>summary{list-style:none;cursor:pointer;color:var(--texto-2);font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:10px;display:flex;align-items:center;gap:6px}
+.munis-menu>summary::-webkit-details-marker{display:none}
+.munis-menu>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.munis-menu[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.munis-menu>summary:hover,.munis-menu[open]>summary,.munis-menu.atual>summary{color:#fff;background:rgba(255,255,255,.07)}
+.munis-lista{position:absolute;top:calc(100% + 8px);left:0;z-index:40;min-width:220px;display:flex;flex-direction:column;gap:2px;padding:6px;
+  background:var(--card);border:1px solid var(--borda-2);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.topo nav .munis-lista a{padding:10px 12px}
+@media (max-width:860px){.munis-lista{position:static;min-width:0;box-shadow:none;border:0;background:transparent;padding:0 0 4px 14px}}
+/* seletor de município no topo (precisa de JavaScript; sem ele tudo aparece) */
+.escolha{display:none;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:22px 0 0}
+.js .escolha{display:flex}
+.escolha .rot{font-family:var(--f-num);font-size:12.5px;font-weight:600;color:var(--texto-2);text-transform:uppercase;letter-spacing:.1em}
+.arrec-col[hidden],.exp-sel[hidden]{display:none}
+/* leitura: textos de apoio com no mínimo 13px (rótulos curtos em maiúsculas e gráficos ficam como estão) */
+.selo{font-size:13px}
+.pilar .fonte-mini,.fonte-valor .quem,.fonte-valor .res,td.n,th.n,.cob .valor,.area-pct,.area-det,.fonte,.cob-escala{font-size:13px}
+.celula span{font-size:12.5px}
+.pilar .fonte-mini,.area-det,.cob .valor{color:var(--texto-2)}
+/* siglas explicadas */
+abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,184,.65);text-underline-offset:3px;cursor:help;border-radius:3px}
+#sigla-pop{position:fixed;z-index:60;max-width:min(340px,calc(100vw - 16px));background:var(--card-2);color:var(--texto);border:1px solid var(--borda-2);
+  border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.5;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#sigla-pop strong{display:block;color:#fff;margin:0 0 3px;font-size:14px}
+#sigla-pop[hidden]{display:none}
 /* gráficos: traço mais grosso, grade e rótulos mais visíveis no fundo escuro */
 .linha{stroke-width:2.75}
 .ponto,.vazado,.losango{stroke-width:2.25}
@@ -523,7 +550,7 @@ main.conteudo:focus{outline:none}
 .tick{fill:var(--texto-2)}
 </style>
 </head>
-<body><a class="pular" href="#conteudo">Ir para o conteúdo principal</a><header class="topo"><div class="dentro"><div class="barra"><a class="marca-site" href="index.html"><svg width="38" height="40" viewBox="20 17 150 156" aria-hidden="true"><g transform="translate(15, 10)"><path fill="#F8FAFC" d="M80,10 C110,20 135,12 145,15 C148,40 152,80 135,115 C120,145 90,158 80,160 C70,158 40,145 25,115 C8,80 12,40 15,15 C25,12 50,20 80,10 Z"/><path fill="#0F172A" d="M80,15 C107,24 131,17 140,20 C143,42 146,78 131,110 C117,137 89,149 80,151 C71,149 43,137 29,110 C14,78 17,42 20,20 C29,17 53,24 80,15 Z"/><path fill="#E2E8F0" d="M80,21 C104,29 125,23 133,26 C136,46 138,76 125,105 C112,129 88,140 80,142 C72,140 48,129 35,105 C22,76 24,46 27,26 C35,23 56,29 80,21 Z"/><g transform="translate(48, 48)" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round"><rect x="0" y="0" width="8" height="6" stroke="none"/><line x1="14" y1="3" x2="60" y2="3"/><rect x="0" y="14" width="8" height="6" stroke="none"/><line x1="14" y1="17" x2="72" y2="17"/><rect x="0" y="28" width="8" height="6" stroke="none"/><line x1="14" y1="31" x2="52" y2="31"/><rect x="0" y="42" width="8" height="6" stroke="none"/><line x1="14" y1="45" x2="64" y2="45"/></g><path fill="#10B981" d="M72,118 L55,101 L61,95 L72,106 L101,77 L107,83 Z"/><g transform="translate(68, 115)" fill="#0F172A"><rect x="0" y="14" width="5" height="10" rx="1"/><rect x="8" y="7" width="5" height="17" rx="1"/><rect x="16" y="0" width="5" height="24" rx="1"/></g></g></svg><span class="nome-marca">Prefeitura <b>em Dia</b><small>Dados • Transparência • Cidadania</small></span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><nav id="nav-principal" aria-label="Páginas"><a href="index.html">Início</a><a href="ruropolis.html">Rurópolis</a><a href="placas.html">Placas</a><a href="aveiro.html">Aveiro</a><a href="metodologia.html" aria-current="page">Como funciona</a><a class="cta" href="index.html#municipios">Ver municípios</a></nav></div></div></header>
+<body><a class="pular" href="#conteudo">Ir para o conteúdo principal</a><header class="topo"><div class="dentro"><div class="barra"><a class="marca-site" href="index.html"><svg width="38" height="40" viewBox="20 17 150 156" aria-hidden="true"><g transform="translate(15, 10)"><path fill="#F8FAFC" d="M80,10 C110,20 135,12 145,15 C148,40 152,80 135,115 C120,145 90,158 80,160 C70,158 40,145 25,115 C8,80 12,40 15,15 C25,12 50,20 80,10 Z"/><path fill="#0F172A" d="M80,15 C107,24 131,17 140,20 C143,42 146,78 131,110 C117,137 89,149 80,151 C71,149 43,137 29,110 C14,78 17,42 20,20 C29,17 53,24 80,15 Z"/><path fill="#E2E8F0" d="M80,21 C104,29 125,23 133,26 C136,46 138,76 125,105 C112,129 88,140 80,142 C72,140 48,129 35,105 C22,76 24,46 27,26 C35,23 56,29 80,21 Z"/><g transform="translate(48, 48)" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round"><rect x="0" y="0" width="8" height="6" stroke="none"/><line x1="14" y1="3" x2="60" y2="3"/><rect x="0" y="14" width="8" height="6" stroke="none"/><line x1="14" y1="17" x2="72" y2="17"/><rect x="0" y="28" width="8" height="6" stroke="none"/><line x1="14" y1="31" x2="52" y2="31"/><rect x="0" y="42" width="8" height="6" stroke="none"/><line x1="14" y1="45" x2="64" y2="45"/></g><path fill="#10B981" d="M72,118 L55,101 L61,95 L72,106 L101,77 L107,83 Z"/><g transform="translate(68, 115)" fill="#0F172A"><rect x="0" y="14" width="5" height="10" rx="1"/><rect x="8" y="7" width="5" height="17" rx="1"/><rect x="16" y="0" width="5" height="24" rx="1"/></g></g></svg><span class="nome-marca">Prefeitura <b>em Dia</b><small>Dados • Transparência • Cidadania</small></span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><nav id="nav-principal" aria-label="Páginas"><a href="index.html">Início</a><details class="munis-menu"><summary>Municípios</summary><div class="munis-lista"><a href="ruropolis.html">Rurópolis</a><a href="placas.html">Placas</a><a href="aveiro.html">Aveiro</a></div></details><a href="metodologia.html" aria-current="page">Como funciona</a><a class="cta" href="index.html#municipios">Ver municípios</a></nav></div></div></header>
 <main class="conteudo" id="conteudo" tabindex="-1">
 <section class="hero"><div class="dentro">
   <p class="selo-topo"><i aria-hidden="true"></i>Dados públicos oficiais · Última coleta: <span class="num">01/12/2026</span></p>
@@ -536,12 +563,12 @@ main.conteudo:focus{outline:none}
   <div class="tabela"><table>
     <thead><tr><th>Fonte</th><th>O que traz</th><th>Como é coletada</th></tr></thead>
     <tbody>
-      <tr><td>SICONFI, Tesouro Nacional</td><td>Relatório Resumido da Execução Orçamentária (RREO): orçamento, despesa por área, educação, previdência; datas de entrega do RREO, do RGF e do balanço anual</td><td>automática, pela API pública</td></tr>
-      <tr><td>SICONFI, Tesouro Nacional</td><td>Relatório de Gestão Fiscal (RGF): despesa com pessoal da Prefeitura e da Câmara; balanço anual (DCA) e Matriz de Saldos Contábeis (MSC): despesa por tipo de gasto, diárias por órgão, por área e por mês; restos a pagar (RREO Anexo 07)</td><td>automática, pela API pública</td></tr>
-      <tr><td>SIOPE, FNDE</td><td>indicadores de educação (mínimo de 25%, FUNDEB, VAAT) e datas de envio ao SIOPE</td><td>automática, arquivos abertos</td></tr>
-      <tr><td>SIOPS, Ministério da Saúde</td><td>aplicação mínima de 15% em saúde (RREO Anexo 12 homologado), despesa total com saúde e data de transmissão de cada bimestre</td><td>automática, pela consulta pública do SIOPS</td></tr>
+      <tr><td><abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI" tabindex="0">SICONFI</abbr>, Tesouro Nacional</td><td>Relatório Resumido da Execução Orçamentária (<abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO" tabindex="0">RREO</abbr>): orçamento, despesa por área, educação, previdência; datas de entrega do <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr>, do <abbr class="sigla" title="Relatório de Gestão Fiscal" data-sigla="RGF" tabindex="0">RGF</abbr> e do balanço anual</td><td>automática, pela API pública</td></tr>
+      <tr><td><abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>, Tesouro Nacional</td><td>Relatório de Gestão Fiscal (<abbr class="sigla" title="Relatório de Gestão Fiscal" data-sigla="RGF">RGF</abbr>): despesa com pessoal da Prefeitura e da Câmara; balanço anual (<abbr class="sigla" title="Declaração de Contas Anuais" data-sigla="DCA" tabindex="0">DCA</abbr>) e Matriz de Saldos Contábeis (<abbr class="sigla" title="Matriz de Saldos Contábeis" data-sigla="MSC" tabindex="0">MSC</abbr>): despesa por tipo de gasto, diárias por órgão, por área e por mês; restos a pagar (<abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 07)</td><td>automática, pela API pública</td></tr>
+      <tr><td><abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE" tabindex="0">SIOPE</abbr>, <abbr class="sigla" title="Fundo Nacional de Desenvolvimento da Educação" data-sigla="FNDE" tabindex="0">FNDE</abbr></td><td>indicadores de educação (mínimo de 25%, <abbr class="sigla" title="Fundo de Manutenção e Desenvolvimento da Educação Básica" data-sigla="FUNDEB" tabindex="0">FUNDEB</abbr>, VAAT) e datas de envio ao <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr></td><td>automática, arquivos abertos</td></tr>
+      <tr><td><abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Saúde" data-sigla="SIOPS" tabindex="0">SIOPS</abbr>, Ministério da Saúde</td><td>aplicação mínima de 15% em saúde (<abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 12 homologado), despesa total com saúde e data de transmissão de cada bimestre</td><td>automática, pela consulta pública do <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Saúde" data-sigla="SIOPS">SIOPS</abbr></td></tr>
       <tr><td>Ministério da Previdência</td><td>Certificado de Regularidade Previdenciária e acordos de parcelamento de todos os municípios</td><td>automática, arquivos abertos</td></tr>
-      <tr><td>CADPREV</td><td>repasses ao regime próprio (DIPR), irregularidades apuradas e pagamento das parcelas</td><td>consulta pública ao sistema do Ministério, quando há um ponto a conferir</td></tr>
+      <tr><td><abbr class="sigla" title="Sistema de Informações dos Regimes Públicos de Previdência Social" data-sigla="CADPREV" tabindex="0">CADPREV</abbr></td><td>repasses ao regime próprio (<abbr class="sigla" title="Demonstrativo de Informações Previdenciárias e Repasses" data-sigla="DIPR" tabindex="0">DIPR</abbr>), irregularidades apuradas e pagamento das parcelas</td><td>consulta pública ao sistema do Ministério, quando há um ponto a conferir</td></tr>
       <tr><td>Prefeituras e Diário Oficial dos Municípios do Pará</td><td>relatórios publicados pela própria Prefeitura, Lei Orçamentária Anual e leis de créditos adicionais</td><td>consulta aos portais, com o documento guardado como prova</td></tr>
     </tbody>
   </table></div>
@@ -557,13 +584,13 @@ main.conteudo:focus{outline:none}
   <dl>
     <dt>LOA (Lei Orçamentária Anual)</dt><dd>A lei que estima a receita e fixa a despesa do município para o ano. É o "orçamento aprovado".</dd>
     <dt>Orçamento atualizado</dt><dd>O orçamento depois das mudanças feitas durante o ano, com créditos adicionais e anulações de dotações.</dd>
-    <dt>Crédito suplementar</dt><dd>Reforço de uma despesa já prevista no orçamento. A LOA costuma autorizar um limite percentual que o prefeito pode usar sem pedir nova lei à Câmara.</dd>
+    <dt>Crédito suplementar</dt><dd>Reforço de uma despesa já prevista no orçamento. A <abbr class="sigla" title="Lei Orçamentária Anual" data-sigla="LOA" tabindex="0">LOA</abbr> costuma autorizar um limite percentual que o prefeito pode usar sem pedir nova lei à Câmara.</dd>
     <dt>Despesa empenhada</dt><dd>Despesa já comprometida: o município reservou o dinheiro para um pagamento determinado.</dd>
     <dt>Despesa liquidada e paga</dt><dd>Liquidada: o bem foi entregue ou o serviço prestado e conferido. Paga: o dinheiro saiu da conta do município.</dd>
     <dt>Restos a pagar</dt><dd>Despesa empenhada num ano e não paga até 31 de dezembro. Passa para os anos seguintes como dívida de curto prazo com fornecedores e servidores.</dd>
     <dt>Receita corrente líquida (RCL)</dt><dd>Receita do município nos últimos 12 meses, descontadas algumas transferências. É a base dos limites de gasto com pessoal da Lei de Responsabilidade Fiscal.</dd>
-    <dt>Diárias</dt><dd>Valor pago a quem viaja a serviço, para hospedagem e alimentação. O total por órgão e por área é público no SICONFI; a lista de quem recebeu fica no portal da transparência do município.</dd>
-    <dt>RREO e RGF</dt><dd>Relatórios fiscais obrigatórios pela Lei de Responsabilidade Fiscal: o RREO a cada dois meses e o RGF a cada quatro meses.</dd>
+    <dt>Diárias</dt><dd>Valor pago a quem viaja a serviço, para hospedagem e alimentação. O total por órgão e por área é público no <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>; a lista de quem recebeu fica no portal da transparência do município.</dd>
+    <dt>RREO e RGF</dt><dd>Relatórios fiscais obrigatórios pela Lei de Responsabilidade Fiscal: o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> a cada dois meses e o <abbr class="sigla" title="Relatório de Gestão Fiscal" data-sigla="RGF">RGF</abbr> a cada quatro meses (ou a cada seis, nos municípios com menos de 50 mil habitantes que optam por isso).</dd>
     <dt>MDE (Manutenção e Desenvolvimento do Ensino)</dt><dd>Gastos com educação que contam para o mínimo constitucional de 25% da receita de impostos.</dd>
     <dt>ASPS (Ações e Serviços Públicos de Saúde)</dt><dd>Gastos com saúde que contam para o mínimo de 15% da receita de impostos e transferências constitucionais (Lei Complementar 141/2012). Não entram, por exemplo, o dinheiro do SUS repassado pela União e pelo Estado nem a merenda escolar.</dd>
     <dt>FUNDEB</dt><dd>Fundo da educação básica. Pelo menos 70% dele deve pagar os profissionais da educação.</dd>
@@ -571,6 +598,10 @@ main.conteudo:focus{outline:none}
     <dt>CRP (Certificado de Regularidade Previdenciária)</dt><dd>Documento do Ministério da Previdência que atesta a regularidade do município com a previdência. É exigido para receber transferências voluntárias da União e contratar empréstimos.</dd>
     <dt>DIPR</dt><dd>Demonstrativo em que o município informa ao Ministério, mês a mês, as contribuições repassadas ao regime próprio e os benefícios pagos.</dd>
   </dl>
+  </div>
+  <div class="bloco" id="siglas">
+  <h2>Siglas</h2>
+  <dl><dt>ASPS (Ações e Serviços Públicos de Saúde)</dt><dd>Gastos com saúde que contam para o mínimo de 15% da receita de impostos e transferências (Lei Complementar 141/2012).</dd><dt>CADPREV (Sistema de Informações dos Regimes Públicos de Previdência Social)</dt><dd>Sistema do Ministério da Previdência em que os municípios com regime próprio prestam contas da previdência dos servidores.</dd><dt>CRP (Certificado de Regularidade Previdenciária)</dt><dd>Documento do Ministério da Previdência que atesta a regularidade do município com a previdência dos servidores. É exigido para receber transferências voluntárias da União e contratar empréstimos.</dd><dt>DCA (Declaração de Contas Anuais)</dt><dd>O balanço do ano inteiro que o município envia ao Tesouro Nacional.</dd><dt>DIPR (Demonstrativo de Informações Previdenciárias e Repasses)</dt><dd>Demonstrativo em que o município informa ao Ministério da Previdência, mês a mês, as contribuições repassadas ao regime próprio e os benefícios pagos.</dd><dt>FNDE (Fundo Nacional de Desenvolvimento da Educação)</dt><dd>Autarquia do Ministério da Educação responsável pelo <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr> e por repasses à educação.</dd><dt>FUNDEB (Fundo de Manutenção e Desenvolvimento da Educação Básica)</dt><dd>Fundo que reúne parte dos impostos e redistribui o dinheiro conforme o número de alunos. Pelo menos 70% dele deve pagar os profissionais da educação.</dd><dt>LOA (Lei Orçamentária Anual)</dt><dd>A lei votada pela Câmara que estima a receita e fixa a despesa do município para o ano.</dd><dt>LRF (Lei de Responsabilidade Fiscal)</dt><dd>Lei Complementar 101/2000, que fixa regras e limites para as contas públicas.</dd><dt>MDE (Manutenção e Desenvolvimento do Ensino)</dt><dd>Gastos com educação que contam para o mínimo de 25% da receita de impostos (art. 212 da Constituição).</dd><dt>MSC (Matriz de Saldos Contábeis)</dt><dd>Os saldos da contabilidade do município, enviados todo mês ao Tesouro Nacional.</dd><dt>RCL (Receita Corrente Líquida)</dt><dd>Receita do município nos últimos 12 meses, descontadas algumas transferências. É a base dos limites da Lei de Responsabilidade Fiscal.</dd><dt>RGF (Relatório de Gestão Fiscal)</dt><dd>Relatório da Lei de Responsabilidade Fiscal com a despesa com pessoal e a dívida. É entregue a cada quatro meses, ou a cada seis nos municípios com menos de 50 mil habitantes que optam por isso.</dd><dt>RGPS (Regime Geral de Previdência Social)</dt><dd>A previdência administrada pelo INSS, que vale para os servidores dos municípios sem regime próprio.</dd><dt>RPPS (Regime Próprio de Previdência Social)</dt><dd>A previdência dos servidores efetivos mantida pelo próprio município, no lugar do INSS.</dd><dt>RREO (Relatório Resumido da Execução Orçamentária)</dt><dd>Relatório que a Prefeitura entrega a cada dois meses ao Tesouro Nacional, com o que arrecadou e o que gastou.</dd><dt>SICONFI (Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro)</dt><dd>Sistema do Tesouro Nacional em que os municípios entregam o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr>, o <abbr class="sigla" title="Relatório de Gestão Fiscal" data-sigla="RGF">RGF</abbr>, o balanço anual e a matriz contábil.</dd><dt>SIOPE (Sistema de Informações sobre Orçamentos Públicos em Educação)</dt><dd>Sistema do <abbr class="sigla" title="Fundo Nacional de Desenvolvimento da Educação" data-sigla="FNDE">FNDE</abbr> em que o município declara quanto aplicou em educação.</dd><dt>SIOPS (Sistema de Informações sobre Orçamentos Públicos em Saúde)</dt><dd>Sistema do Ministério da Saúde em que o município declara quanto aplicou em saúde.</dd></dl>
   </div>
   <div class="bloco">
   <h2>Atualização</h2>
@@ -592,7 +623,8 @@ main.conteudo:focus{outline:none}
   <div class="base"><span>Prefeitura em Dia · observatório independente de dados públicos</span><span>Última coleta: <span class="num">01/12/2026</span></span></div>
 </div></footer>
 <div id="tip" role="tooltip"></div>
-<script>
+<div id="sigla-pop" role="tooltip" hidden></div>
+<script>var SIGLAS={"LOA": ["Lei Orçamentária Anual", "A lei votada pela Câmara que estima a receita e fixa a despesa do município para o ano."], "RREO": ["Relatório Resumido da Execução Orçamentária", "Relatório que a Prefeitura entrega a cada dois meses ao Tesouro Nacional, com o que arrecadou e o que gastou."], "RGF": ["Relatório de Gestão Fiscal", "Relatório da Lei de Responsabilidade Fiscal com a despesa com pessoal e a dívida. É entregue a cada quatro meses, ou a cada seis nos municípios com menos de 50 mil habitantes que optam por isso."], "DCA": ["Declaração de Contas Anuais", "O balanço do ano inteiro que o município envia ao Tesouro Nacional."], "MSC": ["Matriz de Saldos Contábeis", "Os saldos da contabilidade do município, enviados todo mês ao Tesouro Nacional."], "SICONFI": ["Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro", "Sistema do Tesouro Nacional em que os municípios entregam o RREO, o RGF, o balanço anual e a matriz contábil."], "SIOPE": ["Sistema de Informações sobre Orçamentos Públicos em Educação", "Sistema do FNDE em que o município declara quanto aplicou em educação."], "SIOPS": ["Sistema de Informações sobre Orçamentos Públicos em Saúde", "Sistema do Ministério da Saúde em que o município declara quanto aplicou em saúde."], "FNDE": ["Fundo Nacional de Desenvolvimento da Educação", "Autarquia do Ministério da Educação responsável pelo SIOPE e por repasses à educação."], "FUNDEB": ["Fundo de Manutenção e Desenvolvimento da Educação Básica", "Fundo que reúne parte dos impostos e redistribui o dinheiro conforme o número de alunos. Pelo menos 70% dele deve pagar os profissionais da educação."], "MDE": ["Manutenção e Desenvolvimento do Ensino", "Gastos com educação que contam para o mínimo de 25% da receita de impostos (art. 212 da Constituição)."], "ASPS": ["Ações e Serviços Públicos de Saúde", "Gastos com saúde que contam para o mínimo de 15% da receita de impostos e transferências (Lei Complementar 141/2012)."], "RPPS": ["Regime Próprio de Previdência Social", "A previdência dos servidores efetivos mantida pelo próprio município, no lugar do INSS."], "RGPS": ["Regime Geral de Previdência Social", "A previdência administrada pelo INSS, que vale para os servidores dos municípios sem regime próprio."], "CRP": ["Certificado de Regularidade Previdenciária", "Documento do Ministério da Previdência que atesta a regularidade do município com a previdência dos servidores. É exigido para receber transferências voluntárias da União e contratar empréstimos."], "CADPREV": ["Sistema de Informações dos Regimes Públicos de Previdência Social", "Sistema do Ministério da Previdência em que os municípios com regime próprio prestam contas da previdência dos servidores."], "DIPR": ["Demonstrativo de Informações Previdenciárias e Repasses", "Demonstrativo em que o município informa ao Ministério da Previdência, mês a mês, as contribuições repassadas ao regime próprio e os benefícios pagos."], "RCL": ["Receita Corrente Líquida", "Receita do município nos últimos 12 meses, descontadas algumas transferências. É a base dos limites da Lei de Responsabilidade Fiscal."], "LRF": ["Lei de Responsabilidade Fiscal", "Lei Complementar 101/2000, que fixa regras e limites para as contas públicas."]};
 (function(){
   var tip=document.getElementById('tip');
   function show(el,x,y){
@@ -664,14 +696,47 @@ main.conteudo:focus{outline:none}
   var menu=document.querySelector('.menu'),nav=document.getElementById('nav-principal');
   if(menu&&nav)menu.addEventListener('click',function(){
     var aberto=nav.classList.toggle('aberto');menu.setAttribute('aria-expanded',aberto?'true':'false');});
-  // filtro de municípios
-  document.querySelectorAll('[data-filtro]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var v=b.getAttribute('data-filtro');
-      document.querySelectorAll('[data-filtro]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-      document.querySelectorAll('[data-muni]').forEach(function(c){c.hidden=!(v==='todos'||c.getAttribute('data-muni')===v);});
-    });
+  // município escolhido (seletor do topo e filtro do painel andam juntos e a escolha fica guardada no aparelho)
+  var expSel=document.querySelector('.exp-sel');
+  function filtrar(v,guardar){
+    document.querySelectorAll('[data-filtro]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-filtro')===v?'true':'false');});
+    document.querySelectorAll('[data-muni]').forEach(function(c){c.hidden=!(v==='todos'||c.getAttribute('data-muni')===v);});
+    document.querySelectorAll('.arrec-grade').forEach(function(g){
+      g.classList.toggle('um',[].filter.call(g.children,function(c){return !c.hidden;}).length===1);});
+    if(sels.length){if(v!=='todos')mostrarExp(v);if(expSel)expSel.hidden=v!=='todos';}
+    if(guardar)try{localStorage.setItem('pd-municipio',v);}catch(e){}
+  }
+  var filtros=[].slice.call(document.querySelectorAll('[data-filtro]'));
+  filtros.forEach(function(b){b.addEventListener('click',function(){filtrar(b.getAttribute('data-filtro'),true);});});
+  if(filtros.length){var salvo=null;try{salvo=localStorage.getItem('pd-municipio');}catch(e){}
+    if(salvo&&document.querySelector('[data-filtro="'+salvo+'"]'))filtrar(salvo,false);}
+  // siglas: nome por extenso e explicação ao passar o mouse, tocar ou focar
+  var pop=document.getElementById('sigla-pop'),fixa=null;
+  function abrirSigla(el){
+    var d=SIGLAS[el.getAttribute('data-sigla')];if(!d||!pop)return;
+    pop.textContent='';var b=document.createElement('strong');b.textContent=el.getAttribute('data-sigla')+': '+d[0];
+    var t=document.createElement('span');t.textContent=d[1];pop.appendChild(b);pop.appendChild(t);pop.hidden=false;
+    var r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    pop.style.left=Math.min(window.innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2))+'px';
+    pop.style.top=(r.top-h-10<8?r.bottom+10:r.top-h-10)+'px';
+  }
+  function fecharSigla(){if(pop)pop.hidden=true;fixa=null;}
+  document.querySelectorAll('abbr.sigla').forEach(function(el){
+    var sg=el.getAttribute('data-sigla');
+    el.removeAttribute('title');el.setAttribute('aria-label',sg+', '+SIGLAS[sg][0]);
+    el.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!fixa)abrirSigla(el);});
+    el.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!fixa)fecharSigla();});
+    el.addEventListener('focus',function(){abrirSigla(el);});
+    el.addEventListener('blur',function(){if(fixa!==el)fecharSigla();});
+    el.addEventListener('click',function(e){e.stopPropagation();if(fixa===el){fecharSigla();}else{abrirSigla(el);fixa=el;}});
   });
+  document.addEventListener('click',function(){if(fixa)fecharSigla();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharSigla();});
+  window.addEventListener('scroll',function(){if(pop&&!pop.hidden)fecharSigla();},{passive:true});
+  // menu Municípios: fecha ao clicar fora ou com Esc
+  var mm=document.querySelector('.munis-menu');
+  if(mm){document.addEventListener('click',function(e){if(mm.open&&!mm.contains(e.target))mm.open=false;});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.open){mm.open=false;mm.querySelector('summary').focus();}});}
   // legenda aberta no computador, recolhida no celular
   var leg=document.querySelector('details.legenda');
   if(leg&&window.matchMedia('(max-width:760px)').matches)leg.open=false;
