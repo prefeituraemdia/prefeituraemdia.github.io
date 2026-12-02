@@ -427,7 +427,8 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
 .banda a.ir:hover{background:rgba(255,255,255,.06)}
 /* rodapé */
 .rodape{background:#04070D;border-top:1px solid var(--borda);padding:44px 0 30px;font-size:14px;color:var(--texto-3)}
-.rodape .colunas{display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
+.rodape .colunas{display:grid;grid-template-columns:1.3fr 1.2fr 1fr;gap:32px}
+@media (max-width:1000px){.rodape .colunas{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.rodape .colunas{grid-template-columns:1fr}}
 .rodape h2{font-size:15px;font-weight:800;color:#fff;margin:0 0 10px}
 .rodape p{margin:0 0 8px}
@@ -571,8 +572,8 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <section class="arrecadometro" aria-label="Arrecadômetro">
     <div class="arrec-grade um"><div class="arrec" data-arrec data-meta="111926383.01" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Aveiro">
       <div class="arrec-cab"><p class="arrec-muni"><small>Prefeitura de</small>Aveiro</p><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>102.952.789,26</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:91.983%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>102.980.486,61</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:92.007%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 111,9 mi</b></span>
         <span data-pct class="num">92,0% do ano</span>
         <span>cerca de <b class="num">R$ 3,55</b> por segundo, <b class="num">R$ 13 mil</b> por hora e <b class="num">R$ 307 mil</b> por dia</span></p>
@@ -604,6 +605,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
       <p>Dados coletados de forma automática das fontes oficiais. Nenhum valor é estimado: o que não foi declarado aparece como "não declarado".</p>
       <p>Cada número traz a fonte, o exercício, o período e a data da coleta. <a href="metodologia.html">Como funciona</a>.</p></div>
     <div><h2>Fontes oficiais</h2><ul><li><a href="https://apidatalake.tesouro.gov.br/docs/siconfi/">SICONFI, Tesouro Nacional</a></li><li><a href="https://www.fnde.gov.br/plataforma-antonieta-de-barros/dados/produtos-de-dados/visualizar/53">SIOPE, FNDE</a></li><li><a href="https://siops.saude.gov.br/">SIOPS, Ministério da Saúde</a></li><li><a href="https://consultafns.saude.gov.br/#/detalhada">Fundo Nacional de Saúde</a></li><li><a href="https://cadprev.previdencia.gov.br/">CADPREV</a></li><li><a href="https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/estatisticas-e-informacoes-dos-rpps">Ministério da Previdência</a></li><li><a href="https://www.diariomunicipal.com.br/famep/">Diário Oficial dos Municípios do Pará</a></li><li><a href="metodologia.html">Portais das Prefeituras</a></li></ul></div>
+    
   </div>
   <div class="base"><span>Prefeitura em Dia · observatório independente de dados públicos</span><span>Última coleta: <span class="num">02/12/2026</span></span></div>
 </div></footer>
@@ -632,6 +634,8 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   });
 })();
 
+document.querySelectorAll('a.email').forEach(function(a){
+  var e=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+e;a.textContent=e;});
 (function(){
   function ativar(caixa,aba,foco,marcar){
     caixa.querySelectorAll(':scope>.lista-abas [role=tab]').forEach(function(t){
