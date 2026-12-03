@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Comparar municípios | Prefeitura em Dia</title>
+<meta name="description" content="Evolução ano a ano dos indicadores de Rurópolis, Placas e Aveiro (PA).">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060A13">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;--surface-1:#fcfcfb;--page:#f9f9f7;--text-primary:#0b0b0b;--text-secondary:#52514e;--muted:#6b6a65;
+--grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,.10);--series-1:#2a78d6;--series-2:#eb6834;--series-3:#1baf7a;--series-4:#eda100;--series-5:#8a5cd6;
+--good:#0ca30c;--warning:#fab219;--serious:#ec835a;--critical:#d03b3b;--good-bg:#e3f4e3;--warning-bg:#fdf1d6;--serious-bg:#fbe6dd;--critical-bg:#f8e0e0;--neutro-bg:#efeee9}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--surface-1:#1a1a19;--page:#0d0d0d;--text-primary:#f0efec;
+--text-secondary:#c3c2b7;--muted:#9c9a93;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,.10);--series-1:#3987e5;--series-2:#d95926;--series-3:#199e70;--series-4:#c98500;--series-5:#a57ff0;
+--good-bg:#173317;--warning-bg:#3a2e10;--serious-bg:#3d2419;--critical-bg:#3d1c1c;--neutro-bg:#2a2a28}}
+:root[data-theme="dark"]{color-scheme:dark;--surface-1:#1a1a19;--page:#0d0d0d;--text-primary:#f0efec;--text-secondary:#c3c2b7;--muted:#9c9a93;--grid:#2c2c2a;
+--axis:#383835;--border:rgba(255,255,255,.10);--series-1:#3987e5;--series-2:#d95926;--series-3:#199e70;--series-4:#c98500;--series-5:#a57ff0;
+--good-bg:#173317;--warning-bg:#3a2e10;--serious-bg:#3d2419;--critical-bg:#3d1c1c;--neutro-bg:#2a2a28}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text-primary);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header h1{font-size:24px;margin:0 0 4px}
+header p{margin:0;color:var(--text-secondary)}
+nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0 8px;font-size:14px}
+nav a{color:var(--text-secondary)}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
+h2{font-size:18px;margin:0 0 4px}
+h3{font-size:16px;margin:20px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sub{color:var(--text-secondary);margin:0 0 8px}
+.mini{font-size:13px}
+.muted{color:var(--muted)}
+.resumo{font-weight:400;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tile{margin:0}
+.tile h3{margin:0}
+dl{margin:12px 0 0;display:grid;gap:8px}
+dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--grid);padding-top:8px}
+dt{color:var(--text-secondary);font-size:14px}
+dd{margin:0;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text-secondary);margin:8px 0}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
+.key-line{display:inline-block;width:16px;height:3px;border-radius:2px}
+.key-rect{display:inline-block;width:12px;height:12px;border-radius:3px}
+svg.chart{width:100%;height:auto;display:block;margin:8px 0;overflow:visible}
+.grid{stroke:var(--grid);stroke-width:1}
+.base{stroke:var(--axis);stroke-width:1}
+.limite{stroke:var(--text-secondary);stroke-width:1;stroke-dasharray:4 4}
+.tick{fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.fim{fill:var(--text-primary);font-size:12px}
+.linha{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ponto{stroke:var(--surface-1);stroke-width:2}
+.vazado{fill:var(--surface-1);stroke-width:2}
+.losango{stroke:var(--surface-1);stroke-width:2}
+.alvo,.alvo-r{fill:transparent;cursor:default;outline:none}
+.alvo:focus-visible,.alvo-r:focus-visible{stroke:var(--text-primary);stroke-width:1.5}
+.alvo-r:hover,.alvo-r:focus-visible{fill:var(--text-primary);fill-opacity:.05}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--text-secondary);font-size:14px}
+.tabela{overflow-x:auto;margin-top:8px;position:relative}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{color:var(--text-secondary);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.grade td{min-width:96px}
+.chip{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:1px 8px 1px 6px;font-size:12px;margin:1px 0;white-space:nowrap;
+border:1px solid transparent;color:var(--text-primary)}
+.chip b{font-size:11px}
+.chip.quebra{white-space:normal;border-radius:10px;align-items:flex-start}
+dl .ind{flex-direction:column;gap:4px}
+dl .ind dd{font-weight:400;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.par{color:var(--text-secondary);font-size:14px}
+.par b{color:var(--text-primary);font-weight:600}
+.chip.good{background:var(--good-bg);border-color:var(--good)}
+.chip.warning{background:var(--warning-bg);border-color:var(--warning)}
+.chip.serious{background:var(--serious-bg);border-color:var(--serious)}
+.chip.critical{background:var(--critical-bg);border-color:var(--critical)}
+.chip.neutro{background:var(--neutro-bg);border-color:var(--axis)}
+.chip:focus-visible{outline:2px solid var(--text-primary);outline-offset:1px}
+.sr{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.achados{margin:8px 0;padding-left:20px;color:var(--text-primary)}
+.orcamento{border-width:2px}
+.orc-mun{border-top:1px solid var(--grid);margin-top:20px;padding-top:4px}
+h4{font-size:15px;margin:18px 0 4px}
+.numeros-orc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.numeros-orc>div,.destaque-orc{background:var(--page);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.destaque-orc{background:var(--warning-bg);margin:12px 0}
+.rot{margin:0;font-size:13px;color:var(--text-secondary)}
+.grande{margin:2px 0;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.numeros-orc .mini,.destaque-orc .mini{margin:0}
+tr.realce td{font-weight:600;background:var(--neutro-bg)}
+.fonte{font-size:12px;color:var(--muted);margin:12px 0 0}
+#tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-secondary);border:1px solid var(--border);
+border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.12);max-width:280px;display:none;z-index:10}
+#tip strong{display:block;color:var(--text-primary);font-size:13px}
+footer{font-size:13px;color:var(--muted);margin-top:24px}
+footer a{color:var(--text-secondary)}
+
+:root,:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#060A13; --bg-2:#0A101D; --card:#0E1524; --card-2:#131C2E; --borda:rgba(148,163,184,.14); --borda-2:rgba(148,163,184,.28);
+  --texto:#E8ECF4; --texto-2:#A6B0C3; --texto-3:#7C889D; --acento:#10B981; --acento-h:#34D399; --acento-2:#34D399; --link:#6EE7B7; --acento-tx:#03241A;
+  --sombra:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.35);
+  --ok-bg:rgba(16,185,129,.12); --ok-tx:#6EE7B7; --ok-bd:rgba(16,185,129,.35); --ok-pt:#10B981;
+  --at-bg:rgba(245,158,11,.12); --at-tx:#FCD34D; --at-bd:rgba(245,158,11,.38); --at-pt:#F59E0B;
+  --pe-bg:rgba(239,68,68,.12); --pe-tx:#FCA5A5; --pe-bd:rgba(239,68,68,.38); --pe-pt:#EF4444;
+  --di-bg:rgba(129,140,248,.14); --di-tx:#C7D2FE; --di-bd:rgba(129,140,248,.42); --di-pt:#818CF8;
+  --in-bg:rgba(148,163,184,.12); --in-tx:#CBD5E1; --in-bd:rgba(148,163,184,.3); --in-pt:#94A3B8;
+  --f-ui:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  /* variáveis dos gráficos e blocos herdados do painel */
+  --page:var(--bg); --surface-1:var(--card); --text-primary:var(--texto); --text-secondary:var(--texto-2); --muted:var(--texto-3);
+  --grid:rgba(148,163,184,.12); --axis:#5B6478; --border:var(--borda);
+  --series-1:#5B8DEF; --series-2:#F08A4B; --series-3:#2EC4A0; --series-4:#E3B341; --series-5:#B48CF2;
+  --good:#10B981; --warning:#F59E0B; --serious:#818CF8; --critical:#EF4444;
+  --good-bg:var(--ok-bg); --warning-bg:var(--at-bg); --serious-bg:var(--di-bg); --critical-bg:var(--pe-bg); --neutro-bg:var(--in-bg)}
+*{box-sizing:border-box}
+html{scroll-padding-top:110px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--texto);font-family:var(--f-ui);font-size:16px;line-height:1.6;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.num{font-family:var(--f-num);font-weight:600;letter-spacing:-.02em}
+.dentro{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acento-2);outline-offset:2px;border-radius:6px}
+main.conteudo{max-width:none;margin:0;padding:0}
+/* menu flutuante */
+.topo{position:sticky;top:0;z-index:30;padding:12px 0;background:linear-gradient(var(--bg) 30%,rgba(6,10,19,0))}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(14,21,36,.78);backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid var(--borda);border-radius:16px;padding:8px 8px 8px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.marca-site{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.02em;line-height:1.05}
+.marca-site small{display:block;font-size:9.5px;font-weight:700;color:var(--texto-3);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.nome-marca{font-size:19px;letter-spacing:-.025em}
+.nome-marca b{color:var(--acento);font-weight:800}
+.marca-rodape{display:block;width:260px;height:auto;margin:0 0 24px}
+@media (max-width:420px){.marca-site small{display:none}}
+.marca-site svg{flex:none}
+.topo nav{display:flex;gap:2px;align-items:center}
+.topo nav a{color:var(--texto-2);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:10px}
+.topo nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.topo nav a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.09)}
+.topo nav a.cta{background:var(--acento);color:var(--acento-tx);margin-left:6px;padding:9px 16px}
+.topo nav a.cta:hover{background:var(--acento-h);color:var(--acento-tx)}
+.menu{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--borda-2);border-radius:11px;background:transparent;color:#fff;cursor:pointer}
+@media (max-width:860px){
+  .js .menu{display:inline-flex}
+  .js .topo nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;padding:6px 0 4px}
+  .js .topo nav.aberto{display:flex}
+  .topo nav{flex-wrap:wrap}
+  .js .topo nav a{padding:12px}
+  .js .topo nav a.cta{margin:6px 0 0;text-align:center}
+}
+/* abertura */
+.hero{position:relative;overflow:hidden;margin-top:-76px;padding:128px 0 72px;
+  background-color:var(--bg);
+  background-image:radial-gradient(760px 460px at 78% 8%,rgba(16,185,129,.20),transparent 62%),
+    radial-gradient(620px 420px at 8% 0%,rgba(56,189,248,.12),transparent 60%),
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px}
+.hero::before{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero .dentro{position:relative;z-index:1}
+.selo-topo{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--acento-2);background:rgba(16,185,129,.08);
+  border:1px solid rgba(16,185,129,.35);border-radius:999px;padding:6px 14px 6px 12px;margin:0 0 22px}
+.selo-topo i{width:7px;height:7px;border-radius:50%;background:var(--ok-pt);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.hero h1{font-weight:800;font-size:clamp(40px,6.4vw,72px);line-height:1.06;letter-spacing:-.015em;word-spacing:.04em;margin:0 0 20px;text-wrap:balance;color:#fff}
+.hero h1 .destaque{color:var(--acento-2)}
+.hero .lead{font-size:clamp(17px,2vw,19px);color:var(--texto-2);margin:0 0 28px;max-width:56ch}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;text-decoration:none;border-radius:12px;padding:14px 22px;border:1px solid transparent}
+.btn-1{background:var(--acento);color:var(--acento-tx);box-shadow:0 10px 30px rgba(16,185,129,.28)}
+.btn-1:hover{background:var(--acento-h)}
+.btn-2{background:rgba(255,255,255,.04);color:#fff;border-color:var(--borda-2)}
+.btn-2:hover{background:rgba(255,255,255,.08)}
+.hero .migalha{font-size:14px;margin:0 0 12px;color:var(--texto-3)}
+.hero .migalha a{color:var(--texto-2)}
+.hero-mun{padding-bottom:48px}
+.hero-mun h1{font-size:clamp(38px,5.6vw,62px)}
+.etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.etiquetas li{background:rgba(255,255,255,.04);border:1px solid var(--borda);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--texto-2);font-weight:500}
+.intro{max-width:860px;margin:0 0 30px}
+.intro h1{font-size:clamp(32px,4.8vw,54px);margin:0 0 14px}
+.intro .lead{margin:0 0 6px}
+/* "Consulte por assunto": painéis e atalhos diretos para as abas de cada município */
+.explorar{margin:30px 0 0}
+.exp-cab{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:0 0 16px}
+.exp-cab h2{margin:0;font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.03em;color:#fff}
+.exp-sel{display:none}
+.js .exp-sel{display:inline-flex}
+.exp-grupo+.exp-grupo{margin-top:22px}
+.exp-grupo[hidden]{display:none}
+.exp-grupo h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
+.js .exp-grupo h3{display:none}
+.perguntas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.pergunta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;height:100%;box-sizing:border-box;
+  background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:15px 16px;text-decoration:none;color:inherit;
+  transition:border-color .15s,transform .15s,background .15s}
+.pergunta:hover{border-color:rgba(16,185,129,.6);background:var(--card-2);transform:translateY(-2px)}
+.pergunta .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(16,185,129,.12);color:#6EE7B7}
+.pergunta .tx{display:grid;gap:3px;min-width:0}
+.pergunta b{font-size:15.5px;font-weight:700;color:#fff;line-height:1.3}
+.pergunta small{font-size:13px;color:var(--texto-3);line-height:1.35}
+.pergunta .carimbo{justify-self:start;margin-top:3px}
+.pergunta .vai{color:var(--texto-3)}
+.pergunta:hover .vai{color:var(--acento-2)}
+@media (prefers-reduced-motion:reduce){.pergunta:hover,.painel-card:hover{transform:none}}
+.perguntas.destaques{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-bottom:12px}
+.pergunta.destaque{grid-template-columns:auto minmax(0,1fr) auto;padding:20px;border-color:rgba(16,185,129,.45);
+  background:linear-gradient(180deg,rgba(16,185,129,.12),var(--card))}
+.pergunta.destaque .ic{width:50px;height:50px;border-radius:14px;background:rgba(16,185,129,.18)}
+.pergunta.destaque b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.pergunta.destaque small{font-size:13.5px;color:var(--texto-2)}
+.exp-tit{margin:0 0 14px;font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.03em;color:#fff}
+.paineis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:0 0 34px;padding:0;list-style:none}
+.paineis li[hidden]{display:none}
+.painel-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;height:100%;box-sizing:border-box;
+  background:linear-gradient(180deg,rgba(16,185,129,.10),var(--card));border:1px solid rgba(16,185,129,.35);border-radius:16px;
+  padding:16px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.painel-card:hover{border-color:rgba(16,185,129,.8);transform:translateY(-2px)}
+.painel-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(16,185,129,.16);color:#6EE7B7}
+.painel-card .tx{display:grid;gap:2px;min-width:0}
+.painel-card small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-3)}
+.painel-card b{font-size:19px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.painel-card .placar{margin-top:6px;gap:4px;display:flex;flex-wrap:wrap;flex-direction:row}
+.painel-card .placar .carimbo{font-size:11.5px}
+.painel-card.comparar{background:var(--card);border-color:var(--borda)}
+.painel-card.comparar .ic{background:rgba(56,189,248,.14);color:#7DD3FC}
+.painel-card .vai{color:var(--texto-3)}
+.painel-card:hover .vai{color:var(--acento-2)}
+[data-abas]{scroll-margin-top:84px}
+.painel-aba [id]{scroll-margin-top:150px}
+/* públicos */
+.publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.publicos{grid-template-columns:1fr}}
+.publico{background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:24px;display:grid;gap:10px;align-content:start}
+.publico .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.publico .ic.a{background:rgba(16,185,129,.14);color:#6EE7B7} .publico .ic.b{background:rgba(56,189,248,.14);color:#7DD3FC}
+.publico .ic.c{background:rgba(245,158,11,.14);color:#FCD34D}
+.publico h3{margin:4px 0 0;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.publico p{margin:0;font-size:14.5px;color:var(--texto-2)}
+.publico a{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--acento-2)}
+.publico a:hover{text-decoration:underline}
+/* faixas e títulos de seção */
+.banda{padding:72px 0}
+.banda-2{background:var(--bg-2);border-block:1px solid var(--borda)}
+/* página inicial: seções seguidas, sem vão nem troca de fundo entre elas */
+.hero.hero-inicio{padding-bottom:28px}
+.banda.junta{padding:36px 0}
+.banda.junta:last-child{padding-bottom:72px}
+.sobre-titulo{margin:0 0 10px;font-family:var(--f-num);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acento-2)}
+.sobre-titulo::before{content:"// ";color:var(--texto-3)}
+.secao-titulo{font-size:clamp(30px,4.4vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0 0 12px;color:#fff;text-wrap:balance}
+.secao-sub{margin:0 0 28px;color:var(--texto-2);max-width:66ch;font-size:17px}
+/* filtro */
+.filtro{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.js .filtro{display:flex}
+.filtro .rot{font-family:var(--f-num);font-size:12px;font-weight:600;color:var(--texto-3);text-transform:uppercase;letter-spacing:.1em}
+.segmentado{display:inline-flex;gap:6px;flex-wrap:wrap}
+.segmentado button{font:inherit;font-size:14px;font-weight:600;color:var(--texto-2);background:rgba(255,255,255,.03);border:1px solid var(--borda-2);border-radius:999px;padding:8px 16px;cursor:pointer}
+.segmentado button:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.segmentado button[aria-pressed="true"]{background:#fff;color:#0B1020;border-color:#fff}
+/* legenda dos selos */
+.legenda{background:var(--card);border:1px solid var(--borda);border-radius:14px;margin:0 0 20px}
+.legenda summary{list-style:none;cursor:pointer;padding:13px 18px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff}
+.legenda summary::-webkit-details-marker{display:none}
+.legenda summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--texto-3);border-bottom:2px solid var(--texto-3);transform:rotate(45deg);margin-top:-4px}
+.legenda[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.legenda ul{list-style:none;margin:0;padding:0 18px 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px}
+.legenda li{display:grid;gap:7px;align-content:start;font-size:13.5px;color:var(--texto-2);line-height:1.45}
+@media (max-width:900px){.legenda ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.legenda ul{grid-template-columns:1fr}}
+/* selos */
+.selo{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;line-height:1;border:1px solid;border-radius:999px;padding:5px 10px 5px 8px;white-space:nowrap;justify-self:start}
+.selo i{flex:none;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;font-style:normal;font-size:10px;font-weight:800;line-height:1;color:var(--bg)}
+.selo.ok{background:var(--ok-bg);color:var(--ok-tx);border-color:var(--ok-bd)} .selo.ok i{background:var(--ok-pt)}
+.selo.atencao{background:var(--at-bg);color:var(--at-tx);border-color:var(--at-bd)} .selo.atencao i{background:var(--at-pt)}
+.selo.pend{background:var(--pe-bg);color:var(--pe-tx);border-color:var(--pe-bd)} .selo.pend i{background:var(--pe-pt)}
+.selo.diverg{background:var(--di-bg);color:var(--di-tx);border-color:var(--di-bd)} .selo.diverg i{background:var(--di-pt)}
+.selo.info{background:var(--in-bg);color:var(--in-tx);border-color:var(--in-bd)} .selo.info i{background:var(--in-pt)}
+/* cartões dos municípios */
+.cidades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.cidades{grid-template-columns:1fr}}
+.cidade{background:var(--card);border:1px solid var(--borda);border-radius:20px;display:flex;flex-direction:column;min-width:0;overflow:hidden;box-shadow:var(--sombra)}
+.cidade[hidden]{display:none}
+.cab-cidade{padding:22px 22px 18px;border-bottom:1px solid var(--borda);display:grid;gap:10px;
+  background:radial-gradient(420px 160px at 0% 0%,rgba(16,185,129,.16),transparent 70%),var(--card-2)}
+.cab-cidade h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.035em;display:flex;align-items:center;gap:10px;line-height:1.1;color:#fff}
+.cab-cidade h2 svg{color:var(--acento-2)}
+.cab-cidade .meta{margin:0;font-size:14px;color:var(--texto-2);font-weight:500}
+.placar{display:flex;flex-wrap:wrap;gap:6px}
+.pilares{display:grid;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+.pilar{padding:18px 22px;border-bottom:1px solid var(--borda);display:grid;gap:10px;min-width:0}
+.pilar .cab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pilar h3{margin:0;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--texto-2);display:flex;align-items:center;gap:8px}
+.pilar h3 svg{color:var(--acento-2);flex:none}
+.pilar .manchete{margin:0;font-size:18.5px;font-weight:700;line-height:1.3;letter-spacing:-.02em;color:#fff;text-wrap:pretty}
+.pilar .fonte-mini{margin:0;font-size:12px;color:var(--texto-3)}
+.pilar details.mais summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--acento-2);list-style:none;display:inline-flex;align-items:center;gap:4px}
+.pilar details.mais summary::-webkit-details-marker{display:none}
+.pilar details.mais summary::after{content:"+"}
+.pilar details.mais[open] summary::after{content:"−"}
+.pilar details.mais p{margin:8px 0 6px;font-size:14px;color:var(--texto-2)}
+.pilar details.mais a{font-size:13.5px;font-weight:700;text-decoration:none}
+.rodape-cidade{padding:18px 22px 22px;margin-top:auto}
+.botao{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:var(--acento);color:var(--acento-tx);text-decoration:none;font-weight:700;
+  font-size:15px;padding:14px 18px;border-radius:12px}
+.botao:hover{background:var(--acento-h)}
+.grade-pilares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 8px;padding:0;list-style:none}
+@media (max-width:760px){.grade-pilares{grid-template-columns:1fr}}
+.grade-pilares .pilar{background:var(--card);border:1px solid var(--borda);border-radius:16px}
+/* micro-visualizações */
+.progresso{display:grid;gap:6px}
+.progresso .trilho{height:8px;background:rgba(148,163,184,.16);border-radius:999px;overflow:hidden}
+.progresso .cheio{height:100%;background:linear-gradient(90deg,var(--acento),var(--acento-2));border-radius:999px}
+.progresso .rotulos{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--texto-2);flex-wrap:wrap}
+.progresso .num,.contagens .num,.linha-ind .num,.pares .num{color:#fff}
+.segmentos{display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px}
+.segmentos span{display:block;height:100%}
+.segmentos .s-ok{background:var(--ok-pt)} .segmentos .s-at{background:var(--at-pt)} .segmentos .s-pe{background:var(--pe-pt)}
+.contagens{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--texto-2);margin:6px 0 0;padding:0;list-style:none}
+.contagens li{display:inline-flex;align-items:center;gap:6px}
+.contagens i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.fontes-lado{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.fonte-valor{border:1px solid var(--borda);border-radius:11px;padding:9px 11px;display:grid;gap:2px;background:var(--card-2)}
+.fonte-valor .quem{font-size:12px;color:var(--texto-3);font-weight:600}
+.fonte-valor .num{font-size:19px;color:#fff}
+.fonte-valor .res{font-size:12px;font-weight:700}
+.fonte-valor.cumpre{border-color:var(--ok-bd);background:var(--ok-bg)} .fonte-valor.cumpre .res{color:var(--ok-tx)}
+.fonte-valor.abaixo{border-color:var(--pe-bd);background:var(--pe-bg)} .fonte-valor.abaixo .res{color:var(--pe-tx)}
+.ind-titulo{margin:0;font-size:13px;font-weight:600;color:var(--texto-2)}
+.linha-ind{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:13.5px;color:var(--texto-2);border-top:1px dashed var(--borda-2);padding-top:8px}
+.linha-ind b{color:#fff;font-weight:600}
+.pares{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--texto-2)}
+.pares .num{font-size:15px}
+/* números-chave */
+.chaves{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0}
+.chave{background:rgba(14,21,36,.85);border:1px solid var(--borda-2);border-radius:16px;padding:16px 18px;min-width:0;color:var(--texto);backdrop-filter:blur(6px)}
+.chave .rot{margin:0;font-size:11.5px;color:var(--texto-3);text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+.chave .num{display:block;margin:8px 0 4px;font-size:30px;line-height:1.05;color:#fff}
+.chave .nota{margin:0;font-size:13px;color:var(--texto-2)}
+.chave.destaque{border-color:var(--at-bd);background:linear-gradient(180deg,rgba(245,158,11,.14),rgba(14,21,36,.85))}
+.chave.destaque .num{color:var(--at-tx)}
+.chaves-aba{margin:6px 0 22px}
+.chave .real{margin:2px 0 6px;font-size:15px;color:var(--texto)}
+.chave .real b{color:#fff}
+@media (min-width:1100px){.chaves-fundeb{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.chave.orcado .real{font-size:13px;margin:2px 0 4px}
+.chave .mini-orc{width:100%;border-collapse:collapse;margin:4px 0 6px;font-size:11.5px;line-height:1.3}
+.chave .mini-orc th,.chave .mini-orc td{padding:2px 0 2px 6px;border-bottom:1px solid var(--borda-2);text-align:right;white-space:nowrap;color:var(--texto-2)}
+.chave .mini-orc th:first-child,.chave .mini-orc td:first-child{text-align:left;padding-left:0;white-space:normal}
+.chave .mini-orc th{color:var(--texto-3);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.chave.orcado .nota{font-size:11.5px}
+.chave .nota a{color:inherit;text-decoration:underline}
+.chaves-aba .chave{background:var(--card-2)}
+.chaves-aba .chave .num{font-size:clamp(21px,2.3vw,26px);white-space:nowrap}
+.rotulo-limite{fill:var(--texto-2)}
+/* abas em pílulas */
+.abas{margin:0}
+.lista-abas{display:none}
+.abas.js>.lista-abas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 0 20px}
+.abas.js>.lista-abas::-webkit-scrollbar{display:none}
+.abas.fixa.js>.lista-abas{position:sticky;top:76px;z-index:6;padding:10px;margin:0 0 20px;background:rgba(14,21,36,.9);backdrop-filter:blur(12px);
+  border:1px solid var(--borda);border-radius:16px}
+.lista-abas button{font:inherit;font-weight:600;font-size:14.5px;color:var(--texto-2);background:rgba(255,255,255,.03);border:1px solid var(--borda-2);border-radius:999px;
+  padding:9px 16px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.lista-abas button:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.lista-abas button[aria-selected="true"]{background:#fff;color:#0B1020;border-color:#fff}
+.lista-abas .ponto{width:7px;height:7px;border-radius:50%;flex:none}
+.lista-abas .ponto.ok{background:var(--ok-pt)} .lista-abas .ponto.atencao{background:var(--at-pt)}
+.lista-abas .ponto.pend{background:var(--pe-pt)} .lista-abas .ponto.diverg{background:var(--di-pt)} .lista-abas .ponto.info{background:var(--in-pt)}
+.abas.mini.js>.lista-abas{display:flex;flex-wrap:wrap;margin:4px 0 12px}
+/* barra principal: no computador as abas quebram linha em vez de sumir na borda; no celular deslizam para o lado,
+   com um esmaecimento na borda indicando que há mais abas */
+@media (min-width:861px){.abas.fixa.js>.lista-abas{flex-wrap:wrap;overflow:visible}
+  .abas.fixa .lista-abas button{font-size:14px;padding:8px 14px}}
+@media (max-width:860px){.abas.fixa.js>.lista-abas{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:36px}}
+.abas.mini .lista-abas button{font-size:13px;padding:6px 12px}
+.painel-aba>.titulo-aba{display:none}
+.abas:not(.js) .painel-aba>.titulo-aba{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;margin:28px 0 8px;color:#fff}
+/* blocos herdados do painel */
+.card{background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:24px;box-shadow:var(--sombra);margin:0 0 16px}
+.card h2{font-weight:800;font-size:23px;letter-spacing:-.03em;text-wrap:balance;color:#fff}
+.card h3,.card h4{font-weight:700;letter-spacing:-.01em;color:#fff}
+.card .sub{max-width:80ch}
+.grande{font-family:var(--f-num);font-weight:600;letter-spacing:-.02em;color:#fff}
+.numeros-orc>div,.destaque-orc{background:var(--card-2)}
+.destaque-orc{background:var(--at-bg);border-color:var(--at-bd)}
+th{color:var(--texto-2)}
+td.n,th.n{font-family:var(--f-num);font-size:12.5px}
+tr.realce td{background:rgba(16,185,129,.1)}
+svg.chart{max-height:360px}
+.chart text{font-family:var(--f-num)}
+.rotulo-barra{fill:#fff;font-size:12px;font-weight:600}
+.fim{fill:#fff}
+details.ver-tabela{margin:8px 0 4px}
+details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--acento-2)}
+.chip{font-weight:600}
+#tip{background:#111A2C;border-color:var(--borda-2);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+/* barras horizontais */
+.cobertura{margin:4px 0 18px}
+.cobertura h3{margin:14px 0 6px}
+.cob-escala{display:flex;justify-content:space-between;font-size:12px;color:var(--texto-3);font-family:var(--f-num);
+  margin:0 0 4px;padding-left:calc(min(190px,34%) + 16px)}
+.coberturas{display:grid;gap:4px}
+.cob{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);grid-template-areas:"nome trilho" "nome valor";column-gap:10px;
+  align-items:center;border-radius:8px;padding:4px 6px;font-size:14px}
+.cob:hover,.cob:focus-visible{background:rgba(255,255,255,.04)}
+.cob .nome{grid-area:nome;overflow:hidden;text-overflow:ellipsis}
+.cob .trilho{grid-area:trilho;height:10px;border-radius:99px;background:repeating-linear-gradient(135deg,rgba(148,163,184,.10) 0 6px,rgba(148,163,184,.22) 6px 12px);overflow:hidden}
+.cob .barra{display:block;height:100%;background:var(--ok-pt);border-radius:99px}
+.cob .valor{grid-area:valor;font-size:12.5px;color:var(--texto-3)}
+.cob.parado .nome{color:#fff;font-weight:700}
+.cob.parado .barra{background:var(--at-pt)}
+.cob.parado .valor{color:var(--at-tx)}
+@media (max-width:560px){.cob{grid-template-columns:1fr;grid-template-areas:"nome" "trilho" "valor";row-gap:4px}.cob-escala{padding-left:6px}}
+.hbarras{display:grid;gap:6px;margin:8px 0}
+.hb{display:grid;grid-template-columns:minmax(110px,190px) 1fr auto;gap:10px;align-items:center;border-radius:8px;padding:3px 6px;font-size:14px}
+.hb:hover,.hb:focus-visible{background:rgba(255,255,255,.04)}
+.hb .nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .trilho{height:12px;position:relative}
+.hb .barra{position:absolute;left:0;top:0;bottom:0;background:var(--series-1);border-radius:0 4px 4px 0;min-width:2px}
+.hb.realce .nome{font-weight:700;color:#fff}
+.hb.realce .barra{background:var(--series-2)}
+.hb .valor{color:var(--texto-2);white-space:nowrap;font-size:13px;font-family:var(--f-num)}
+.hb .valor b{color:#fff;font-weight:600}
+.hbarras.largo .hb{grid-template-columns:minmax(150px,320px) 1fr auto}
+.hbarras.ranking .hb .nome{white-space:normal;overflow:visible}
+@media (max-width:560px){.hb,.hbarras.largo .hb{grid-template-columns:1fr auto}.hb .trilho{grid-column:1 / -1;grid-row:2}}
+/* matriz ano a ano */
+.matriz{border-collapse:separate;border-spacing:6px;width:100%;margin:4px -6px 8px;font-size:14px}
+.matriz th{font-weight:600;color:var(--texto-2);text-align:left;padding:0 4px;border:0}
+.matriz td{padding:0;border:0}
+.celula{display:flex;flex-direction:column;gap:2px;border-radius:11px;padding:8px 10px;min-width:96px;border:1px solid transparent;height:100%}
+.celula b{font-size:14px;display:flex;align-items:center;gap:5px}
+.celula span{font-size:12px;color:var(--texto-2);font-family:var(--f-num)}
+.celula.good{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-tx)} .celula.warning{background:var(--at-bg);border-color:var(--at-bd);color:var(--at-tx)}
+.celula.serious{background:var(--di-bg);border-color:var(--di-bd);color:var(--di-tx)} .celula.critical{background:var(--pe-bg);border-color:var(--pe-bd);color:var(--pe-tx)}
+.celula.neutro{background:var(--in-bg);border-color:var(--in-bd);color:var(--in-tx)}
+.legenda-status{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--texto-2);margin:4px 0 8px}
+.legenda-status>span{display:inline-flex;align-items:center;gap:6px}
+.legenda-status i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.multiplos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 28px}
+.multiplos h3{margin:8px 0 0;display:flex;align-items:center;gap:8px}
+/* como funciona */
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:passo}
+@media (max-width:900px){.passos{grid-template-columns:1fr}}
+.passos li{background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:24px;counter-increment:passo}
+.passos li::before{content:"0" counter(passo);display:block;font-family:var(--f-num);font-weight:600;color:var(--acento-2);font-size:14px;margin-bottom:12px}
+.passos h3{margin:0 0 6px;font-size:18px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.passos p{margin:0;font-size:14.5px;color:var(--texto-2)}
+.banda a.ir{display:inline-flex;align-items:center;gap:8px;margin-top:24px;color:#fff;font-weight:700;text-decoration:none;
+  border:1px solid var(--borda-2);border-radius:12px;padding:12px 18px}
+.banda a.ir:hover{background:rgba(255,255,255,.06)}
+/* rodapé */
+.rodape{background:#04070D;border-top:1px solid var(--borda);padding:44px 0 30px;font-size:14px;color:var(--texto-3)}
+.rodape .colunas{display:grid;grid-template-columns:1.3fr 1.2fr 1fr;gap:32px}
+@media (max-width:1000px){.rodape .colunas{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.rodape .colunas{grid-template-columns:1fr}}
+.rodape h2{font-size:15px;font-weight:800;color:#fff;margin:0 0 10px}
+.rodape p{margin:0 0 8px}
+.rodape a{color:var(--texto-2)}
+.rodape ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+@media (max-width:420px){.rodape ul{grid-template-columns:1fr}}
+.rodape ul a{text-decoration:none;font-weight:500}
+.rodape ul a:hover{color:#fff;text-decoration:underline}
+.rodape .base{border-top:1px solid var(--borda);margin-top:28px;padding-top:18px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rodape .base .num{color:var(--texto-2)}
+/* páginas internas */
+.hero+.dentro{padding-top:8px;padding-bottom:64px}
+.metodo{max-width:84ch}
+.metodo .bloco{background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:8px 24px 22px;margin:0 0 16px}
+.metodo h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:22px 0 8px;color:#fff}
+.metodo p{color:var(--texto-2)}
+.metodo dl{display:grid;gap:10px;margin:0}
+.metodo dl div{display:block;border:0;padding:0}
+.metodo dt{font-weight:700;color:#fff}
+.metodo dd{margin:0 0 4px;color:var(--texto-2);font-weight:400}
+.metodo table{border-collapse:collapse;width:100%;font-size:15px}
+.metodo th,.metodo td{text-align:left;border-bottom:1px solid var(--borda);padding:9px 8px 9px 0;vertical-align:top}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.topo nav{margin:0;font-size:inherit}
+/* arrecadômetro: receita prevista no orçamento distribuída por igual ao longo do ano */
+.arrecadometro{margin:0 0 8px}
+.arrec-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.arrec{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(16,185,129,.10),rgba(14,21,36,.92) 55%);border:1px solid var(--ok-bd);
+  border-radius:18px;padding:18px 22px 16px;box-shadow:var(--sombra)}
+.arrec-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+.arrec-rot{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acento-2)}
+.arrec-rot i{width:8px;height:8px;border-radius:50%;background:var(--ok-pt);box-shadow:0 0 0 4px rgba(16,185,129,.18);animation:pulsa 2s ease-in-out infinite}
+@keyframes pulsa{50%{box-shadow:0 0 0 7px rgba(16,185,129,.04)}}
+.arrec-muni{margin:0;font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.1;color:#fff;letter-spacing:-.01em}
+.arrec-muni small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-3);margin-bottom:3px}
+.arrec-cab{align-items:flex-start;padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--borda)}
+.arrec-col{display:flex;flex-direction:column;gap:10px}
+.arrec-col>.arrec{flex:1}
+.fundeb-caixa{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 14px;padding:14px 18px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(14,21,36,.92) 60%);border:1px solid rgba(129,140,248,.35);
+  color:var(--texto);text-decoration:none;box-shadow:var(--sombra);transition:border-color .15s,transform .15s}
+.fundeb-caixa:hover,.fundeb-caixa:focus-visible{border-color:rgba(165,180,252,.8);transform:translateY(-1px)}
+.fundeb-caixa .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(129,140,248,.18);color:#C7D2FE;grid-row:span 2}
+.fundeb-caixa .rot{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C7D2FE}
+.fundeb-caixa .val{font-size:clamp(20px,2.6vw,26px);font-weight:800;color:#fff;line-height:1.15}
+.fundeb-caixa .det{grid-column:2/4;font-size:13px;color:var(--texto-2)}
+.fundeb-caixa .vai{grid-row:1/3;grid-column:3;color:#C7D2FE}
+.arrec-valor{margin:2px 0 10px;font-size:clamp(28px,4.6vw,46px);line-height:1.1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.arrec-valor small{font-size:.5em;color:var(--texto-2);margin-right:.25em}
+.arrec-trilho{position:relative;height:10px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden}
+.arrec-trilho i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#059669,var(--acento-2))}
+.arrec-pe{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:9px 0 0;font-size:13.5px;color:var(--texto-2)}
+.arrec-pe b{color:var(--texto);font-weight:700}
+.arrec-fonte{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--borda);font-size:12px;line-height:1.5;color:var(--texto-3)}
+.arrec-fonte b{color:var(--texto-2);font-weight:600}
+.arrec-nota{margin:10px 0 0;font-size:12.5px;color:var(--texto-3);max-width:110ch}
+.arrec-link{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;font-weight:700;font-size:14px;color:var(--link);text-decoration:none}
+.arrec-link:hover{text-decoration:underline}
+.arrec.area{padding:14px 18px 12px;background:var(--card);border-color:var(--borda)}
+.arrec.area .arrec-valor{font-size:clamp(22px,2.6vw,28px);margin:4px 0 8px}
+.area-nome{font-weight:800;font-size:15.5px;color:#fff}
+.area-pct{font-size:12.5px;color:var(--acento-2)}
+.area-det{margin:6px 0 0;font-size:12px;color:var(--texto-3);line-height:1.5}
+.arrec-grade.areas{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.arrec-bloco{padding:48px 0 8px}
+.arrec-sub{font-weight:700;margin:22px 0 6px}
+.arrec-lista{margin:0;padding-left:20px;color:var(--texto-2);font-size:14.5px}
+.tabela-rolagem{overflow-x:auto}
+.arrec-tab{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px;background:var(--card);border:1px solid var(--borda);border-radius:14px}
+.arrec-tab th,.arrec-tab td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--borda);vertical-align:top;color:var(--texto-2)}
+.arrec-tab th{color:var(--texto-3);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.arrec-tab td.num{text-align:right;white-space:nowrap;color:var(--texto)}
+.arrec-tab tr.total td{font-weight:800;color:#fff;border-bottom:0}
+@media (prefers-reduced-motion:reduce){.arrec-rot i{animation:none}}
+/* três municípios lado a lado em tela larga (sem cartão sozinho na segunda linha) */
+@media (min-width:1120px){
+  .cidades,.arrec-grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .arrec-valor{font-size:clamp(24px,2.4vw,31px)}
+}
+/* celular: arrecadômetros em faixa que desliza para o lado, um cartão por vez */
+@media (max-width:767px){
+  .arrec-grade{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;margin:0 -20px;padding-left:20px;padding-right:20px;scroll-padding-left:20px;overscroll-behavior-x:contain}
+  .arrec-grade>.arrec-col{flex:0 0 88%;scroll-snap-align:start}
+  .arrec-grade.um{display:grid;margin:0;padding:0}
+  .arrec-valor{font-size:clamp(24px,7.4vw,34px)}
+  .pergunta{padding-top:12px;padding-bottom:12px}
+}
+.pular{position:absolute;left:12px;top:-60px;z-index:100;background:var(--acento);color:var(--acento-tx);font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none}
+.pular:focus{top:12px}
+main.conteudo:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.arrec-grade.um{grid-template-columns:1fr}
+.arrec-fonte{font-size:13px}
+.arrec-nota{font-size:13.5px;color:var(--texto-2)}
+.arrec-det{margin:6px 0 0}
+.arrec-det summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--link)}
+.arrec-det .arrec-fonte{border-top:0;padding-top:0;margin-top:6px}
+.arrec-pausa{margin-left:6px;font:inherit;font-weight:700;color:var(--link);background:transparent;border:1px solid var(--borda-2);border-radius:999px;padding:2px 12px;cursor:pointer}
+.arrec-pausa:hover{background:rgba(255,255,255,.06)}
+/* menu Municípios */
+.munis-menu{position:relative}
+.munis-menu>summary{list-style:none;cursor:pointer;color:var(--texto-2);font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:10px;display:flex;align-items:center;gap:6px}
+.munis-menu>summary::-webkit-details-marker{display:none}
+.munis-menu>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.munis-menu[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.munis-menu>summary:hover,.munis-menu[open]>summary,.munis-menu.atual>summary{color:#fff;background:rgba(255,255,255,.07)}
+.munis-lista{position:absolute;top:calc(100% + 8px);left:0;z-index:40;min-width:220px;display:flex;flex-direction:column;gap:2px;padding:6px;
+  background:var(--card);border:1px solid var(--borda-2);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.topo nav .munis-lista a{padding:10px 12px}
+@media (max-width:860px){.munis-lista{position:static;min-width:0;box-shadow:none;border:0;background:transparent;padding:0 0 4px 14px}}
+/* seletor de município no topo (precisa de JavaScript; sem ele tudo aparece) */
+.escolha{display:none;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:22px 0 0}
+.js .escolha{display:flex}
+.escolha .rot{font-family:var(--f-num);font-size:12.5px;font-weight:600;color:var(--texto-2);text-transform:uppercase;letter-spacing:.1em}
+.arrec-col[hidden],.exp-sel[hidden]{display:none}
+/* leitura: textos de apoio com no mínimo 13px (rótulos curtos em maiúsculas e gráficos ficam como estão) */
+.selo{font-size:13px}
+.pilar .fonte-mini,.fonte-valor .quem,.fonte-valor .res,td.n,th.n,.cob .valor,.area-pct,.area-det,.fonte,.cob-escala{font-size:13px}
+.celula span{font-size:12.5px}
+.pilar .fonte-mini,.area-det,.cob .valor{color:var(--texto-2)}
+/* siglas explicadas */
+abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,184,.65);text-underline-offset:3px;cursor:help;border-radius:3px}
+#sigla-pop{position:fixed;z-index:60;max-width:min(340px,calc(100vw - 16px));background:var(--card-2);color:var(--texto);border:1px solid var(--borda-2);
+  border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.5;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#sigla-pop strong{display:block;color:#fff;margin:0 0 3px;font-size:14px}
+#sigla-pop[hidden]{display:none}
+/* gráficos: traço mais grosso, grade e rótulos mais visíveis no fundo escuro */
+.linha{stroke-width:2.75}
+.ponto,.vazado,.losango{stroke-width:2.25}
+.grid{stroke:rgba(148,163,184,.2)}
+.tick{fill:var(--texto-2)}
+</style>
+</head>
+<body><a class="pular" href="#conteudo">Ir para o conteúdo principal</a><header class="topo"><div class="dentro"><div class="barra"><a class="marca-site" href="index.html"><svg width="38" height="40" viewBox="20 17 150 156" aria-hidden="true"><g transform="translate(15, 10)"><path fill="#F8FAFC" d="M80,10 C110,20 135,12 145,15 C148,40 152,80 135,115 C120,145 90,158 80,160 C70,158 40,145 25,115 C8,80 12,40 15,15 C25,12 50,20 80,10 Z"/><path fill="#0F172A" d="M80,15 C107,24 131,17 140,20 C143,42 146,78 131,110 C117,137 89,149 80,151 C71,149 43,137 29,110 C14,78 17,42 20,20 C29,17 53,24 80,15 Z"/><path fill="#E2E8F0" d="M80,21 C104,29 125,23 133,26 C136,46 138,76 125,105 C112,129 88,140 80,142 C72,140 48,129 35,105 C22,76 24,46 27,26 C35,23 56,29 80,21 Z"/><g transform="translate(48, 48)" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round"><rect x="0" y="0" width="8" height="6" stroke="none"/><line x1="14" y1="3" x2="60" y2="3"/><rect x="0" y="14" width="8" height="6" stroke="none"/><line x1="14" y1="17" x2="72" y2="17"/><rect x="0" y="28" width="8" height="6" stroke="none"/><line x1="14" y1="31" x2="52" y2="31"/><rect x="0" y="42" width="8" height="6" stroke="none"/><line x1="14" y1="45" x2="64" y2="45"/></g><path fill="#10B981" d="M72,118 L55,101 L61,95 L72,106 L101,77 L107,83 Z"/><g transform="translate(68, 115)" fill="#0F172A"><rect x="0" y="14" width="5" height="10" rx="1"/><rect x="8" y="7" width="5" height="17" rx="1"/><rect x="16" y="0" width="5" height="24" rx="1"/></g></g></svg><span class="nome-marca">Prefeitura <b>em Dia</b><small>Dados • Transparência • Cidadania</small></span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><nav id="nav-principal" aria-label="Páginas"><a href="index.html">Início</a><details class="munis-menu"><summary>Municípios</summary><div class="munis-lista"><a href="ruropolis.html">Rurópolis</a><a href="placas.html">Placas</a><a href="aveiro.html">Aveiro</a></div></details><a href="comparar.html" aria-current="page">Comparar</a><a href="metodologia.html">Como funciona</a><a class="cta" href="index.html#explorar">Ver municípios</a></nav></div></div></header>
+<main class="conteudo" id="conteudo" tabindex="-1">
+<section class="hero"><div class="dentro">
+  <p class="selo-topo"><i aria-hidden="true"></i>Série histórica · última coleta em <span class="num">03/12/2026</span></p>
+  <h1>Compare os municípios, ano a ano</h1>
+  <p class="lead">Evolução de cada indicador desde 2021, com Rurópolis, Placas e Aveiro lado a lado. Passe o mouse ou o foco sobre os gráficos para ver os números e as fontes.</p>
+</div></section>
+<section class="banda" id="comparar-municipios"><div class="dentro">
+  <div class="abas " id="comparar" data-abas><div class="lista-abas" role="tablist"><button type="button" role="tab" id="t-cmp-educacao" aria-controls="cmp-educacao" aria-selected="true">Educação: 25%</button><button type="button" role="tab" id="t-cmp-fundeb-aba" aria-controls="cmp-fundeb-aba" aria-selected="false">FUNDEB: 70%</button><button type="button" role="tab" id="t-cmp-orcamento" aria-controls="cmp-orcamento" aria-selected="false">Orçamento</button><button type="button" role="tab" id="t-cmp-relatorios" aria-controls="cmp-relatorios" aria-selected="false">Relatórios</button></div><section class="painel-aba" id="cmp-educacao" role="tabpanel" aria-labelledby="t-cmp-educacao"><h2 class="titulo-aba">Educação: mínimo de 25%</h2>
+<section class="card" id="cmp-mde">
+  <h2 id="cmp-mde-t">Educação: aplicação mínima de 25% no ensino</h2>
+  <p class="sub">Percentual da receita de impostos e transferências aplicado na manutenção e no desenvolvimento do ensino. Mínimo de 25% (art. 212 da Constituição).</p>
+  <div class="legend"><span><span class="key-line" style="background:var(--series-1)"></span>Rurópolis</span><span><span class="key-line" style="background:var(--series-2)"></span>Placas</span><span><span class="key-line" style="background:var(--series-5)"></span>Aveiro</span></div>
+  <p class="sub mini">Linha e ponto cheio: <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE" tabindex="0">SIOPE</abbr>. Círculo vazado: <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO" tabindex="0">RREO</abbr> Anexo 14 no <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI" tabindex="0">SICONFI</abbr>. Losango: <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 8 publicado pelo município (PDF). Linha tracejada: mínimo legal de 25%.</p>
+  <svg viewBox="0 0 640 300" role="img" aria-labelledby="cmp-mde-t" class="chart">
+<desc>Educação: aplicação mínima de 25% no ensino. SIOPE. Rurópolis: 2021 27,26%, 2022 26,35%, 2023 26,95%, 2024 25,63%, 2025 27,71%; Placas: 2021 25,03%, 2022 25,29%, 2023 27,84%, 2024 25,15%, 2025 25,35%; Aveiro: 2021 26,65%, 2022 29,35%, 2023 31,86%, 2024 25,17%, 2025 25,09%</desc>
+<line x1="44" x2="520" y1="268.0" y2="268.0" class="grid"/>
+<text x="36" y="272.0" class="tick" text-anchor="end">0%</text>
+<line x1="44" x2="520" y1="217.6" y2="217.6" class="grid"/>
+<text x="36" y="221.6" class="tick" text-anchor="end">10%</text>
+<line x1="44" x2="520" y1="167.2" y2="167.2" class="grid"/>
+<text x="36" y="171.2" class="tick" text-anchor="end">20%</text>
+<line x1="44" x2="520" y1="116.8" y2="116.8" class="grid"/>
+<text x="36" y="120.8" class="tick" text-anchor="end">30%</text>
+<line x1="44" x2="520" y1="66.4" y2="66.4" class="grid"/>
+<text x="36" y="70.4" class="tick" text-anchor="end">40%</text>
+<line x1="44" x2="520" y1="16.0" y2="16.0" class="grid"/>
+<text x="36" y="20.0" class="tick" text-anchor="end">50%</text>
+<text x="44.0" y="290" class="tick" text-anchor="middle">2021</text>
+<text x="163.0" y="290" class="tick" text-anchor="middle">2022</text>
+<text x="282.0" y="290" class="tick" text-anchor="middle">2023</text>
+<text x="401.0" y="290" class="tick" text-anchor="middle">2024</text>
+<text x="520.0" y="290" class="tick" text-anchor="middle">2025</text>
+<line x1="44" x2="520" y1="142.0" y2="142.0" class="limite"/>
+<path d="M44.0,130.6 L163.0,135.2 L282.0,132.2 L401.0,138.8 L520.0,128.3" class="linha" style="stroke:var(--series-1)"/>
+<circle cx="44.0" cy="120.7" r="5" class="vazado" style="stroke:var(--series-1)"/>
+<path d="M44.0,115.1 L51.0,122.1 L44.0,129.1 L37.0,122.1 Z" class="losango" style="fill:var(--series-1)"/>
+<circle cx="44.0" cy="130.6" r="4.5" class="ponto" style="fill:var(--series-1)"/>
+<circle cx="44.0" cy="130.6" r="13" class="alvo" tabindex="0" data-tip="Rurópolis, 2021 (6º bimestre)|SIOPE: 27,26% (confere com o Anexo 8 do SIOPE em PDF: 27,26%)|RREO Anexo 14 (SICONFI): 29,23%|RREO Anexo 8 publicado pela Prefeitura (PDF): 28,95%|Resultado: cumpriu segundo o RREO publicado pela Prefeitura (Anexo 8)"/>
+<circle cx="163.0" cy="92.1" r="5" class="vazado" style="stroke:var(--series-1)"/>
+<path d="M163.0,85.1 L170.0,92.1 L163.0,99.1 L156.0,92.1 Z" class="losango" style="fill:var(--series-1)"/>
+<circle cx="163.0" cy="135.2" r="4.5" class="ponto" style="fill:var(--series-1)"/>
+<circle cx="163.0" cy="135.2" r="13" class="alvo" tabindex="0" data-tip="Rurópolis, 2022 (6º bimestre)|SIOPE: 26,35% (confere com o Anexo 8 do SIOPE em PDF: 26,35%)|RREO Anexo 14 (SICONFI): 34,91%|RREO Anexo 8 publicado pela Prefeitura (PDF): 34,91%|Resultado: cumpriu segundo o RREO publicado pela Prefeitura (Anexo 8)"/>
+<circle cx="282.0" cy="138.4" r="5" class="vazado" style="stroke:var(--series-1)"/>
+<path d="M282.0,131.4 L289.0,138.4 L282.0,145.4 L275.0,138.4 Z" class="losango" style="fill:var(--series-1)"/>
+<circle cx="282.0" cy="132.2" r="4.5" class="ponto" style="fill:var(--series-1)"/>
+<circle cx="282.0" cy="132.2" r="13" class="alvo" tabindex="0" data-tip="Rurópolis, 2023 (6º bimestre)|SIOPE: 26,95% (confere com o Anexo 8 do SIOPE em PDF: 26,95%)|RREO Anexo 14 (SICONFI): 25,72%|RREO Anexo 8 publicado pela Prefeitura (PDF): 25,72%|Resultado: cumpriu segundo o RREO publicado pela Prefeitura (Anexo 8)"/>
+<circle cx="401.0" cy="147.3" r="5" class="vazado" style="stroke:var(--series-1)"/>
+<path d="M401.0,140.3 L408.0,147.3 L401.0,154.3 L394.0,147.3 Z" class="losango" style="fill:var(--series-1)"/>
+<circle cx="401.0" cy="138.8" r="4.5" class="ponto" style="fill:var(--series-1)"/>
+<circle cx="401.0" cy="138.8" r="13" class="alvo" tabindex="0" data-tip="Rurópolis, 2024 (6º bimestre)|SIOPE: 25,63% (confere com o Anexo 8 do SIOPE em PDF: 25,63%)|RREO Anexo 14 (SICONFI): 23,95%|RREO Anexo 8 publicado pela Prefeitura (PDF): 23,95%|Resultado: fontes divergem: o RREO publicado pela Prefeitura (Anexo 8) indica descumprimento; SIOPE indica cumprimento"/>
+<path d="M520.0,152.5 L527.0,159.5 L520.0,166.5 L513.0,159.5 Z" class="losango" style="fill:var(--series-1)"/>
+<circle cx="520.0" cy="128.3" r="4.5" class="ponto" style="fill:var(--series-1)"/>
+<circle cx="520.0" cy="128.3" r="13" class="alvo" tabindex="0" data-tip="Rurópolis, 2025 (6º bimestre)|SIOPE: 27,71% (confere com o Anexo 8 do SIOPE em PDF: 27,71%)|RREO Anexo 14 (SICONFI): não declarado|RREO Anexo 8 publicado pela Prefeitura (PDF): 21,52%|Resultado: fontes divergem: o RREO publicado pela Prefeitura (Anexo 8) indica descumprimento; SIOPE indica cumprimento"/>
+<path d="M44.0,141.8 L163.0,140.5 L282.0,127.7 L401.0,141.2 L520.0,140.2" class="linha" style="stroke:var(--series-2)"/>
+<path d="M44.0,224.3 L51.0,231.3 L44.0,238.3 L37.0,231.3 Z" class="losango" style="fill:var(--series-2)"/>
+<circle cx="44.0" cy="141.8" r="4.5" class="ponto" style="fill:var(--series-2)"/>
+<circle cx="44.0" cy="141.8" r="13" class="alvo" tabindex="0" data-tip="Placas, 2021 (6º bimestre)|SIOPE: 25,03% (confere com o Anexo 8 do SIOPE em PDF: 25,03%)|RREO Anexo 14 (SICONFI): não declarado|RREO Anexo 8 publicado pela Prefeitura (PDF): 7,28%|Resultado: fontes divergem: o RREO publicado pela Prefeitura (Anexo 8) indica descumprimento; SIOPE indica cumprimento"/>
+<path d="M163.0,75.8 L170.0,82.8 L163.0,89.8 L156.0,82.8 Z" class="losango" style="fill:var(--series-2)"/>
+<circle cx="163.0" cy="140.5" r="4.5" class="ponto" style="fill:var(--series-2)"/>
+<circle cx="163.0" cy="140.5" r="13" class="alvo" tabindex="0" data-tip="Placas, 2022 (6º bimestre)|SIOPE: 25,29% (confere com o Anexo 8 do SIOPE em PDF: 25,29%)|RREO Anexo 14 (SICONFI): não declarado|RREO Anexo 8 publicado pela Prefeitura (PDF): 36,75%|Resultado: cumpriu segundo o RREO publicado pela Prefeitura (Anexo 8)"/>
+<circle cx="282.0" cy="141.4" r="5" class="vazado" style="stroke:var(--series-2)"/>
+<circle cx="282.0" cy="127.7" r="4.5" class="ponto" style="fill:var(--series-2)"/>
+<circle cx="282.0" cy="127.7" r="13" class="alvo" tabindex="0" data-tip="Placas, 2023 (6º bimestre)|SIOPE: 27,84% (confere com o Anexo 8 do SIOPE em PDF: 27,84%)|RREO Anexo 14 (SICONFI): 25,12%|Resultado: cumpriu nas duas fontes (valores diferentes)"/>
+<circle cx="401.0" cy="141.2" r="5" class="vazado" style="stroke:var(--series-2)"/>
+<path d="M401.0,134.2 L408.0,141.2 L401.0,148.2 L394.0,141.2 Z" class="losango" style="fill:var(--series-2)"/>
+<circle cx="401.0" cy="141.2" r="4.5" class="ponto" style="fill:var(--series-2)"/>
+<circle cx="401.0" cy="141.2" r="13" class="alvo" tabindex="0" data-tip="Placas, 2024 (6º bimestre)|SIOPE: 25,15% (confere com o Anexo 8 do SIOPE em PDF: 25,15%)|RREO Anexo 14 (SICONFI): 25,16%|RREO Anexo 8 publicado pela Prefeitura (PDF): 25,15%|Resultado: cumpriu segundo o RREO publicado pela Prefeitura (Anexo 8)"/>
+<circle cx="520.0" cy="144.5" r="5" class="vazado" style="stroke:var(--series-2)"/>
+<circle cx="520.0" cy="140.2" r="4.5" class="ponto" style="fill:var(--series-2)"/>
+<circle cx="520.0" cy="140.2" r="13" class="alvo" tabindex="0" data-tip="Placas, 2025 (6º bimestre)|SIOPE: 25,35% (confere com o Anexo 8 do SIOPE em PDF: 25,35%)|RREO Anexo 14 (SICONFI): 24,50%|Resultado: inconclusivo: uma fonte indica cumprimento e a outra não"/>
+<path d="M44.0,133.7 L163.0,120.1 L282.0,107.4 L401.0,141.1 L520.0,141.5" class="linha" style="stroke:var(--series-5)"/>
+<circle cx="44.0" cy="226.0" r="5" class="vazado" style="stroke:var(--series-5)"/>
+<circle cx="44.0" cy="133.7" r="4.5" class="ponto" style="fill:var(--series-5)"/>
+<circle cx="44.0" cy="133.7" r="13" class="alvo" tabindex="0" data-tip="Aveiro, 2021 (6º bimestre)|SIOPE: 26,65%|RREO Anexo 14 (SICONFI): 8,34%|Resultado: inconclusivo: uma fonte indica cumprimento e a outra não"/>
+<circle cx="163.0" cy="39.4" r="5" class="vazado" style="stroke:var(--series-5)"/>
+<circle cx="163.0" cy="120.1" r="4.5" class="ponto" style="fill:var(--series-5)"/>
+<circle cx="163.0" cy="120.1" r="13" class="alvo" tabindex="0" data-tip="Aveiro, 2022 (6º bimestre)|SIOPE: 29,35%|RREO Anexo 14 (SICONFI): 45,35%|Resultado: cumpriu nas duas fontes (valores diferentes)"/>
+<circle cx="282.0" cy="135.3" r="5" class="vazado" style="stroke:var(--series-5)"/>
+<circle cx="282.0" cy="107.4" r="4.5" class="ponto" style="fill:var(--series-5)"/>
+<circle cx="282.0" cy="107.4" r="13" class="alvo" tabindex="0" data-tip="Aveiro, 2023 (6º bimestre)|SIOPE: 31,86%|RREO Anexo 14 (SICONFI): 26,32%|Resultado: cumpriu nas duas fontes (valores diferentes)"/>
+<circle cx="401.0" cy="214.8" r="5" class="vazado" style="stroke:var(--series-5)"/>
+<circle cx="401.0" cy="141.1" r="4.5" class="ponto" style="fill:var(--series-5)"/>
+<circle cx="401.0" cy="141.1" r="13" class="alvo" tabindex="0" data-tip="Aveiro, 2024 (6º bimestre)|SIOPE: 25,17%|RREO Anexo 14 (SICONFI): 10,55%|Resultado: inconclusivo: uma fonte indica cumprimento e a outra não"/>
+<path d="M520.0,208.6 L527.0,215.6 L520.0,222.6 L513.0,215.6 Z" class="losango" style="fill:var(--series-5)"/>
+<circle cx="520.0" cy="141.5" r="4.5" class="ponto" style="fill:var(--series-5)"/>
+<circle cx="520.0" cy="141.5" r="13" class="alvo" tabindex="0" data-tip="Aveiro, 2025 (6º bimestre)|SIOPE: 25,09%|RREO Anexo 14 (SICONFI): não declarado|RREO Anexo 8 publicado pela Prefeitura (PDF): 10,40%|Resultado: fontes divergem: o RREO publicado pela Prefeitura (Anexo 8) indica descumprimento; SIOPE indica cumprimento"/>
+</svg>
+  <details><summary>Ver tabela</summary>
+  <div class="tabela"><table>
+    <thead><tr><th rowspan="2">Exercício</th><th colspan="4">Rurópolis</th><th colspan="4">Placas</th><th colspan="4">Aveiro</th></tr><tr><th class="n"><abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr></th><th class="n"><abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr></th><th class="n">Anexo 8 da Prefeitura (PDF)</th><th>Situação</th><th class="n"><abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr></th><th class="n"><abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr></th><th class="n">Anexo 8 da Prefeitura (PDF)</th><th>Situação</th><th class="n"><abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr></th><th class="n"><abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr></th><th class="n">Anexo 8 da Prefeitura (PDF)</th><th>Situação</th></tr></thead>
+    <tbody><tr><td>2021</td><td class="n">27,26%<br><span class="muted mini">Anexo 8 em PDF: 27,26%</span></td><td class="n">29,23%</td><td class="n">28,95%</td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu segundo o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8)</span></td><td class="n">25,03%<br><span class="muted mini">Anexo 8 em PDF: 25,03%</span></td><td class="n">não declarado</td><td class="n">7,28%</td><td><span class="chip serious quebra"><b aria-hidden="true">!</b> fontes divergem: o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8) indica descumprimento; <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr> indica cumprimento</span></td><td class="n">26,65%</td><td class="n">8,34%</td><td class="n"><span class="muted">sem PDF</span></td><td><span class="chip serious quebra"><b aria-hidden="true">!</b> inconclusivo: uma fonte indica cumprimento e a outra não</span></td></tr><tr><td>2022</td><td class="n">26,35%<br><span class="muted mini">Anexo 8 em PDF: 26,35%</span></td><td class="n">34,91%</td><td class="n">34,91%</td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu segundo o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8)</span></td><td class="n">25,29%<br><span class="muted mini">Anexo 8 em PDF: 25,29%</span></td><td class="n">não declarado</td><td class="n">36,75%</td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu segundo o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8)</span></td><td class="n">29,35%</td><td class="n">45,35%</td><td class="n"><span class="muted">sem PDF</span></td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu nas duas fontes (valores diferentes)</span></td></tr><tr><td>2023</td><td class="n">26,95%<br><span class="muted mini">Anexo 8 em PDF: 26,95%</span></td><td class="n">25,72%</td><td class="n">25,72%</td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu segundo o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8)</span></td><td class="n">27,84%<br><span class="muted mini">Anexo 8 em PDF: 27,84%</span></td><td class="n">25,12%</td><td class="n"><span class="muted">sem PDF</span></td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu nas duas fontes (valores diferentes)</span></td><td class="n">31,86%</td><td class="n">26,32%</td><td class="n"><span class="muted">sem PDF</span></td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu nas duas fontes (valores diferentes)</span></td></tr><tr><td>2024</td><td class="n">25,63%<br><span class="muted mini">Anexo 8 em PDF: 25,63%</span></td><td class="n">23,95%</td><td class="n">23,95%</td><td><span class="chip serious quebra"><b aria-hidden="true">!</b> fontes divergem: o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8) indica descumprimento; <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr> indica cumprimento</span></td><td class="n">25,15%<br><span class="muted mini">Anexo 8 em PDF: 25,15%</span></td><td class="n">25,16%</td><td class="n">25,15%</td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu segundo o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8)</span></td><td class="n">25,17%</td><td class="n">10,55%</td><td class="n"><span class="muted">sem PDF</span></td><td><span class="chip serious quebra"><b aria-hidden="true">!</b> inconclusivo: uma fonte indica cumprimento e a outra não</span></td></tr><tr><td>2025</td><td class="n">27,71%<br><span class="muted mini">Anexo 8 em PDF: 27,71%</span></td><td class="n">não declarado</td><td class="n">21,52%</td><td><span class="chip serious quebra"><b aria-hidden="true">!</b> fontes divergem: o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8) indica descumprimento; <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr> indica cumprimento</span></td><td class="n">25,35%<br><span class="muted mini">Anexo 8 em PDF: 25,35%</span></td><td class="n">24,50%</td><td class="n"><span class="muted">sem PDF</span></td><td><span class="chip serious quebra"><b aria-hidden="true">!</b> inconclusivo: uma fonte indica cumprimento e a outra não</span></td><td class="n">25,09%</td><td class="n">não declarado</td><td class="n">10,40%</td><td><span class="chip serious quebra"><b aria-hidden="true">!</b> fontes divergem: o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8) indica descumprimento; <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr> indica cumprimento</span></td></tr></tbody>
+  </table></div></details>
+  <p class="fonte">Fonte: <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr>/<abbr class="sigla" title="Fundo Nacional de Desenvolvimento da Educação" data-sigla="FNDE" tabindex="0">FNDE</abbr>, arquivo de indicadores atualizado em 07/11/2026, e <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>/Tesouro Nacional,
+  <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 14. Exercícios de 2021 a 2025, 6º bimestre (ano fechado). Coleta em 18/11/2026. <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 8 em PDF publicado no Portal da Transparência do município: Aveiro 2025 (emitido em 16/02/2026); Placas 2021 (emitido em 31/01/2022); Placas 2022 (emitido em 28/01/2023); Placas 2024 (emitido em 28/03/2025); Rurópolis 2021 (emitido em 26/01/2022); Rurópolis 2022 (emitido em 25/01/2023); Rurópolis 2023 (emitido em 24/01/2024); Rurópolis 2024 (emitido em 28/01/2025); Rurópolis 2025 (emitido em 22/05/2026).</p>
+</section></section><section class="painel-aba" id="cmp-fundeb-aba" role="tabpanel" aria-labelledby="t-cmp-fundeb-aba"><h2 class="titulo-aba"><abbr class="sigla" title="Fundo de Manutenção e Desenvolvimento da Educação Básica" data-sigla="FUNDEB" tabindex="0">FUNDEB</abbr>: mínimo de 70%</h2>
+<section class="card" id="cmp-fundeb">
+  <h2 id="cmp-fundeb-t"><abbr class="sigla" title="Fundo de Manutenção e Desenvolvimento da Educação Básica" data-sigla="FUNDEB">FUNDEB</abbr>: mínimo de 70% para os profissionais da educação</h2>
+  <p class="sub">Percentual do <abbr class="sigla" title="Fundo de Manutenção e Desenvolvimento da Educação Básica" data-sigla="FUNDEB">FUNDEB</abbr> aplicado na remuneração dos profissionais da educação básica. Mínimo de 70% (art. 212-A, XI, da Constituição).</p>
+  <div class="legend"><span><span class="key-line" style="background:var(--series-1)"></span>Rurópolis</span><span><span class="key-line" style="background:var(--series-2)"></span>Placas</span><span><span class="key-line" style="background:var(--series-5)"></span>Aveiro</span></div>
+  <p class="sub mini">Linha e ponto cheio: <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr>. Círculo vazado: <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 14 no <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>. Losango: <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 8 publicado pelo município (PDF). Linha tracejada: mínimo legal de 70%.</p>
+  <svg viewBox="0 0 640 300" role="img" aria-labelledby="cmp-fundeb-t" class="chart">
+<desc>FUNDEB: mínimo de 70% para os profissionais da educação. SIOPE. Rurópolis: 2021 71,63%, 2022 70,09%, 2023 78,01%, 2024 71,55%, 2025 71,49%; Placas: 2021 76,01%, 2022 78,71%, 2023 73,79%, 2024 70,08%, 2025 72,00%; Aveiro: 2021 70,26%, 2022 78,67%, 2023 71,31%, 2024 70,24%, 2025 73,40%</desc>
+<line x1="44" x2="520" y1="268.0" y2="268.0" class="grid"/>
+<text x="36" y="272.0" class="tick" text-anchor="end">40%</text>
+<line x1="44" x2="520" y1="226.0" y2="226.0" class="grid"/>
+<text x="36" y="230.0" class="tick" text-anchor="end">50%</text>
+<line x1="44" x2="520" y1="184.0" y2="184.0" class="grid"/>
+<text x="36" y="188.0" class="tick" text-anchor="end">60%</text>
+<line x1="44" x2="520" y1="142.0" y2="142.0" class="grid"/>
+<text x="36" y="146.0" class="tick" text-anchor="end">70%</text>
+<line x1="44" x2="520" y1="100.0" y2="100.0" class="grid"/>
+<text x="36" y="104.0" class="tick" text-anchor="end">80%</text>
+<line x1="44" x2="520" y1="58.0" y2="58.0" class="grid"/>
+<text x="36" y="62.0" class="tick" text-anchor="end">90%</text>
+<line x1="44" x2="520" y1="16.0" y2="16.0" class="grid"/>
+<text x="36" y="20.0" class="tick" text-anchor="end">100%</text>
+<text x="44.0" y="290" class="tick" text-anchor="middle">2021</text>
+<text x="163.0" y="290" class="tick" text-anchor="middle">2022</text>
+<text x="282.0" y="290" class="tick" text-anchor="middle">2023</text>
+<text x="401.0" y="290" class="tick" text-anchor="middle">2024</text>
+<text x="520.0" y="290" class="tick" text-anchor="middle">2025</text>
+<line x1="44" x2="520" y1="142.0" y2="142.0" class="limite"/>
+<path d="M44.0,135.2 L163.0,141.6 L282.0,108.4 L401.0,135.5 L520.0,135.7" class="linha" style="stroke:var(--series-1)"/>
+<circle cx="44.0" cy="159.2" r="5" class="vazado" style="stroke:var(--series-1)"/>
+<path d="M44.0,152.2 L51.0,159.2 L44.0,166.2 L37.0,159.2 Z" class="losango" style="fill:var(--series-1)"/>
+<circle cx="44.0" cy="135.2" r="4.5" class="ponto" style="fill:var(--series-1)"/>
+<circle cx="44.0" cy="135.2" r="13" class="alvo" tabindex="0" data-tip="Rurópolis, 2021 (6º bimestre)|SIOPE: 71,63% (confere com o Anexo 8 do SIOPE em PDF: 71,63%)|RREO Anexo 14 (SICONFI): 65,90%|RREO Anexo 8 publicado pela Prefeitura (PDF): 65,90%|Resultado: fontes divergem: o RREO publicado pela Prefeitura (Anexo 8) indica descumprimento; SIOPE indica cumprimento"/>
+<circle cx="163.0" cy="77.5" r="5" class="vazado" style="stroke:var(--series-1)"/>
+<path d="M163.0,70.5 L170.0,77.5 L163.0,84.5 L156.0,77.5 Z" class="losango" style="fill:var(--series-1)"/>
+<circle cx="163.0" cy="141.6" r="4.5" class="ponto" style="fill:var(--series-1)"/>
+<circle cx="163.0" cy="141.6" r="13" class="alvo" tabindex="0" data-tip="Rurópolis, 2022 (6º bimestre)|SIOPE: 70,09% (confere com o Anexo 8 do SIOPE em PDF: 70,09%)|RREO Anexo 14 (SICONFI): 85,35%|RREO Anexo 8 publicado pela Prefeitura (PDF): 85,35%|Resultado: cumpriu segundo o RREO publicado pela Prefeitura (Anexo 8)"/>
+<circle cx="282.0" cy="26.9" r="5" class="vazado" style="stroke:var(--series-1)"/>
+<path d="M282.0,19.9 L289.0,26.9 L282.0,33.9 L275.0,26.9 Z" class="losango" style="fill:var(--series-1)"/>
+<circle cx="282.0" cy="108.4" r="4.5" class="ponto" style="fill:var(--series-1)"/>
+<circle cx="282.0" cy="108.4" r="13" class="alvo" tabindex="0" data-tip="Rurópolis, 2023 (6º bimestre)|SIOPE: 78,01% (confere com o Anexo 8 do SIOPE em PDF: 78,01%)|RREO Anexo 14 (SICONFI): 97,40%|RREO Anexo 8 publicado pela Prefeitura (PDF): 97,40%|Resultado: cumpriu segundo o RREO publicado pela Prefeitura (Anexo 8)"/>
+<circle cx="401.0" cy="97.9" r="5" class="vazado" style="stroke:var(--series-1)"/>
+<path d="M401.0,120.8 L408.0,127.8 L401.0,134.8 L394.0,127.8 Z" class="losango" style="fill:var(--series-1)"/>
+<circle cx="401.0" cy="135.5" r="4.5" class="ponto" style="fill:var(--series-1)"/>
+<circle cx="401.0" cy="135.5" r="13" class="alvo" tabindex="0" data-tip="Rurópolis, 2024 (6º bimestre)|SIOPE: 71,55% (confere com o Anexo 8 do SIOPE em PDF: 71,55%)|RREO Anexo 14 (SICONFI): 80,50%|RREO Anexo 8 publicado pela Prefeitura (PDF): 73,38%|Resultado: cumpriu segundo o RREO publicado pela Prefeitura (Anexo 8)"/>
+<path d="M520.0,72.1 L527.0,79.1 L520.0,86.1 L513.0,79.1 Z" class="losango" style="fill:var(--series-1)"/>
+<circle cx="520.0" cy="135.7" r="4.5" class="ponto" style="fill:var(--series-1)"/>
+<circle cx="520.0" cy="135.7" r="13" class="alvo" tabindex="0" data-tip="Rurópolis, 2025 (6º bimestre)|SIOPE: 71,49% (confere com o Anexo 8 do SIOPE em PDF: 71,49%)|RREO Anexo 14 (SICONFI): não declarado|RREO Anexo 8 publicado pela Prefeitura (PDF): 84,98%|Resultado: cumpriu segundo o RREO publicado pela Prefeitura (Anexo 8)"/>
+<path d="M44.0,116.8 L163.0,105.4 L282.0,126.1 L401.0,141.7 L520.0,133.6" class="linha" style="stroke:var(--series-2)"/>
+<path d="M44.0,132.6 L51.0,139.6 L44.0,146.6 L37.0,139.6 Z" class="losango" style="fill:var(--series-2)"/>
+<circle cx="44.0" cy="116.8" r="4.5" class="ponto" style="fill:var(--series-2)"/>
+<circle cx="44.0" cy="116.8" r="13" class="alvo" tabindex="0" data-tip="Placas, 2021 (6º bimestre)|SIOPE: 76,01% (confere com o Anexo 8 do SIOPE em PDF: 76,01%)|RREO Anexo 14 (SICONFI): não declarado|RREO Anexo 8 publicado pela Prefeitura (PDF): 70,58%|Resultado: cumpriu segundo o RREO publicado pela Prefeitura (Anexo 8)"/>
+<path d="M163.0,134.5 L170.0,141.5 L163.0,148.5 L156.0,141.5 Z" class="losango" style="fill:var(--series-2)"/>
+<circle cx="163.0" cy="105.4" r="4.5" class="ponto" style="fill:var(--series-2)"/>
+<circle cx="163.0" cy="105.4" r="13" class="alvo" tabindex="0" data-tip="Placas, 2022 (6º bimestre)|SIOPE: 78,71% (confere com o Anexo 8 do SIOPE em PDF: 78,71%)|RREO Anexo 14 (SICONFI): não declarado|RREO Anexo 8 publicado pela Prefeitura (PDF): 70,11%|Resultado: cumpriu segundo o RREO publicado pela Prefeitura (Anexo 8)"/>
+<circle cx="282.0" cy="127.6" r="5" class="vazado" style="stroke:var(--series-2)"/>
+<circle cx="282.0" cy="126.1" r="4.5" class="ponto" style="fill:var(--series-2)"/>
+<circle cx="282.0" cy="126.1" r="13" class="alvo" tabindex="0" data-tip="Placas, 2023 (6º bimestre)|SIOPE: 73,79% (confere com o Anexo 8 do SIOPE em PDF: 73,79%)|RREO Anexo 14 (SICONFI): 73,42%|Resultado: cumpriu nas duas fontes (valores diferentes)"/>
+<circle cx="401.0" cy="141.7" r="5" class="vazado" style="stroke:var(--series-2)"/>
+<path d="M401.0,134.7 L408.0,141.7 L401.0,148.7 L394.0,141.7 Z" class="losango" style="fill:var(--series-2)"/>
+<circle cx="401.0" cy="141.7" r="4.5" class="ponto" style="fill:var(--series-2)"/>
+<circle cx="401.0" cy="141.7" r="13" class="alvo" tabindex="0" data-tip="Placas, 2024 (6º bimestre)|SIOPE: 70,08% (confere com o Anexo 8 do SIOPE em PDF: 70,08%)|RREO Anexo 14 (SICONFI): 70,08%|RREO Anexo 8 publicado pela Prefeitura (PDF): 70,08%|Resultado: cumpriu segundo o RREO publicado pela Prefeitura (Anexo 8)"/>
+<circle cx="520.0" cy="135.7" r="5" class="vazado" style="stroke:var(--series-2)"/>
+<circle cx="520.0" cy="133.6" r="4.5" class="ponto" style="fill:var(--series-2)"/>
+<circle cx="520.0" cy="133.6" r="13" class="alvo" tabindex="0" data-tip="Placas, 2025 (6º bimestre)|SIOPE: 72,00% (confere com o Anexo 8 do SIOPE em PDF: 72,00%)|RREO Anexo 14 (SICONFI): 71,51%|Resultado: cumpriu nas duas fontes (valores diferentes)"/>
+<path d="M44.0,140.9 L163.0,105.6 L282.0,136.5 L401.0,141.0 L520.0,127.7" class="linha" style="stroke:var(--series-5)"/>
+<circle cx="44.0" cy="160.6" r="5" class="vazado" style="stroke:var(--series-5)"/>
+<circle cx="44.0" cy="140.9" r="4.5" class="ponto" style="fill:var(--series-5)"/>
+<circle cx="44.0" cy="140.9" r="13" class="alvo" tabindex="0" data-tip="Aveiro, 2021 (6º bimestre)|SIOPE: 70,26%|RREO Anexo 14 (SICONFI): 65,56%|Resultado: inconclusivo: uma fonte indica cumprimento e a outra não"/>
+<circle cx="163.0" cy="172.2" r="5" class="vazado" style="stroke:var(--series-5)"/>
+<circle cx="163.0" cy="105.6" r="4.5" class="ponto" style="fill:var(--series-5)"/>
+<circle cx="163.0" cy="105.6" r="13" class="alvo" tabindex="0" data-tip="Aveiro, 2022 (6º bimestre)|SIOPE: 78,67%|RREO Anexo 14 (SICONFI): 62,82%|Resultado: inconclusivo: uma fonte indica cumprimento e a outra não"/>
+<circle cx="282.0" cy="98.2" r="5" class="vazado" style="stroke:var(--series-5)"/>
+<circle cx="282.0" cy="136.5" r="4.5" class="ponto" style="fill:var(--series-5)"/>
+<circle cx="282.0" cy="136.5" r="13" class="alvo" tabindex="0" data-tip="Aveiro, 2023 (6º bimestre)|SIOPE: 71,31%|RREO Anexo 14 (SICONFI): 80,44%|Resultado: cumpriu nas duas fontes (valores diferentes)"/>
+<circle cx="401.0" cy="139.3" r="5" class="vazado" style="stroke:var(--series-5)"/>
+<circle cx="401.0" cy="141.0" r="4.5" class="ponto" style="fill:var(--series-5)"/>
+<circle cx="401.0" cy="141.0" r="13" class="alvo" tabindex="0" data-tip="Aveiro, 2024 (6º bimestre)|SIOPE: 70,24%|RREO Anexo 14 (SICONFI): 70,64%|Resultado: cumpriu nas duas fontes (valores diferentes)"/>
+<path d="M520.0,221.7 L527.0,228.7 L520.0,235.7 L513.0,228.7 Z" class="losango" style="fill:var(--series-5)"/>
+<circle cx="520.0" cy="127.7" r="4.5" class="ponto" style="fill:var(--series-5)"/>
+<circle cx="520.0" cy="127.7" r="13" class="alvo" tabindex="0" data-tip="Aveiro, 2025 (6º bimestre)|SIOPE: 73,40%|RREO Anexo 14 (SICONFI): não declarado|RREO Anexo 8 publicado pela Prefeitura (PDF): 49,35%|Resultado: fontes divergem: o RREO publicado pela Prefeitura (Anexo 8) indica descumprimento; SIOPE indica cumprimento"/>
+</svg>
+  <details><summary>Ver tabela</summary>
+  <div class="tabela"><table>
+    <thead><tr><th rowspan="2">Exercício</th><th colspan="4">Rurópolis</th><th colspan="4">Placas</th><th colspan="4">Aveiro</th></tr><tr><th class="n"><abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr></th><th class="n"><abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr></th><th class="n">Anexo 8 da Prefeitura (PDF)</th><th>Situação</th><th class="n"><abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr></th><th class="n"><abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr></th><th class="n">Anexo 8 da Prefeitura (PDF)</th><th>Situação</th><th class="n"><abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr></th><th class="n"><abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr></th><th class="n">Anexo 8 da Prefeitura (PDF)</th><th>Situação</th></tr></thead>
+    <tbody><tr><td>2021</td><td class="n">71,63%<br><span class="muted mini">Anexo 8 em PDF: 71,63%</span></td><td class="n">65,90%</td><td class="n">65,90%</td><td><span class="chip serious quebra"><b aria-hidden="true">!</b> fontes divergem: o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8) indica descumprimento; <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr> indica cumprimento</span></td><td class="n">76,01%<br><span class="muted mini">Anexo 8 em PDF: 76,01%</span></td><td class="n">não declarado</td><td class="n">70,58%</td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu segundo o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8)</span></td><td class="n">70,26%</td><td class="n">65,56%</td><td class="n"><span class="muted">sem PDF</span></td><td><span class="chip serious quebra"><b aria-hidden="true">!</b> inconclusivo: uma fonte indica cumprimento e a outra não</span></td></tr><tr><td>2022</td><td class="n">70,09%<br><span class="muted mini">Anexo 8 em PDF: 70,09%</span></td><td class="n">85,35%</td><td class="n">85,35%</td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu segundo o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8)</span></td><td class="n">78,71%<br><span class="muted mini">Anexo 8 em PDF: 78,71%</span></td><td class="n">não declarado</td><td class="n">70,11%</td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu segundo o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8)</span></td><td class="n">78,67%</td><td class="n">62,82%</td><td class="n"><span class="muted">sem PDF</span></td><td><span class="chip serious quebra"><b aria-hidden="true">!</b> inconclusivo: uma fonte indica cumprimento e a outra não</span></td></tr><tr><td>2023</td><td class="n">78,01%<br><span class="muted mini">Anexo 8 em PDF: 78,01%</span></td><td class="n">97,40%</td><td class="n">97,40%</td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu segundo o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8)</span></td><td class="n">73,79%<br><span class="muted mini">Anexo 8 em PDF: 73,79%</span></td><td class="n">73,42%</td><td class="n"><span class="muted">sem PDF</span></td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu nas duas fontes (valores diferentes)</span></td><td class="n">71,31%</td><td class="n">80,44%</td><td class="n"><span class="muted">sem PDF</span></td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu nas duas fontes (valores diferentes)</span></td></tr><tr><td>2024</td><td class="n">71,55%<br><span class="muted mini">Anexo 8 em PDF: 71,55%</span></td><td class="n">80,50%</td><td class="n">73,38%</td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu segundo o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8)</span></td><td class="n">70,08%<br><span class="muted mini">Anexo 8 em PDF: 70,08%</span></td><td class="n">70,08%</td><td class="n">70,08%</td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu segundo o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8)</span></td><td class="n">70,24%</td><td class="n">70,64%</td><td class="n"><span class="muted">sem PDF</span></td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu nas duas fontes (valores diferentes)</span></td></tr><tr><td>2025</td><td class="n">71,49%<br><span class="muted mini">Anexo 8 em PDF: 71,49%</span></td><td class="n">não declarado</td><td class="n">84,98%</td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu segundo o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8)</span></td><td class="n">72,00%<br><span class="muted mini">Anexo 8 em PDF: 72,00%</span></td><td class="n">71,51%</td><td class="n"><span class="muted">sem PDF</span></td><td><span class="chip good quebra"><b aria-hidden="true">✓</b> cumpriu nas duas fontes (valores diferentes)</span></td><td class="n">73,40%</td><td class="n">não declarado</td><td class="n">49,35%</td><td><span class="chip serious quebra"><b aria-hidden="true">!</b> fontes divergem: o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> publicado pela Prefeitura (Anexo 8) indica descumprimento; <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr> indica cumprimento</span></td></tr></tbody>
+  </table></div></details>
+  <p class="fonte">Fonte: <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr>/<abbr class="sigla" title="Fundo Nacional de Desenvolvimento da Educação" data-sigla="FNDE">FNDE</abbr>, arquivo de indicadores atualizado em 07/11/2026, e <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>/Tesouro Nacional,
+  <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 14. Exercícios de 2021 a 2025, 6º bimestre (ano fechado). Coleta em 18/11/2026. <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 8 em PDF publicado no Portal da Transparência do município: Aveiro 2025 (emitido em 16/02/2026); Placas 2021 (emitido em 31/01/2022); Placas 2022 (emitido em 28/01/2023); Placas 2024 (emitido em 28/03/2025); Rurópolis 2021 (emitido em 26/01/2022); Rurópolis 2022 (emitido em 25/01/2023); Rurópolis 2023 (emitido em 24/01/2024); Rurópolis 2024 (emitido em 28/01/2025); Rurópolis 2025 (emitido em 22/05/2026).</p>
+</section></section><section class="painel-aba" id="cmp-orcamento" role="tabpanel" aria-labelledby="t-cmp-orcamento"><h2 class="titulo-aba">Orçamento</h2>
+<section class="card">
+  <h2 id="cmp-orc-t">Quanto o orçamento mudou durante o ano</h2>
+  <p class="sub">Diferença entre o orçamento atualizado (depois de suplementações e anulações) e o aprovado na Lei Orçamentária Anual, em percentual do aprovado.
+  A lei orçamentária costuma fixar um limite para o prefeito suplementar sem nova lei; acima dele, é preciso lei específica.</p>
+  <div class="legend"><span><span class="key-rect" style="background:var(--series-1)"></span>Rurópolis</span><span><span class="key-rect" style="background:var(--series-2)"></span>Placas</span><span><span class="key-rect" style="background:var(--series-5)"></span>Aveiro</span></div>
+  <svg viewBox="0 0 440 280" role="img" aria-labelledby="cmp-orc-t" class="chart"><desc>Variação do orçamento durante o ano, em percentual do aprovado. Rurópolis: 2023 13,4%, 2024 14,4%, 2025 0,1%, 2026* 7,6%; Placas: 2023 0,0%, 2024 54,1%, 2025 0,0%, 2026* 0,0%; Aveiro: 2023 0,1%, 2024 3,1%</desc><line x1="44" x2="432" y1="246.0" y2="246.0" class="grid"/><text x="36" y="250.0" class="tick" text-anchor="end">0%</text><line x1="44" x2="432" y1="172.0" y2="172.0" class="grid"/><text x="36" y="176.0" class="tick" text-anchor="end">20%</text><line x1="44" x2="432" y1="98.0" y2="98.0" class="grid"/><text x="36" y="102.0" class="tick" text-anchor="end">40%</text><line x1="44" x2="432" y1="24.0" y2="24.0" class="grid"/><text x="36" y="28.0" class="tick" text-anchor="end">60%</text><text x="92.5" y="268" class="tick" text-anchor="middle">2023</text><path d="M54.0,246.0 L54.0,200.4 Q54.0,196.4 58.0,196.4 L74.3,196.4 Q78.3,196.4 78.3,200.4 L78.3,246.0 Z" class="barra" style="fill:var(--series-1)"/><text x="66.2" y="190.4" class="rotulo-barra" text-anchor="middle">13,4%</text><rect x="53.0" y="24" width="26.3" height="222" class="alvo-r" tabindex="0" data-tip="Rurópolis, 2023 (ano fechado)|Variação: 13,4%|Aprovado (LOA): R$ 153.630.638,40|Atualizado: R$ 174.219.729,78"/><rect x="80.3" y="245.0" width="24.3" height="2" style="fill:var(--series-2)"/><text x="92.5" y="240.0" class="rotulo-barra" text-anchor="middle">0%</text><rect x="79.3" y="24" width="26.3" height="222" class="alvo-r" tabindex="0" data-tip="Placas, 2023 (ano fechado)|Variação: 0,0%|Aprovado (LOA): R$ 141.920.372,00|Atualizado: R$ 141.920.372,00"/><rect x="106.7" y="245.0" width="24.3" height="2" style="fill:var(--series-5)"/><text x="118.8" y="239.5" class="rotulo-barra" text-anchor="middle">0,1%</text><rect x="105.7" y="24" width="26.3" height="222" class="alvo-r" tabindex="0" data-tip="Aveiro, 2023 (ano fechado)|Variação: 0,1%|Aprovado (LOA): R$ 107.012.560,48|Atualizado: R$ 107.167.382,57"/><text x="189.5" y="268" class="tick" text-anchor="middle">2024</text><path d="M151.0,246.0 L151.0,196.5 Q151.0,192.5 155.0,192.5 L171.3,192.5 Q175.3,192.5 175.3,196.5 L175.3,246.0 Z" class="barra" style="fill:var(--series-1)"/><text x="163.2" y="186.5" class="rotulo-barra" text-anchor="middle">14,4%</text><rect x="150.0" y="24" width="26.3" height="222" class="alvo-r" tabindex="0" data-tip="Rurópolis, 2024 (ano fechado)|Variação: 14,4%|Aprovado (LOA): R$ 174.777.793,64|Atualizado: R$ 200.033.143,64"/><path d="M177.3,246.0 L177.3,49.8 Q177.3,45.8 181.3,45.8 L197.7,45.8 Q201.7,45.8 201.7,49.8 L201.7,246.0 Z" class="barra" style="fill:var(--series-2)"/><text x="189.5" y="39.8" class="rotulo-barra" text-anchor="middle">54,1%</text><rect x="176.3" y="24" width="26.3" height="222" class="alvo-r" tabindex="0" data-tip="Placas, 2024 (ano fechado)|Variação: 54,1%|Aprovado (LOA): R$ 146.177.983,16|Atualizado: R$ 225.260.083,16"/><path d="M203.7,246.0 L203.7,238.7 Q203.7,234.7 207.7,234.7 L224.0,234.7 Q228.0,234.7 228.0,238.7 L228.0,246.0 Z" class="barra" style="fill:var(--series-5)"/><text x="215.8" y="228.7" class="rotulo-barra" text-anchor="middle">3,1%</text><rect x="202.7" y="24" width="26.3" height="222" class="alvo-r" tabindex="0" data-tip="Aveiro, 2024 (ano fechado)|Variação: 3,1%|Aprovado (LOA): R$ 107.140.560,48|Atualizado: R$ 110.422.560,48"/><text x="286.5" y="268" class="tick" text-anchor="middle">2025</text><rect x="248.0" y="245.0" width="24.3" height="2" style="fill:var(--series-1)"/><text x="260.2" y="239.6" class="rotulo-barra" text-anchor="middle">0,1%</text><rect x="247.0" y="24" width="26.3" height="222" class="alvo-r" tabindex="0" data-tip="Rurópolis, 2025 (ano fechado)|Variação: 0,1%|Aprovado (LOA): R$ 208.550.400,00|Atualizado: R$ 208.799.300,00"/><rect x="274.3" y="245.0" width="24.3" height="2" style="fill:var(--series-2)"/><text x="286.5" y="240.0" class="rotulo-barra" text-anchor="middle">0%</text><rect x="273.3" y="24" width="26.3" height="222" class="alvo-r" tabindex="0" data-tip="Placas, 2025 (ano fechado)|Variação: 0,0%|Aprovado (LOA): R$ 181.765.780,00|Atualizado: R$ 181.765.780,00"/><text x="312.8" y="240.0" class="tick" text-anchor="middle">n/d</text><rect x="299.7" y="24" width="26.3" height="222" class="alvo-r" tabindex="0" data-tip="Aveiro, 2025|não declarado"/><text x="383.5" y="268" class="tick" text-anchor="middle">2026*</text><path d="M345.0,246.0 L345.0,222.0 Q345.0,218.0 349.0,218.0 L365.3,218.0 Q369.3,218.0 369.3,222.0 L369.3,246.0 Z" class="barra" style="fill:var(--series-1)"/><text x="357.2" y="212.0" class="rotulo-barra" text-anchor="middle">7,6%</text><rect x="344.0" y="24" width="26.3" height="222" class="alvo-r" tabindex="0" data-tip="Rurópolis, 2026 (até o 4º bimestre)|Variação: 7,6%|Aprovado (LOA): R$ 213.286.147,00|Atualizado: R$ 229.414.147,00"/><rect x="371.3" y="245.0" width="24.3" height="2" style="fill:var(--series-2)"/><text x="383.5" y="239.9" class="rotulo-barra" text-anchor="middle">0%</text><rect x="370.3" y="24" width="26.3" height="222" class="alvo-r" tabindex="0" data-tip="Placas, 2026 (até o 4º bimestre)|Variação: 0,0%|Aprovado (LOA): R$ 205.213.565,62|Atualizado: R$ 205.258.565,62"/><text x="409.8" y="240.0" class="tick" text-anchor="middle">n/d</text><rect x="396.7" y="24" width="26.3" height="222" class="alvo-r" tabindex="0" data-tip="Aveiro, 2026*|não declarado"/><line x1="44" x2="432" y1="246.0" y2="246.0" class="base"/></svg>
+  <p class="fonte">Fonte: <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>/Tesouro Nacional, <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 01 (Balanço Orçamentário), 6º bimestre de cada ano. *Ano em curso: Rurópolis, até o 4º bimestre; Placas, até o 4º bimestre.
+  Valores totais, com as operações intraorçamentárias, como na Lei Orçamentária Anual. Coleta em 30/11/2026.</p>
+</section></section><section class="painel-aba" id="cmp-relatorios" role="tabpanel" aria-labelledby="t-cmp-relatorios"><h2 class="titulo-aba">Relatórios</h2><section class="card"><h2>Relatórios entregues por ano</h2><p class="sub">Relatórios fiscais de cada ano (<abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr>, <abbr class="sigla" title="Relatório de Gestão Fiscal" data-sigla="RGF" tabindex="0">RGF</abbr> da Prefeitura e da Câmara, balanço anual, <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr> e <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Saúde" data-sigla="SIOPS" tabindex="0">SIOPS</abbr>), pela situação da entrega.</p><div class="legenda-status"><span><i style="background:var(--good)"></i>no prazo</span><span><i style="background:var(--warning)"></i>com atraso</span><span><i style="background:var(--critical)"></i>não entregue</span><span><i style="background:var(--in-pt)"></i>retificado ou prazo aberto</span></div><div class="multiplos"><div><h3 id="cmp-ent-1506195"><span class="key-rect" style="background:var(--series-1)"></span>Rurópolis</h3><svg viewBox="0 0 440 260" role="img" aria-labelledby="cmp-ent-1506195" class="chart"><desc>Relatórios fiscais de Rurópolis por ano e situação da entrega. 2021: no prazo 8, com atraso 17, não entregue 0, retificado ou prazo aberto 0; 2022: no prazo 11, com atraso 14, não entregue 0, retificado ou prazo aberto 0; 2023: no prazo 10, com atraso 14, não entregue 0, retificado ou prazo aberto 1; 2024: no prazo 9, com atraso 15, não entregue 0, retificado ou prazo aberto 1; 2025: no prazo 0, com atraso 21, não entregue 2, retificado ou prazo aberto 2; 2026: no prazo 0, com atraso 11, não entregue 8, retificado ou prazo aberto 0</desc><line x1="32" x2="432" y1="228.0" y2="228.0" class="grid"/><text x="24" y="232.0" class="tick" text-anchor="end">0</text><line x1="32" x2="432" y1="159.3" y2="159.3" class="grid"/><text x="24" y="163.3" class="tick" text-anchor="end">10</text><line x1="32" x2="432" y1="90.7" y2="90.7" class="grid"/><text x="24" y="94.7" class="tick" text-anchor="end">20</text><line x1="32" x2="432" y1="22.0" y2="22.0" class="grid"/><text x="24" y="26.0" class="tick" text-anchor="end">30</text><text x="65.3" y="248" class="tick" text-anchor="middle">2021</text><rect x="43.3" y="174.1" width="44.0" height="53.9" style="fill:var(--good)"/><rect x="42.3" y="173.1" width="46.0" height="54.9" class="alvo-r" tabindex="0" data-tip="2021: no prazo|8 de 25 relatórios"/><path d="M43.3,172.1 L43.3,60.3 Q43.3,56.3 47.3,56.3 L83.3,56.3 Q87.3,56.3 87.3,60.3 L87.3,172.1 Z" class="barra" style="fill:var(--warning)"/><rect x="42.3" y="56.3" width="46.0" height="116.7" class="alvo-r" tabindex="0" data-tip="2021: com atraso|17 de 25 relatórios"/><text x="65.3" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="132.0" y="248" class="tick" text-anchor="middle">2022</text><rect x="110.0" y="153.5" width="44.0" height="74.5" style="fill:var(--good)"/><rect x="109.0" y="152.5" width="46.0" height="75.5" class="alvo-r" tabindex="0" data-tip="2022: no prazo|11 de 25 relatórios"/><path d="M110.0,151.5 L110.0,60.3 Q110.0,56.3 114.0,56.3 L150.0,56.3 Q154.0,56.3 154.0,60.3 L154.0,151.5 Z" class="barra" style="fill:var(--warning)"/><rect x="109.0" y="56.3" width="46.0" height="96.1" class="alvo-r" tabindex="0" data-tip="2022: com atraso|14 de 25 relatórios"/><text x="132.0" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="198.7" y="248" class="tick" text-anchor="middle">2023</text><rect x="176.7" y="160.3" width="44.0" height="67.7" style="fill:var(--good)"/><rect x="175.7" y="159.3" width="46.0" height="68.7" class="alvo-r" tabindex="0" data-tip="2023: no prazo|10 de 25 relatórios"/><rect x="176.7" y="64.2" width="44.0" height="94.1" style="fill:var(--warning)"/><rect x="175.7" y="63.2" width="46.0" height="96.1" class="alvo-r" tabindex="0" data-tip="2023: com atraso|14 de 25 relatórios"/><path d="M176.7,62.2 L176.7,60.3 Q176.7,56.3 180.7,56.3 L216.7,56.3 Q220.7,56.3 220.7,60.3 L220.7,62.2 Z" class="barra" style="fill:var(--in-pt)"/><rect x="175.7" y="56.3" width="46.0" height="6.9" class="alvo-r" tabindex="0" data-tip="2023: retificado ou prazo aberto|1 de 25 relatórios"/><text x="198.7" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="265.3" y="248" class="tick" text-anchor="middle">2024</text><rect x="243.3" y="167.2" width="44.0" height="60.8" style="fill:var(--good)"/><rect x="242.3" y="166.2" width="46.0" height="61.8" class="alvo-r" tabindex="0" data-tip="2024: no prazo|9 de 25 relatórios"/><rect x="243.3" y="64.2" width="44.0" height="101.0" style="fill:var(--warning)"/><rect x="242.3" y="63.2" width="46.0" height="103.0" class="alvo-r" tabindex="0" data-tip="2024: com atraso|15 de 25 relatórios"/><path d="M243.3,62.2 L243.3,60.3 Q243.3,56.3 247.3,56.3 L283.3,56.3 Q287.3,56.3 287.3,60.3 L287.3,62.2 Z" class="barra" style="fill:var(--in-pt)"/><rect x="242.3" y="56.3" width="46.0" height="6.9" class="alvo-r" tabindex="0" data-tip="2024: retificado ou prazo aberto|1 de 25 relatórios"/><text x="265.3" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="332.0" y="248" class="tick" text-anchor="middle">2025</text><rect x="310.0" y="84.8" width="44.0" height="143.2" style="fill:var(--warning)"/><rect x="309.0" y="83.8" width="46.0" height="144.2" class="alvo-r" tabindex="0" data-tip="2025: com atraso|21 de 25 relatórios"/><rect x="310.0" y="71.1" width="44.0" height="11.7" style="fill:var(--critical)"/><rect x="309.0" y="70.1" width="46.0" height="13.7" class="alvo-r" tabindex="0" data-tip="2025: não entregue|2 de 25 relatórios"/><path d="M310.0,69.1 L310.0,60.3 Q310.0,56.3 314.0,56.3 L350.0,56.3 Q354.0,56.3 354.0,60.3 L354.0,69.1 Z" class="barra" style="fill:var(--in-pt)"/><rect x="309.0" y="56.3" width="46.0" height="13.7" class="alvo-r" tabindex="0" data-tip="2025: retificado ou prazo aberto|2 de 25 relatórios"/><text x="332.0" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="398.7" y="248" class="tick" text-anchor="middle">2026</text><rect x="376.7" y="153.5" width="44.0" height="74.5" style="fill:var(--warning)"/><rect x="375.7" y="152.5" width="46.0" height="75.5" class="alvo-r" tabindex="0" data-tip="2026: com atraso|11 de 19 relatórios"/><path d="M376.7,151.5 L376.7,101.5 Q376.7,97.5 380.7,97.5 L416.7,97.5 Q420.7,97.5 420.7,101.5 L420.7,151.5 Z" class="barra" style="fill:var(--critical)"/><rect x="375.7" y="97.5" width="46.0" height="54.9" class="alvo-r" tabindex="0" data-tip="2026: não entregue|8 de 19 relatórios"/><text x="398.7" y="91.5" class="rotulo-barra" text-anchor="middle">19</text><line x1="32" x2="432" y1="228.0" y2="228.0" class="base"/></svg></div><div><h3 id="cmp-ent-1505650"><span class="key-rect" style="background:var(--series-2)"></span>Placas</h3><svg viewBox="0 0 440 260" role="img" aria-labelledby="cmp-ent-1505650" class="chart"><desc>Relatórios fiscais de Placas por ano e situação da entrega. 2021: no prazo 5, com atraso 16, não entregue 0, retificado ou prazo aberto 4; 2022: no prazo 5, com atraso 20, não entregue 0, retificado ou prazo aberto 0; 2023: no prazo 3, com atraso 22, não entregue 0, retificado ou prazo aberto 0; 2024: no prazo 1, com atraso 24, não entregue 0, retificado ou prazo aberto 0; 2025: no prazo 13, com atraso 9, não entregue 0, retificado ou prazo aberto 3; 2026: no prazo 0, com atraso 15, não entregue 3, retificado ou prazo aberto 1</desc><line x1="32" x2="432" y1="228.0" y2="228.0" class="grid"/><text x="24" y="232.0" class="tick" text-anchor="end">0</text><line x1="32" x2="432" y1="159.3" y2="159.3" class="grid"/><text x="24" y="163.3" class="tick" text-anchor="end">10</text><line x1="32" x2="432" y1="90.7" y2="90.7" class="grid"/><text x="24" y="94.7" class="tick" text-anchor="end">20</text><line x1="32" x2="432" y1="22.0" y2="22.0" class="grid"/><text x="24" y="26.0" class="tick" text-anchor="end">30</text><text x="65.3" y="248" class="tick" text-anchor="middle">2021</text><rect x="43.3" y="194.7" width="44.0" height="33.3" style="fill:var(--good)"/><rect x="42.3" y="193.7" width="46.0" height="34.3" class="alvo-r" tabindex="0" data-tip="2021: no prazo|5 de 25 relatórios"/><rect x="43.3" y="84.8" width="44.0" height="107.9" style="fill:var(--warning)"/><rect x="42.3" y="83.8" width="46.0" height="109.9" class="alvo-r" tabindex="0" data-tip="2021: com atraso|16 de 25 relatórios"/><path d="M43.3,82.8 L43.3,60.3 Q43.3,56.3 47.3,56.3 L83.3,56.3 Q87.3,56.3 87.3,60.3 L87.3,82.8 Z" class="barra" style="fill:var(--in-pt)"/><rect x="42.3" y="56.3" width="46.0" height="27.5" class="alvo-r" tabindex="0" data-tip="2021: retificado ou prazo aberto|4 de 25 relatórios"/><text x="65.3" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="132.0" y="248" class="tick" text-anchor="middle">2022</text><rect x="110.0" y="194.7" width="44.0" height="33.3" style="fill:var(--good)"/><rect x="109.0" y="193.7" width="46.0" height="34.3" class="alvo-r" tabindex="0" data-tip="2022: no prazo|5 de 25 relatórios"/><path d="M110.0,192.7 L110.0,60.3 Q110.0,56.3 114.0,56.3 L150.0,56.3 Q154.0,56.3 154.0,60.3 L154.0,192.7 Z" class="barra" style="fill:var(--warning)"/><rect x="109.0" y="56.3" width="46.0" height="137.3" class="alvo-r" tabindex="0" data-tip="2022: com atraso|20 de 25 relatórios"/><text x="132.0" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="198.7" y="248" class="tick" text-anchor="middle">2023</text><rect x="176.7" y="208.4" width="44.0" height="19.6" style="fill:var(--good)"/><rect x="175.7" y="207.4" width="46.0" height="20.6" class="alvo-r" tabindex="0" data-tip="2023: no prazo|3 de 25 relatórios"/><path d="M176.7,206.4 L176.7,60.3 Q176.7,56.3 180.7,56.3 L216.7,56.3 Q220.7,56.3 220.7,60.3 L220.7,206.4 Z" class="barra" style="fill:var(--warning)"/><rect x="175.7" y="56.3" width="46.0" height="151.1" class="alvo-r" tabindex="0" data-tip="2023: com atraso|22 de 25 relatórios"/><text x="198.7" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="265.3" y="248" class="tick" text-anchor="middle">2024</text><rect x="243.3" y="222.1" width="44.0" height="5.9" style="fill:var(--good)"/><rect x="242.3" y="221.1" width="46.0" height="6.9" class="alvo-r" tabindex="0" data-tip="2024: no prazo|1 de 25 relatórios"/><path d="M243.3,220.1 L243.3,60.3 Q243.3,56.3 247.3,56.3 L283.3,56.3 Q287.3,56.3 287.3,60.3 L287.3,220.1 Z" class="barra" style="fill:var(--warning)"/><rect x="242.3" y="56.3" width="46.0" height="164.8" class="alvo-r" tabindex="0" data-tip="2024: com atraso|24 de 25 relatórios"/><text x="265.3" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="332.0" y="248" class="tick" text-anchor="middle">2025</text><rect x="310.0" y="139.7" width="44.0" height="88.3" style="fill:var(--good)"/><rect x="309.0" y="138.7" width="46.0" height="89.3" class="alvo-r" tabindex="0" data-tip="2025: no prazo|13 de 25 relatórios"/><rect x="310.0" y="77.9" width="44.0" height="59.8" style="fill:var(--warning)"/><rect x="309.0" y="76.9" width="46.0" height="61.8" class="alvo-r" tabindex="0" data-tip="2025: com atraso|9 de 25 relatórios"/><path d="M310.0,75.9 L310.0,60.3 Q310.0,56.3 314.0,56.3 L350.0,56.3 Q354.0,56.3 354.0,60.3 L354.0,75.9 Z" class="barra" style="fill:var(--in-pt)"/><rect x="309.0" y="56.3" width="46.0" height="20.6" class="alvo-r" tabindex="0" data-tip="2025: retificado ou prazo aberto|3 de 25 relatórios"/><text x="332.0" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="398.7" y="248" class="tick" text-anchor="middle">2026</text><rect x="376.7" y="126.0" width="44.0" height="102.0" style="fill:var(--warning)"/><rect x="375.7" y="125.0" width="46.0" height="103.0" class="alvo-r" tabindex="0" data-tip="2026: com atraso|15 de 19 relatórios"/><rect x="376.7" y="105.4" width="44.0" height="18.6" style="fill:var(--critical)"/><rect x="375.7" y="104.4" width="46.0" height="20.6" class="alvo-r" tabindex="0" data-tip="2026: não entregue|3 de 19 relatórios"/><path d="M376.7,103.4 L376.7,101.5 Q376.7,97.5 380.7,97.5 L416.7,97.5 Q420.7,97.5 420.7,101.5 L420.7,103.4 Z" class="barra" style="fill:var(--in-pt)"/><rect x="375.7" y="97.5" width="46.0" height="6.9" class="alvo-r" tabindex="0" data-tip="2026: retificado ou prazo aberto|1 de 19 relatórios"/><text x="398.7" y="91.5" class="rotulo-barra" text-anchor="middle">19</text><line x1="32" x2="432" y1="228.0" y2="228.0" class="base"/></svg></div><div><h3 id="cmp-ent-1501006"><span class="key-rect" style="background:var(--series-5)"></span>Aveiro</h3><svg viewBox="0 0 440 260" role="img" aria-labelledby="cmp-ent-1501006" class="chart"><desc>Relatórios fiscais de Aveiro por ano e situação da entrega. 2021: no prazo 7, com atraso 13, não entregue 5, retificado ou prazo aberto 0; 2022: no prazo 8, com atraso 16, não entregue 0, retificado ou prazo aberto 1; 2023: no prazo 6, com atraso 18, não entregue 1, retificado ou prazo aberto 0; 2024: no prazo 6, com atraso 16, não entregue 3, retificado ou prazo aberto 0; 2025: no prazo 6, com atraso 12, não entregue 4, retificado ou prazo aberto 3; 2026: no prazo 0, com atraso 2, não entregue 17, retificado ou prazo aberto 0</desc><line x1="32" x2="432" y1="228.0" y2="228.0" class="grid"/><text x="24" y="232.0" class="tick" text-anchor="end">0</text><line x1="32" x2="432" y1="159.3" y2="159.3" class="grid"/><text x="24" y="163.3" class="tick" text-anchor="end">10</text><line x1="32" x2="432" y1="90.7" y2="90.7" class="grid"/><text x="24" y="94.7" class="tick" text-anchor="end">20</text><line x1="32" x2="432" y1="22.0" y2="22.0" class="grid"/><text x="24" y="26.0" class="tick" text-anchor="end">30</text><text x="65.3" y="248" class="tick" text-anchor="middle">2021</text><rect x="43.3" y="180.9" width="44.0" height="47.1" style="fill:var(--good)"/><rect x="42.3" y="179.9" width="46.0" height="48.1" class="alvo-r" tabindex="0" data-tip="2021: no prazo|7 de 25 relatórios"/><rect x="43.3" y="91.7" width="44.0" height="87.3" style="fill:var(--warning)"/><rect x="42.3" y="90.7" width="46.0" height="89.3" class="alvo-r" tabindex="0" data-tip="2021: com atraso|13 de 25 relatórios"/><path d="M43.3,89.7 L43.3,60.3 Q43.3,56.3 47.3,56.3 L83.3,56.3 Q87.3,56.3 87.3,60.3 L87.3,89.7 Z" class="barra" style="fill:var(--critical)"/><rect x="42.3" y="56.3" width="46.0" height="34.3" class="alvo-r" tabindex="0" data-tip="2021: não entregue|5 de 25 relatórios"/><text x="65.3" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="132.0" y="248" class="tick" text-anchor="middle">2022</text><rect x="110.0" y="174.1" width="44.0" height="53.9" style="fill:var(--good)"/><rect x="109.0" y="173.1" width="46.0" height="54.9" class="alvo-r" tabindex="0" data-tip="2022: no prazo|8 de 25 relatórios"/><rect x="110.0" y="64.2" width="44.0" height="107.9" style="fill:var(--warning)"/><rect x="109.0" y="63.2" width="46.0" height="109.9" class="alvo-r" tabindex="0" data-tip="2022: com atraso|16 de 25 relatórios"/><path d="M110.0,62.2 L110.0,60.3 Q110.0,56.3 114.0,56.3 L150.0,56.3 Q154.0,56.3 154.0,60.3 L154.0,62.2 Z" class="barra" style="fill:var(--in-pt)"/><rect x="109.0" y="56.3" width="46.0" height="6.9" class="alvo-r" tabindex="0" data-tip="2022: retificado ou prazo aberto|1 de 25 relatórios"/><text x="132.0" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="198.7" y="248" class="tick" text-anchor="middle">2023</text><rect x="176.7" y="187.8" width="44.0" height="40.2" style="fill:var(--good)"/><rect x="175.7" y="186.8" width="46.0" height="41.2" class="alvo-r" tabindex="0" data-tip="2023: no prazo|6 de 25 relatórios"/><rect x="176.7" y="64.2" width="44.0" height="121.6" style="fill:var(--warning)"/><rect x="175.7" y="63.2" width="46.0" height="123.6" class="alvo-r" tabindex="0" data-tip="2023: com atraso|18 de 25 relatórios"/><path d="M176.7,62.2 L176.7,60.3 Q176.7,56.3 180.7,56.3 L216.7,56.3 Q220.7,56.3 220.7,60.3 L220.7,62.2 Z" class="barra" style="fill:var(--critical)"/><rect x="175.7" y="56.3" width="46.0" height="6.9" class="alvo-r" tabindex="0" data-tip="2023: não entregue|1 de 25 relatórios"/><text x="198.7" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="265.3" y="248" class="tick" text-anchor="middle">2024</text><rect x="243.3" y="187.8" width="44.0" height="40.2" style="fill:var(--good)"/><rect x="242.3" y="186.8" width="46.0" height="41.2" class="alvo-r" tabindex="0" data-tip="2024: no prazo|6 de 25 relatórios"/><rect x="243.3" y="77.9" width="44.0" height="107.9" style="fill:var(--warning)"/><rect x="242.3" y="76.9" width="46.0" height="109.9" class="alvo-r" tabindex="0" data-tip="2024: com atraso|16 de 25 relatórios"/><path d="M243.3,75.9 L243.3,60.3 Q243.3,56.3 247.3,56.3 L283.3,56.3 Q287.3,56.3 287.3,60.3 L287.3,75.9 Z" class="barra" style="fill:var(--critical)"/><rect x="242.3" y="56.3" width="46.0" height="20.6" class="alvo-r" tabindex="0" data-tip="2024: não entregue|3 de 25 relatórios"/><text x="265.3" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="332.0" y="248" class="tick" text-anchor="middle">2025</text><rect x="310.0" y="187.8" width="44.0" height="40.2" style="fill:var(--good)"/><rect x="309.0" y="186.8" width="46.0" height="41.2" class="alvo-r" tabindex="0" data-tip="2025: no prazo|6 de 25 relatórios"/><rect x="310.0" y="105.4" width="44.0" height="80.4" style="fill:var(--warning)"/><rect x="309.0" y="104.4" width="46.0" height="82.4" class="alvo-r" tabindex="0" data-tip="2025: com atraso|12 de 25 relatórios"/><rect x="310.0" y="77.9" width="44.0" height="25.5" style="fill:var(--critical)"/><rect x="309.0" y="76.9" width="46.0" height="27.5" class="alvo-r" tabindex="0" data-tip="2025: não entregue|4 de 25 relatórios"/><path d="M310.0,75.9 L310.0,60.3 Q310.0,56.3 314.0,56.3 L350.0,56.3 Q354.0,56.3 354.0,60.3 L354.0,75.9 Z" class="barra" style="fill:var(--in-pt)"/><rect x="309.0" y="56.3" width="46.0" height="20.6" class="alvo-r" tabindex="0" data-tip="2025: retificado ou prazo aberto|3 de 25 relatórios"/><text x="332.0" y="50.3" class="rotulo-barra" text-anchor="middle">25</text><text x="398.7" y="248" class="tick" text-anchor="middle">2026</text><rect x="376.7" y="215.3" width="44.0" height="12.7" style="fill:var(--warning)"/><rect x="375.7" y="214.3" width="46.0" height="13.7" class="alvo-r" tabindex="0" data-tip="2026: com atraso|2 de 19 relatórios"/><path d="M376.7,213.3 L376.7,101.5 Q376.7,97.5 380.7,97.5 L416.7,97.5 Q420.7,97.5 420.7,101.5 L420.7,213.3 Z" class="barra" style="fill:var(--critical)"/><rect x="375.7" y="97.5" width="46.0" height="116.7" class="alvo-r" tabindex="0" data-tip="2026: não entregue|17 de 19 relatórios"/><text x="398.7" y="91.5" class="rotulo-barra" text-anchor="middle">19</text><line x1="32" x2="432" y1="228.0" y2="228.0" class="base"/></svg></div></div><p class="fonte">Fonte: <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>/Tesouro Nacional, extrato de entregas (coleta em 03/12/2026), <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr>/<abbr class="sigla" title="Fundo Nacional de Desenvolvimento da Educação" data-sigla="FNDE">FNDE</abbr> e <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Saúde" data-sigla="SIOPS">SIOPS</abbr>/Ministério da Saúde, recibos de transmissão. Prazos: <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr>, <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Educação" data-sigla="SIOPE">SIOPE</abbr> e <abbr class="sigla" title="Sistema de Informações sobre Orçamentos Públicos em Saúde" data-sigla="SIOPS">SIOPS</abbr>, 30 dias após o bimestre; <abbr class="sigla" title="Relatório de Gestão Fiscal" data-sigla="RGF">RGF</abbr>, 30 dias após o quadrimestre; balanço anual (<abbr class="sigla" title="Declaração de Contas Anuais" data-sigla="DCA" tabindex="0">DCA</abbr>), 30 de abril do ano seguinte.</p></section></section></div>
+</div></section>
+</main>
+<footer class="rodape"><div class="dentro">
+  <img class="marca-rodape" src="marca.svg" alt="Prefeitura em Dia: dados, transparência, cidadania" width="300" height="100">
+  <div class="colunas">
+    <div><h2>Metodologia</h2>
+      <p>Dados coletados de forma automática das fontes oficiais. Nenhum valor é estimado: o que não foi declarado aparece como "não declarado".</p>
+      <p>Cada número traz a fonte, o exercício, o período e a data da coleta. <a href="metodologia.html">Como funciona</a>.</p></div>
+    <div><h2>Fontes oficiais</h2><ul><li><a href="https://apidatalake.tesouro.gov.br/docs/siconfi/">SICONFI, Tesouro Nacional</a></li><li><a href="https://www.fnde.gov.br/plataforma-antonieta-de-barros/dados/produtos-de-dados/visualizar/53">SIOPE, FNDE</a></li><li><a href="https://siops.saude.gov.br/">SIOPS, Ministério da Saúde</a></li><li><a href="https://consultafns.saude.gov.br/#/detalhada">Fundo Nacional de Saúde</a></li><li><a href="https://cadprev.previdencia.gov.br/">CADPREV</a></li><li><a href="https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/estatisticas-e-informacoes-dos-rpps">Ministério da Previdência</a></li><li><a href="https://www.diariomunicipal.com.br/famep/">Diário Oficial dos Municípios do Pará</a></li><li><a href="metodologia.html">Portais das Prefeituras</a></li></ul></div>
+    
+  </div>
+  <div class="base"><span>Prefeitura em Dia · observatório independente de dados públicos</span><span>Última coleta: <span class="num">03/12/2026</span></span></div>
+</div></footer>
+<div id="tip" role="tooltip"></div>
+<div id="sigla-pop" role="tooltip" hidden></div>
+<script>var SIGLAS={"LOA": ["Lei Orçamentária Anual", "A lei votada pela Câmara que estima a receita e fixa a despesa do município para o ano."], "RREO": ["Relatório Resumido da Execução Orçamentária", "Relatório que a Prefeitura entrega a cada dois meses ao Tesouro Nacional, com o que arrecadou e o que gastou."], "RGF": ["Relatório de Gestão Fiscal", "Relatório da Lei de Responsabilidade Fiscal com a despesa com pessoal e a dívida. É entregue a cada quatro meses, ou a cada seis nos municípios com menos de 50 mil habitantes que optam por isso."], "DCA": ["Declaração de Contas Anuais", "O balanço do ano inteiro que o município envia ao Tesouro Nacional."], "MSC": ["Matriz de Saldos Contábeis", "Os saldos da contabilidade do município, enviados todo mês ao Tesouro Nacional."], "SICONFI": ["Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro", "Sistema do Tesouro Nacional em que os municípios entregam o RREO, o RGF, o balanço anual e a matriz contábil."], "SIOPE": ["Sistema de Informações sobre Orçamentos Públicos em Educação", "Sistema do FNDE em que o município declara quanto aplicou em educação."], "SIOPS": ["Sistema de Informações sobre Orçamentos Públicos em Saúde", "Sistema do Ministério da Saúde em que o município declara quanto aplicou em saúde."], "FNDE": ["Fundo Nacional de Desenvolvimento da Educação", "Autarquia do Ministério da Educação responsável pelo SIOPE e por repasses à educação."], "FUNDEB": ["Fundo de Manutenção e Desenvolvimento da Educação Básica", "Fundo que reúne parte dos impostos e redistribui o dinheiro conforme o número de alunos. Pelo menos 70% dele deve pagar os profissionais da educação."], "MDE": ["Manutenção e Desenvolvimento do Ensino", "Gastos com educação que contam para o mínimo de 25% da receita de impostos (art. 212 da Constituição)."], "ASPS": ["Ações e Serviços Públicos de Saúde", "Gastos com saúde que contam para o mínimo de 15% da receita de impostos e transferências (Lei Complementar 141/2012)."], "RPPS": ["Regime Próprio de Previdência Social", "A previdência dos servidores efetivos mantida pelo próprio município, no lugar do INSS."], "RGPS": ["Regime Geral de Previdência Social", "A previdência administrada pelo INSS, que vale para os servidores dos municípios sem regime próprio."], "CRP": ["Certificado de Regularidade Previdenciária", "Documento do Ministério da Previdência que atesta a regularidade do município com a previdência dos servidores. É exigido para receber transferências voluntárias da União e contratar empréstimos."], "CADPREV": ["Sistema de Informações dos Regimes Públicos de Previdência Social", "Sistema do Ministério da Previdência em que os municípios com regime próprio prestam contas da previdência dos servidores."], "DIPR": ["Demonstrativo de Informações Previdenciárias e Repasses", "Demonstrativo em que o município informa ao Ministério da Previdência, mês a mês, as contribuições repassadas ao regime próprio e os benefícios pagos."], "RCL": ["Receita Corrente Líquida", "Receita do município nos últimos 12 meses, descontadas algumas transferências. É a base dos limites da Lei de Responsabilidade Fiscal."], "LRF": ["Lei de Responsabilidade Fiscal", "Lei Complementar 101/2000, que fixa regras e limites para as contas públicas."]};
+(function(){
+  var tip=document.getElementById('tip');
+  function show(el,x,y){
+    var partes=(el.getAttribute('data-tip')||'').split('|');
+    tip.textContent='';
+    var s=document.createElement('strong');s.textContent=partes[1]||partes[0];tip.appendChild(s);
+    var d=document.createElement('div');d.textContent=partes[0];tip.appendChild(d);
+    for(var i=2;i<partes.length;i++){var p=document.createElement('div');p.textContent=partes[i];tip.appendChild(p);}
+    tip.style.display='block';
+    var w=tip.offsetWidth,h=tip.offsetHeight;
+    tip.style.left=Math.min(window.innerWidth-w-8,Math.max(8,x+12))+'px';
+    tip.style.top=Math.max(8,y-h-12)+'px';
+  }
+  function hide(){tip.style.display='none';}
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove',function(e){show(el,e.clientX,e.clientY);});
+    el.addEventListener('pointerleave',hide);
+    el.addEventListener('focus',function(){var r=el.getBoundingClientRect();show(el,r.left+r.width/2,r.top);});
+    el.addEventListener('blur',hide);
+  });
+})();
+
+document.querySelectorAll('a.email').forEach(function(a){
+  var e=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+e;a.textContent=e;});
+(function(){
+  function ativar(caixa,aba,foco,marcar){
+    caixa.querySelectorAll(':scope>.lista-abas [role=tab]').forEach(function(t){
+      var on=t===aba;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+    var lista=aba.parentElement;  // no celular, traz a aba escolhida para dentro da faixa visível
+    if(lista.scrollWidth>lista.clientWidth){var esq=aba.offsetLeft-lista.offsetLeft;
+      if(esq<lista.scrollLeft||esq+aba.offsetWidth>lista.scrollLeft+lista.clientWidth-36)lista.scrollLeft=esq-16;}
+    if(foco)aba.focus();
+    if(marcar&&caixa.hasAttribute('data-endereco'))history.replaceState(null,'','#'+aba.getAttribute('aria-controls'));
+  }
+  document.querySelectorAll('[data-abas]').forEach(function(caixa){
+    var abas=[].slice.call(caixa.querySelectorAll(':scope>.lista-abas [role=tab]'));
+    caixa.classList.add('js');
+    abas.forEach(function(t,i){
+      t.addEventListener('click',function(){ativar(caixa,t,false,true);});
+      t.addEventListener('keydown',function(e){
+        var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?abas.length-1:null;
+        if(j===null)return;e.preventDefault();ativar(caixa,abas[(j+abas.length)%abas.length],true,true);});
+    });
+    var inicial=abas.filter(function(t){return t.getAttribute('aria-selected')==='true';})[0]||abas[0];
+    ativar(caixa,inicial,false,false);
+  });
+  function seguir(){
+    var id=decodeURIComponent(location.hash.slice(1));if(!id)return;
+    var alvo=document.getElementById(id);if(!alvo)return;
+    var p=alvo.closest('.painel-aba'),caminho=[];
+    while(p){caminho.unshift(p);p=p.parentElement&&p.parentElement.closest('.painel-aba');}
+    caminho.forEach(function(painel){
+      var aba=document.querySelector('[aria-controls="'+painel.id+'"]');
+      if(aba)ativar(aba.closest('[data-abas]'),aba,false,false);});
+    // painel de aba: mostra a barra de abas junto; elemento dentro de um painel: vai até ele
+    if(caminho.length)(alvo===caminho[caminho.length-1]?alvo.closest('[data-abas]'):alvo).scrollIntoView();
+  }
+  // "Consulte por assunto": um município por vez
+  var sels=[].slice.call(document.querySelectorAll('[data-exp]'));
+  function mostrarExp(v){
+    sels.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-exp')===v?'true':'false');});
+    document.querySelectorAll('[data-exp-grupo]').forEach(function(g){g.hidden=g.getAttribute('data-exp-grupo')!==v;});
+  }
+  sels.forEach(function(b){b.addEventListener('click',function(){mostrarExp(b.getAttribute('data-exp'));});});
+  if(sels.length)mostrarExp(sels[0].getAttribute('data-exp'));
+  window.addEventListener('hashchange',seguir);seguir();
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(){setTimeout(seguir,0);});});
+  // menu do celular
+  var menu=document.querySelector('.menu'),nav=document.getElementById('nav-principal');
+  if(menu&&nav)menu.addEventListener('click',function(){
+    var aberto=nav.classList.toggle('aberto');menu.setAttribute('aria-expanded',aberto?'true':'false');});
+  // município escolhido (seletor do topo e filtro do painel andam juntos e a escolha fica guardada no aparelho)
+  var expSel=document.querySelector('.exp-sel');
+  function filtrar(v,guardar){
+    document.querySelectorAll('[data-filtro]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-filtro')===v?'true':'false');});
+    document.querySelectorAll('[data-muni]').forEach(function(c){c.hidden=!(v==='todos'||c.getAttribute('data-muni')===v);});
+    document.querySelectorAll('.arrec-grade').forEach(function(g){
+      g.classList.toggle('um',[].filter.call(g.children,function(c){return !c.hidden;}).length===1);});
+    if(sels.length){if(v!=='todos')mostrarExp(v);if(expSel)expSel.hidden=v!=='todos';}
+    if(guardar)try{localStorage.setItem('pd-municipio',v);}catch(e){}
+  }
+  var filtros=[].slice.call(document.querySelectorAll('[data-filtro]'));
+  filtros.forEach(function(b){b.addEventListener('click',function(){filtrar(b.getAttribute('data-filtro'),true);});});
+  if(filtros.length){var salvo=null;try{salvo=localStorage.getItem('pd-municipio');}catch(e){}
+    if(salvo&&document.querySelector('[data-filtro="'+salvo+'"]'))filtrar(salvo,false);}
+  // siglas: nome por extenso e explicação ao passar o mouse, tocar ou focar
+  var pop=document.getElementById('sigla-pop'),fixa=null;
+  function abrirSigla(el){
+    var d=SIGLAS[el.getAttribute('data-sigla')];if(!d||!pop)return;
+    pop.textContent='';var b=document.createElement('strong');b.textContent=el.getAttribute('data-sigla')+': '+d[0];
+    var t=document.createElement('span');t.textContent=d[1];pop.appendChild(b);pop.appendChild(t);pop.hidden=false;
+    var r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    pop.style.left=Math.min(window.innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2))+'px';
+    pop.style.top=(r.top-h-10<8?r.bottom+10:r.top-h-10)+'px';
+  }
+  function fecharSigla(){if(pop)pop.hidden=true;fixa=null;}
+  document.querySelectorAll('abbr.sigla').forEach(function(el){
+    var sg=el.getAttribute('data-sigla');
+    el.removeAttribute('title');el.setAttribute('aria-label',sg+', '+SIGLAS[sg][0]);
+    el.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!fixa)abrirSigla(el);});
+    el.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!fixa)fecharSigla();});
+    el.addEventListener('focus',function(){abrirSigla(el);});
+    el.addEventListener('blur',function(){if(fixa!==el)fecharSigla();});
+    el.addEventListener('click',function(e){e.stopPropagation();if(fixa===el){fecharSigla();}else{abrirSigla(el);fixa=el;}});
+  });
+  document.addEventListener('click',function(){if(fixa)fecharSigla();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharSigla();});
+  window.addEventListener('scroll',function(){if(pop&&!pop.hidden)fecharSigla();},{passive:true});
+  // menu Municípios: fecha ao clicar fora ou com Esc
+  var mm=document.querySelector('.munis-menu');
+  if(mm){document.addEventListener('click',function(e){if(mm.open&&!mm.contains(e.target))mm.open=false;});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.open){mm.open=false;mm.querySelector('summary').focus();}});}
+  // legenda aberta no computador, recolhida no celular
+  var leg=document.querySelector('details.legenda');
+  if(leg&&window.matchMedia('(max-width:760px)').matches)leg.open=false;
+  // arrecadômetro: receita prevista do ano x fração do ano já decorrida (horário de Brasília, UTC-3)
+  var reduz=window.matchMedia('(prefers-reduced-motion:reduce)').matches,pausado=false;
+  document.querySelectorAll('[data-arrec-pausa]').forEach(function(b){
+    b.addEventListener('click',function(){pausado=!pausado;
+      document.querySelectorAll('[data-arrec-pausa]').forEach(function(x){
+        x.setAttribute('aria-pressed',pausado?'true':'false');x.textContent=pausado?'Retomar contador':'Pausar contador';});});});
+  document.querySelectorAll('[data-arrec]').forEach(function(el){
+    var meta=+el.getAttribute('data-meta'),ano=+el.getAttribute('data-ano');
+    var ini=Date.UTC(ano,0,1,3),fim=Date.UTC(ano+1,0,1,3);
+    var val=el.querySelector('[data-valor]'),pct=el.querySelector('[data-pct]'),barra=el.querySelector('.arrec-trilho i');
+    var fmt=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+    function passo(){
+      var f=Math.min(Math.max((Date.now()-ini)/(fim-ini),0),1);
+      val.lastChild.textContent=fmt.format(meta*f);
+      if(pct)pct.textContent=f>=1?'ano encerrado':(f*100).toFixed(1).replace('.',',')+'% do ano';
+      barra.style.width=(f*100).toFixed(3)+'%';
+      return f<1;
+    }
+    if(passo()){var id=setInterval(function(){if(!pausado&&!passo())clearInterval(id);},reduz?1000:90);}
+  });
+})();
+</script>
+<script data-goatcounter="https://prefeituraemdia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
+</html>
