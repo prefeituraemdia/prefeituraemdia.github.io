@@ -520,6 +520,14 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
 .area-pct{font-size:12.5px;color:var(--acento-2)}
 .area-det{margin:6px 0 0;font-size:12px;color:var(--texto-3);line-height:1.5}
 .arrec-grade.areas{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.alerta-pend{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--pe-bg);border:1px solid var(--pe-bd);
+  border-left:5px solid var(--pe-pt);border-radius:16px;padding:18px 20px;margin:4px 0 0;color:var(--texto)}
+.alerta-pend .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(239,68,68,.18);color:var(--pe-tx)}
+.alerta-pend .t{margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.alerta-pend .t span:last-child{font-weight:800;font-size:18px;color:#fff;letter-spacing:-.01em}
+.alerta-pend p{margin:0;font-size:15px;line-height:1.6;color:var(--texto-2)}
+.alerta-pend a{color:var(--pe-tx);font-weight:700}
+@media (max-width:520px){.alerta-pend{grid-template-columns:1fr;padding:16px}}
 .area-lista{margin:8px 0 0;font-size:13.5px}
 .area-lista summary{cursor:pointer;font-weight:700;color:var(--acento-2)}
 .area-lista ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
@@ -616,8 +624,8 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <section class="arrecadometro" aria-label="Arrecadômetro">
     <div class="arrec-grade um"><div class="arrec" data-arrec data-meta="111926383.01" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Aveiro">
       <div class="arrec-cab"><p class="arrec-muni"><small>Prefeitura de</small>Aveiro</p><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>103.747.047,24</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:92.692%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>103.747.992,72</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:92.693%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 111,9 mi</b></span>
         <span data-pct class="num">92,7% do ano</span>
         <span>cerca de <b class="num">R$ 3,55</b> por segundo, <b class="num">R$ 13 mil</b> por hora e <b class="num">R$ 307 mil</b> por dia</span></p>
@@ -633,7 +641,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <section class="arrec-bloco" aria-labelledby="t-areas">
     <p class="sobre-titulo">Para onde vai</p>
     <h2 class="secao-titulo" id="t-areas">O orçamento, área por área</h2>
-    <p class="secao-sub">A Prefeitura de Aveiro não entregou ao Tesouro Nacional o Relatório Resumido da Execução Orçamentária (<abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO" tabindex="0">RREO</abbr>) de 2026: os 5 bimestres com prazo vencido (1º ao 5º) constam como não declarados no extrato de entregas do <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI" tabindex="0">SICONFI</abbr> (coleta em 05/12/2026). É nesse relatório que a Prefeitura informa quanto do orçamento vai para cada área, por isso o Arrecadômetro mostra só o total, calculado a partir da lei orçamentária. As áreas aparecem aqui assim que o relatório for entregue. <a href="aveiro.html#aba-relatorios">Ver a entrega dos relatórios</a>.</p>
+    <div class="alerta-pend" role="note"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><div><p class="t"><span class="selo pend"><i aria-hidden="true">✕</i>Pendência</span><span><abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO" tabindex="0">RREO</abbr> de 2026 não entregue</span></p><p>A Prefeitura de Aveiro não entregou ao Tesouro Nacional o Relatório Resumido da Execução Orçamentária (<abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr>) de 2026: os 5 bimestres com prazo vencido (1º ao 5º) constam como não declarados no extrato de entregas do <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI" tabindex="0">SICONFI</abbr> (coleta em 05/12/2026). É nesse relatório que a Prefeitura informa quanto do orçamento vai para cada área, por isso o Arrecadômetro mostra só o total, calculado a partir da lei orçamentária. As áreas aparecem aqui assim que o relatório for entregue. <a href="aveiro.html#aba-relatorios">Ver a entrega dos relatórios</a>.</p></div></div>
   </section>
   <section class="arrec-bloco" aria-labelledby="t-comp">
     <p class="sobre-titulo">Composição</p>
