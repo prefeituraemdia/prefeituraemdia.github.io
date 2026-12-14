@@ -1,13 +1,14 @@
-# Roteiro — "50 casas no papel" (Rurópolis) — 30 s, 9:16
+# Roteiro — "Sonho adiado: 50 casas no papel" (Rurópolis) — 30 s, 9:16
 
 | Tempo | Imagem | Texto na tela |
 |---|---|---|
-| 0–5 s | Foto ilustrativa das casas (anúncio de 2024), zoom lento | RURÓPOLIS (PA) · "Prometeram **50 CASAS** (contador 0→50) populares para a cidade. O que aconteceu?" |
-| 5–10 s | Mesma foto, escurecida e sem cor | "O contrato das 50 casas foi" + carimbo **RESCINDIDO** · "A obra foi cancelada antes de sair do papel." |
-| 10–16 s | Satélite (Google Maps), zoom até o alfinete pulsando | ONDE SERIAM AS CASAS · -4.079992, -54.912855 · "Este é o terreno indicado para o conjunto habitacional." |
-| 16–23 s | Comparação: mapa do projeto (lotes amarelos) × satélite do local | PROJETO / NO LOCAL · "Imagem de satélite: terreno sem nenhuma casa construída." |
-| 23–27 s | Placar | CASAS PROMETIDAS **50** · CASAS ENTREGUES **0** · "Nenhuma saiu do papel." |
-| 27–30 s | Encerramento | 50 CASAS NO PAPEL · Leia a matéria completa · Siga e compartilhe |
+| 0–4,5 s | Foto ilustrativa do anúncio, zoom lento | NOVEMBRO DE 2024 · "Prefeitura de Rurópolis anuncia **50 CASAS** (contador) do Minha Casa, Minha Vida para famílias de baixa renda." |
+| 4,5–9 s | Foto escurecida, sem cor | DEZEMBRO DE 2026 · "O contrato de construção das 50 casas foi" + carimbo **RESCINDIDO** · "Diário Oficial, 4/12/2026 · Contratada: Vitória Resíduos Sólidos Ltda. · Encerramento consensual." |
+| 9–13,5 s | Fundo escuro | "Segundo a publicação: ✕ Sem execução ✕ Sem pagamentos ✕ Sem indenização · Saldo contratual cancelado: **R$ 4.811.100,00**" (contador) |
+| 13,5–18,5 s | Satélite (Google Maps), zoom até o alfinete | ONDE SERIAM AS CASAS · -4.079992, -54.912855 · "Área prevista para o conjunto habitacional." |
+| 18,5–23,5 s | Projeto (lotes amarelos) × satélite do local | PROJETO / NO LOCAL · "Imagem de satélite: terreno sem nenhuma casa construída." |
+| 23,5–27,5 s | Foto escurecida | AS FAMÍLIAS QUEREM SABER · Por que o contrato terminou sem execução? · Como a construção será viabilizada? · Quando haverá uma previsão concreta? · Ressalva: "A rescisão encerra o contrato, mas não comprova o cancelamento do projeto nem a perda dos recursos federais." |
+| 27,5–30 s | Encerramento | SONHO ADIADO · 50 CASAS NO PAPEL · Siga @ruropolisnoticias e acompanhe |
 
-Sugestão de narração (se quiser locução, ~75 palavras):
-"Em 2024, Rurópolis recebeu o anúncio de 50 casas populares. Agora, o contrato foi rescindido. A obra foi cancelada antes de sair do papel. Este é o terreno onde o conjunto seria construído. No projeto, os lotes estavam marcados. Na imagem de satélite, o que se vê é terreno sem nenhuma casa. Cinquenta casas prometidas. Zero entregues. Leia a matéria completa no Rurópolis Notícias."
+## Narração sugerida (~30 s)
+"Em novembro de 2024, a Prefeitura de Rurópolis anunciou 50 casas do Minha Casa, Minha Vida. Mais de dois anos depois, o Diário Oficial publicou a rescisão do contrato de construção com a empresa Vitória Resíduos Sólidos. Sem execução, sem pagamentos. O saldo de quatro milhões e oitocentos mil reais foi cancelado. No terreno previsto, nenhuma casa. Por que o contrato terminou? Quando as famílias terão uma previsão? Siga o Rurópolis Notícias e acompanhe."

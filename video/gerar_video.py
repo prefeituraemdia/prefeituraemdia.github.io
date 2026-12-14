@@ -81,109 +81,129 @@ def brand(frame, a=1.0):
 def progress(d, t):
     d.rectangle([0, 0, int(W * t / DUR), 10], fill=RED + (255,))
 
+def lines(d, x, y, items, start, step=0.35, gap=80):
+    for k, (txt, size, col) in enumerate(items):
+        text(d, (x, y + k * gap), txt, size, fill=col, a=appear(t_now[0], start + k * step))
+
+t_now = [0]
+
 def scene(t):
-    # ---------- CENA 1 (0-5s): gancho ----------
-    if t < 5:
-        lt = t / 5
+    t_now[0] = t
+    # ---------- 1 (0-4.5): anúncio ----------
+    if t < 4.5:
+        lt = t / 4.5
         bg = gradc(kenburns(houses, lt, 1.0, 1.25, 0.55, 0.5, 0.65, 0.5), 300, 1050)
         o = overlay_layer(); d = ImageDraw.Draw(o)
-        tag(d, 60, 110, "RURÓPOLIS (PA)", 42, a=appear(t, 0.1))
-        text(d, (60, 210), "Imagem ilustrativa do anúncio de 2024", 34, bold=False, a=appear(t, 0.3))
-        text(d, (60, 1080), "Prometeram", 70, a=appear(t, 0.4))
-        n = int(50 * ease((t - 0.8) / 1.6))
-        if t > 0.8: text(d, (50, 1150), f"{n} CASAS", 190, fill=YEL, a=1)
-        text(d, (60, 1400), "populares para a cidade.", 64, a=appear(t, 2.6))
-        text(d, (60, 1490), "O que aconteceu?", 64, fill=YEL, a=appear(t, 3.6))
+        tag(d, 60, 110, "NOVEMBRO DE 2024", 42, a=appear(t, 0.1))
+        text(d, (60, 210), "Imagem ilustrativa do anúncio", 34, bold=False, a=appear(t, 0.3))
+        text(d, (60, 1000), "Prefeitura de Rurópolis anuncia", 56, a=appear(t, 0.3))
+        n = int(50 * ease((t - 0.7) / 1.4))
+        if t > 0.7: text(d, (50, 1070), f"{n} CASAS", 190, fill=YEL)
+        text(d, (60, 1300), "do Minha Casa, Minha Vida", 58, a=appear(t, 2.0))
+        text(d, (60, 1380), "para famílias de baixa renda.", 58, a=appear(t, 2.4))
         return bg, o
-    # ---------- CENA 2 (5-10s): rescisão ----------
-    if t < 10:
-        lt = (t - 5) / 5
-        img = kenburns(houses, lt, 1.25, 1.4, 0.65, 0.5, 0.4, 0.5)
-        img = ImageEnhance.Color(dark(img, 0.45)).enhance(0.15)
+    # ---------- 2 (4.5-9): rescisão ----------
+    if t < 9:
+        lt = (t - 4.5) / 4.5
+        img = ImageEnhance.Color(dark(kenburns(houses, lt, 1.25, 1.4, 0.65, 0.5, 0.4, 0.5), 0.4)).enhance(0.15)
         bg = gradc(img, 0, 700)
         o = overlay_layer(); d = ImageDraw.Draw(o)
-        text(d, (60, 520), "O contrato das", 72, a=appear(t, 5.1))
-        text(d, (60, 610), "50 casas foi", 72, a=appear(t, 5.3))
-        # carimbo
-        s = appear(t, 6.0, 0.25)
-        if s > 0:
+        tag(d, 60, 110, "DEZEMBRO DE 2026", 42, a=appear(t, 4.6))
+        text(d, (60, 560), "O contrato de construção", 66, a=appear(t, 4.6))
+        text(d, (60, 645), "das 50 casas foi", 66, a=appear(t, 4.8))
+        s_ = appear(t, 5.4, 0.25)
+        if s_ > 0:
             st = Image.new("RGBA", (980, 260), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
             sd.rectangle([6, 6, 974, 254], outline=RED + (255,), width=14)
             sd.text((490, 130), "RESCINDIDO", font=F(118), fill=RED + (255,), anchor="mm")
-            sc = 1.6 - 0.6 * s
+            sc = 1.6 - 0.6 * s_
             st = st.resize((int(980 * sc), int(260 * sc)), Image.LANCZOS).rotate(-8, expand=True, resample=Image.BICUBIC)
-            if s < 1:
-                al = st.split()[3].point(lambda v: int(v * s)); st.putalpha(al)
-            o.alpha_composite(st, (W // 2 - st.width // 2, 880 - st.height // 2))
-        text(d, (60, 1150), "A obra foi cancelada", 60, a=appear(t, 7.3))
-        text(d, (60, 1230), "antes de sair do papel.", 60, fill=YEL, a=appear(t, 7.8))
+            if s_ < 1: st.putalpha(st.split()[3].point(lambda v: int(v * s_)))
+            o.alpha_composite(st, (W // 2 - st.width // 2, 910 - st.height // 2))
+        text(d, (60, 1180), "Diário Oficial, 4/12/2026", 48, fill=YEL, a=appear(t, 6.4))
+        text(d, (60, 1250), "Contratada: Vitória Resíduos", 44, a=appear(t, 6.8))
+        text(d, (60, 1310), "Sólidos Ltda.", 44, a=appear(t, 6.9))
+        text(d, (60, 1390), "Encerramento consensual.", 44, bold=False, a=appear(t, 7.4))
         return bg, o
-    # ---------- CENA 3 (10-16s): onde seria ----------
-    if t < 16:
-        lt = (t - 10) / 6
+    # ---------- 3 (9-13.5): sem execução ----------
+    if t < 13.5:
+        bg = Image.new("RGB", (W, H), (10, 12, 16))
+        o = overlay_layer(); d = ImageDraw.Draw(o)
+        text(d, (60, 420), "Segundo a publicação:", 52, bold=False, a=appear(t, 9.0))
+        for k, s2 in enumerate(["✕  Sem execução", "✕  Sem pagamentos", "✕  Sem indenização"]):
+            text(d, (60, 540 + k * 110), s2, 72, a=appear(t, 9.3 + k * 0.4))
+        text(d, (60, 960), "Saldo contratual cancelado:", 52, a=appear(t, 10.8))
+        v = 4811100 * ease((t - 11.0) / 1.2)
+        if t > 11.0:
+            vs = f"R$ {v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+            text(d, (60, 1040), vs, 104, fill=RED)
+        return bg, o
+    # ---------- 4 (13.5-18.5): mapa ----------
+    if t < 18.5:
+        lt = (t - 13.5) / 5
         px, py = PIN[0] / satmap.width, PIN[1] / satmap.height
         bg = gradc(kenburns(satmap, lt, 1.0, 1.9, 0.5, 0.5, px, py - 0.04), 380, 1000)
         o = overlay_layer(); d = ImageDraw.Draw(o)
-        tag(d, 60, 110, "ONDE SERIAM AS CASAS", 42, a=appear(t, 10.1))
-        text(d, (60, 215), "-4.079992, -54.912855", 40, fill=YEL, a=appear(t, 10.4))
-        # pulso no alfinete (posição na tela aproximada pelo mesmo cálculo do ken burns)
+        tag(d, 60, 110, "ONDE SERIAM AS CASAS", 42, a=appear(t, 13.6))
+        text(d, (60, 215), "-4.079992, -54.912855", 40, fill=YEL, a=appear(t, 13.8))
         e = ease(lt); z = 1.0 + 0.9 * e
         iw, ih = satmap.size; base = max(W / iw, H / ih) * z; cw, ch = W / base, H / base
         fx = 0.5 + (px - 0.5) * e; fy = 0.5 + (py - 0.04 - 0.5) * e
         x0 = min(max(fx * iw - cw / 2, 0), iw - cw); y0 = min(max(fy * ih - ch / 2, 0), ih - ch)
         sx, sy = (PIN[0] - x0) * base, (PIN[1] - y0) * base
         for k in range(2):
-            ph = ((t * 1.2) + k * 0.5) % 1
-            r = 30 + 140 * ph
+            ph = ((t * 1.2) + k * 0.5) % 1; r = 30 + 140 * ph
             d.ellipse([sx - r, sy - r, sx + r, sy + r], outline=YEL + (int(255 * (1 - ph)),), width=8)
-        d.rectangle([30, 1410, 1050, 1640], fill=(0, 0, 0, int(200 * appear(t, 10.9))))
-        text(d, (60, 1450), "Este é o terreno indicado", 62, a=appear(t, 11.0))
-        text(d, (60, 1530), "para o conjunto habitacional.", 62, a=appear(t, 11.4))
-        text(d, (60, 1700), "Imagem: Google Maps", 30, bold=False, a=appear(t, 10.5))
+        d.rectangle([30, 1410, 1050, 1640], fill=(0, 0, 0, int(200 * appear(t, 14.2))))
+        text(d, (60, 1450), "Área prevista para o", 62, a=appear(t, 14.3))
+        text(d, (60, 1530), "conjunto habitacional.", 62, a=appear(t, 14.6))
+        text(d, (60, 1700), "Imagem: Google Maps", 30, bold=False, a=appear(t, 13.8))
         return bg, o
-    # ---------- CENA 4 (16-23s): projeto x satélite ----------
-    if t < 23:
-        lt = (t - 16) / 7
+    # ---------- 5 (18.5-23.5): projeto x local ----------
+    if t < 23.5:
         bg = Image.new("RGB", (W, H), (10, 12, 16))
         o = overlay_layer(); d = ImageDraw.Draw(o)
-        text(d, (60, 110), "PROJETO", 56, fill=YEL, a=appear(t, 16.1))
-        a1 = appear(t, 16.2, 0.4)
-        p = inset.resize((960, int(960 * inset.height / inset.width)), Image.LANCZOS)  # ~618 alto
-        p = p.convert("RGBA"); p.putalpha(int(255 * a1))
-        o.alpha_composite(p, (60, 190))
+        text(d, (60, 110), "PROJETO", 56, fill=YEL, a=appear(t, 18.6))
+        a1 = appear(t, 18.7, 0.4)
+        p_ = inset.resize((960, int(960 * inset.height / inset.width)), Image.LANCZOS).convert("RGBA")
+        p_.putalpha(int(255 * a1)); o.alpha_composite(p_, (60, 190))
         text(d, (60, 830), "lotes previstos (em amarelo)", 34, bold=False, a=a1)
-        text(d, (60, 930), "NO LOCAL", 56, fill=RED, a=appear(t, 17.6))
-        a2 = appear(t, 17.7, 0.4)
-        px, py = PIN[0], PIN[1]
-        cw = 1000; chh = int(cw * 640 / 960)
-        z = 1 + 0.15 * ease((t - 17.7) / 5)
+        text(d, (60, 930), "NO LOCAL", 56, fill=RED, a=appear(t, 19.6))
+        a2 = appear(t, 19.7, 0.4)
+        px, py = PIN
+        cw = 1000; chh = int(cw * 640 / 960); z = 1 + 0.15 * ease((t - 19.7) / 4)
         cw2, ch2 = cw / z, chh / z
-        crop = satmap.crop((px - cw2 / 2, py - ch2 * 0.78, px + cw2 / 2, py + ch2 * 0.22)).resize((960, 640), Image.LANCZOS)
-        crop = crop.convert("RGBA"); crop.putalpha(int(255 * a2))
-        o.alpha_composite(crop, (60, 1010))
-        text(d, (60, 1690), "Imagem de satélite: terreno sem", 44, a=appear(t, 18.6))
-        text(d, (60, 1750), "nenhuma casa construída.", 44, fill=YEL, a=appear(t, 19.0))
+        crop = satmap.crop((px - cw2 / 2, py - ch2 * 0.78, px + cw2 / 2, py + ch2 * 0.22)).resize((960, 640), Image.LANCZOS).convert("RGBA")
+        crop.putalpha(int(255 * a2)); o.alpha_composite(crop, (60, 1010))
+        text(d, (60, 1690), "Imagem de satélite: terreno sem", 44, a=appear(t, 20.4))
+        text(d, (60, 1750), "nenhuma casa construída.", 44, fill=YEL, a=appear(t, 20.8))
         return bg, o
-    # ---------- CENA 5 (23-27s): placar ----------
-    if t < 27:
-        lt = (t - 23) / 4
-        img = ImageEnhance.Color(dark(kenburns(houses, lt, 1.1, 1.2, 0.3, 0.5), 0.3)).enhance(0.1)
-        bg = img
+    # ---------- 6 (23.5-27.5): perguntas ----------
+    if t < 27.5:
+        lt = (t - 23.5) / 4
+        bg = ImageEnhance.Color(dark(kenburns(houses, lt, 1.1, 1.2, 0.3, 0.5), 0.25)).enhance(0.1)
         o = overlay_layer(); d = ImageDraw.Draw(o)
-        text(d, (W // 2, 560), "CASAS PROMETIDAS", 58, anchor="mm", a=appear(t, 23.1))
-        text(d, (W // 2, 720), "50", 230, fill=WHITE, anchor="mm", a=appear(t, 23.2))
-        text(d, (W // 2, 1000), "CASAS ENTREGUES", 58, anchor="mm", a=appear(t, 24.0))
-        text(d, (W // 2, 1170), "0", 260, fill=RED, anchor="mm", a=appear(t, 24.4, 0.2))
-        text(d, (W // 2, 1440), "Nenhuma saiu do papel.", 64, fill=YEL, anchor="mm", a=appear(t, 25.4))
+        tag(d, 60, 380, "AS FAMÍLIAS QUEREM SABER", 42, a=appear(t, 23.6))
+        qs = [("Por que o contrato terminou", "sem execução?"),
+              ("Como a construção", "será viabilizada?"),
+              ("Quando haverá uma", "previsão concreta?")]
+        for k, (q1, q2) in enumerate(qs):
+            a_ = appear(t, 23.9 + k * 0.6)
+            text(d, (60, 540 + k * 230), q1, 58, a=a_)
+            text(d, (60, 610 + k * 230), q2, 58, fill=YEL, a=a_)
+        text(d, (60, 1300), "A rescisão encerra o contrato, mas não", 36, bold=False, a=appear(t, 25.6))
+        text(d, (60, 1350), "comprova o cancelamento do projeto", 36, bold=False, a=appear(t, 25.6))
+        text(d, (60, 1400), "nem a perda dos recursos federais.", 36, bold=False, a=appear(t, 25.6))
         return bg, o
-    # ---------- CENA 6 (27-30s): CTA ----------
+    # ---------- 7 (27.5-30): CTA ----------
     bg = Image.new("RGB", (W, H), (0, 0, 0))
     o = overlay_layer(); d = ImageDraw.Draw(o)
-    d.rectangle([60, 700, 74, 1110], fill=RED + (int(255 * appear(t, 27.0)),))
-    text(d, (110, 690), "50 CASAS", 130, a=appear(t, 27.0))
-    text(d, (110, 850), "NO PAPEL", 110, a=appear(t, 27.2))
-    text(d, (110, 1000), "Leia a matéria completa", 54, fill=YEL, a=appear(t, 27.6))
-    text(d, (W // 2, 1400), "Siga e compartilhe", 50, anchor="mm", a=appear(t, 28.0))
+    d.rectangle([60, 640, 74, 1050], fill=RED + (int(255 * appear(t, 27.5)),))
+    text(d, (110, 630), "SONHO ADIADO", 92, fill=YEL, a=appear(t, 27.5))
+    text(d, (110, 760), "50 CASAS", 120, a=appear(t, 27.6))
+    text(d, (110, 900), "NO PAPEL", 110, a=appear(t, 27.7))
+    text(d, (W // 2, 1300), "Siga @ruropolisnoticias", 56, fill=YEL, anchor="mm", a=appear(t, 28.0))
+    text(d, (W // 2, 1380), "e acompanhe", 48, anchor="mm", a=appear(t, 28.2))
     return bg, o
 
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -191,7 +211,7 @@ ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "
     "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
     "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
     "-c:a", "aac", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
-cuts = [5, 10, 16, 23, 27]
+cuts = [4.5, 9, 13.5, 18.5, 23.5, 27.5]
 for i in range(FPS * DUR):
     t = i / FPS
     bg, o = scene(t)
