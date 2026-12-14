@@ -1,14 +1,17 @@
-# Roteiro — "Sonho adiado: 50 casas no papel" (Rurópolis) — 30 s, 9:16
+# "Sonho adiado: 50 casas no papel" — vídeo 30 s (1080×1920)
 
-| Tempo | Imagem | Texto na tela |
+Narração: voz "Dyego Notícias" (ElevenLabs), com legendas sincronizadas palavra a palavra.
+Trilha: instrumental gerada no ElevenLabs Music, com ducking sob a voz + efeitos de transição.
+
+| Tempo | Cena | Narração |
 |---|---|---|
-| 0–4,5 s | Foto ilustrativa do anúncio, zoom lento | NOVEMBRO DE 2024 · "Prefeitura de Rurópolis anuncia **50 CASAS** (contador) do Minha Casa, Minha Vida para famílias de baixa renda." |
-| 4,5–9 s | Foto escurecida, sem cor | DEZEMBRO DE 2026 · "O contrato de construção das 50 casas foi" + carimbo **RESCINDIDO** · "Diário Oficial, 4/12/2026 · Contratada: Vitória Resíduos Sólidos Ltda. · Encerramento consensual." |
-| 9–13,5 s | Fundo escuro | "Segundo a publicação: ✕ Sem execução ✕ Sem pagamentos ✕ Sem indenização · Saldo contratual cancelado: **R$ 4.811.100,00**" (contador) |
-| 13,5–18,5 s | Satélite (Google Maps), zoom até o alfinete | ONDE SERIAM AS CASAS · -4.079992, -54.912855 · "Área prevista para o conjunto habitacional." |
-| 18,5–23,5 s | Projeto (lotes amarelos) × satélite do local | PROJETO / NO LOCAL · "Imagem de satélite: terreno sem nenhuma casa construída." |
-| 23,5–27,5 s | Foto escurecida | AS FAMÍLIAS QUEREM SABER · Por que o contrato terminou sem execução? · Como a construção será viabilizada? · Quando haverá uma previsão concreta? · Ressalva: "A rescisão encerra o contrato, mas não comprova o cancelamento do projeto nem a perda dos recursos federais." |
-| 27,5–30 s | Encerramento | SONHO ADIADO · 50 CASAS NO PAPEL · Siga @ruropolisnoticias e acompanhe |
+| 0–7,9 s | Foto da casa em cartão + fundo desfocado · selo NOVEMBRO 2024 · contador **50 CASAS** · selo Minha Casa, Minha Vida | "Em novembro de 2024, a Prefeitura de Rurópolis anunciou cinquenta casas do Minha Casa, Minha Vida." |
+| 7,9–13,5 s | Linha do tempo NOV 2024 → DEZ 2026 · cartão "O que diz o Diário Oficial" (04/12/2026, Vitória Resíduos Sólidos Ltda., encerramento consensual) · carimbo **RESCINDIDO** com impacto | "Mais de dois anos depois, o Diário Oficial publicou a rescisão do contrato de construção." |
+| 13,5–20,7 s | Cartões ✕ Sem execução / Sem pagamentos / Sem indenização · contador **R$ 4.811.100,00** riscado · selo CANCELADO | "Sem execução. Sem pagamentos. O saldo de quatro milhões, oitocentos e onze mil reais foi cancelado." |
+| 20,7–23,4 s | Zoom no satélite até o alfinete pulsando · miniatura do PROJETO · **NENHUMA CASA** | "No terreno previsto, nenhuma casa." |
+| 23,4–27,2 s | Cartões de pergunta + ressalva (rescisão não comprova cancelamento do projeto nem perda dos recursos federais) | "Por que o contrato terminou? Quando as famílias terão uma resposta?" |
+| 27,2–30 s | SONHO ADIADO · 50 CASAS SEGUEM NO PAPEL · cartão de perfil com animação de toque em "Seguir" → "Seguindo ✓" | "Siga o Rurópolis Notícias." |
 
-## Narração sugerida (~30 s)
-"Em novembro de 2024, a Prefeitura de Rurópolis anunciou 50 casas do Minha Casa, Minha Vida. Mais de dois anos depois, o Diário Oficial publicou a rescisão do contrato de construção com a empresa Vitória Resíduos Sólidos. Sem execução, sem pagamentos. O saldo de quatro milhões e oitocentos mil reais foi cancelado. No terreno previsto, nenhuma casa. Por que o contrato terminou? Quando as famílias terão uma previsão? Siga o Rurópolis Notícias e acompanhe."
+## Como regerar
+Pasta `projeto/`: `page.html` (cenas + tempos das palavras), `render.js` (Playwright → MP4 sem som),
+`narracao.mp3` e `trilha.mp3`. `node render.js video.mp4` e depois mixar o áudio com ffmpeg.

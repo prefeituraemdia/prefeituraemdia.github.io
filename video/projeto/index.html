@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/local.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07090e}
+body{font-family:Inter,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.disp{font-family:'Bebas Neue',sans-serif;letter-spacing:1px;line-height:.9}
+#stage{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.abs{position:absolute}
+.bgimg{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(38px) brightness(.45) saturate(1.2)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,14,.85) 0%,rgba(7,9,14,0) 22%,rgba(7,9,14,0) 55%,rgba(7,9,14,.92) 78%,#07090e 100%)}
+.card{border-radius:36px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.12)}
+.card img{display:block;width:100%;height:100%;object-fit:cover}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:34px;letter-spacing:2px;text-transform:uppercase}
+.chip.red{background:#e3122d}
+.chip.glass{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1.5px solid rgba(255,255,255,.22)}
+.dot{width:16px;height:16px;border-radius:50%;background:#fff}
+.y{color:#ffd400}.r{color:#ff2d48}
+.glasscard{background:rgba(20,24,34,.72);border:1.5px solid rgba(255,255,255,.14);border-radius:32px;backdrop-filter:blur(18px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+/* chrome */
+#top{position:absolute;left:0;right:0;top:0;height:200px;z-index:20}
+#bars{position:absolute;left:40px;right:40px;top:34px;display:flex;gap:10px}
+#bars div{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden}
+#bars i{display:block;height:100%;width:0;background:#fff}
+#brand{position:absolute;left:40px;top:66px;display:flex;align-items:center;gap:18px}
+#brand img{height:64px;border-radius:12px}
+#brand b{font-size:30px;font-weight:800}
+#brand small{display:block;font-size:24px;font-weight:600;opacity:.7}
+#live{position:absolute;right:40px;top:76px}
+/* captions */
+#cap{position:absolute;left:60px;right:60px;top:1590px;text-align:center;z-index:25;font-weight:900;font-size:64px;line-height:1.15;text-transform:uppercase;text-shadow:0 6px 24px rgba(0,0,0,.9),0 2px 4px rgba(0,0,0,.9)}
+#cap span{display:inline-block;margin:0 14px;transition:none}
+#cap span.on{color:#ffd400}
+#grain{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+#vig{position:absolute;inset:0;z-index:29;pointer-events:none;box-shadow:inset 0 0 260px rgba(0,0,0,.65)}
+#flash{position:absolute;inset:0;z-index:31;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="stage">
+
+<!-- S1: anúncio -->
+<div class="scene" id="s1">
+  <div class="bgimg" style="background-image:url(house.jpg)"></div>
+  <div class="shade"></div>
+  <div class="abs" id="s1chip" style="left:60px;top:270px"><span class="chip red"><span class="dot"></span>Novembro · 2024</span></div>
+  <div class="abs card" id="s1card" style="left:40px;top:390px;width:1000px;height:600px"><img id="s1img" src="house.jpg"></div>
+  <div class="abs" id="s1tag" style="left:80px;top:930px"><span class="chip glass" style="font-size:24px;padding:10px 20px">Imagem ilustrativa do anúncio</span></div>
+  <div class="abs" id="s1big" style="left:60px;top:1070px;display:flex;align-items:flex-end;gap:26px">
+    <div class="disp y" id="s1num" style="font-size:300px">50</div>
+    <div style="padding-bottom:34px"><div class="disp" style="font-size:118px">CASAS</div><div style="font-size:40px;font-weight:700;opacity:.85">anunciadas pela Prefeitura</div></div>
+  </div>
+  <div class="abs" id="s1mcmv" style="left:60px;top:1395px"><span class="chip glass">🏠 Minha Casa, Minha Vida</span></div>
+</div>
+
+<!-- S2: rescisão -->
+<div class="scene" id="s2">
+  <div class="bgimg" style="background-image:url(house.jpg);filter:blur(40px) brightness(.3) saturate(0)"></div>
+  <div class="shade"></div>
+  <div class="abs" style="left:60px;right:60px;top:260px" id="s2tl">
+    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:34px"><span>NOV 2024</span><span class="r" id="s2end">DEZ 2026</span></div>
+    <div style="position:relative;height:14px;margin-top:22px;border-radius:7px;background:rgba(255,255,255,.18)">
+      <div id="s2fill" style="position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:linear-gradient(90deg,#ffd400,#e3122d)"></div>
+      <div style="position:absolute;left:-6px;top:-8px;width:30px;height:30px;border-radius:50%;background:#ffd400"></div>
+      <div id="s2knob" style="position:absolute;left:0;top:-8px;width:30px;height:30px;border-radius:50%;background:#e3122d;box-shadow:0 0 0 10px rgba(227,18,45,.3)"></div>
+    </div>
+    <div style="text-align:center;font-size:40px;font-weight:700;margin-top:26px;opacity:.9" id="s2years">mais de <span class="y">2 anos</span> depois…</div>
+  </div>
+  <div class="abs glasscard" id="s2doc" style="left:60px;right:60px;top:560px;padding:54px 56px 60px">
+    <div style="font-size:30px;font-weight:800;letter-spacing:3px;opacity:.7">O QUE DIZ O DIÁRIO OFICIAL</div>
+    <div class="disp" style="font-size:96px;margin:18px 0 30px">Contrato de construção <span class="r">encerrado</span></div>
+    <div class="row" style="font-size:38px;line-height:1.55;font-weight:600">
+      <div id="s2r1">📅 Publicado em <b class="y">04/12/2026</b></div>
+      <div id="s2r2">🏢 Contratada: <b>Vitória Resíduos Sólidos Ltda.</b></div>
+      <div id="s2r3">🤝 Encerramento <b>consensual</b></div>
+    </div>
+  </div>
+  <div class="abs" id="s2stamp" style="left:50%;top:1290px;transform-origin:center">
+    <div style="transform:translateX(-50%) rotate(-7deg);border:12px solid #ff2d48;border-radius:20px;padding:6px 40px;color:#ff2d48;background:rgba(7,9,14,.55)" class="disp"><span style="font-size:150px">RESCINDIDO</span></div>
+  </div>
+</div>
+
+<!-- S3: sem execução + valor -->
+<div class="scene" id="s3" style="background:radial-gradient(1200px 900px at 50% 40%,#1a1f2e,#07090e)">
+  <div class="abs" style="left:60px;top:270px;font-size:36px;font-weight:700;opacity:.75;letter-spacing:2px" id="s3lbl">SEGUNDO A PUBLICAÇÃO</div>
+  <div class="abs" style="left:60px;right:60px;top:350px;display:flex;flex-direction:column;gap:22px">
+    <div class="glasscard xrow" id="s3a" style="padding:28px 36px;display:flex;align-items:center;gap:28px;font-size:56px;font-weight:800"><span class="xi">✕</span>Sem execução</div>
+    <div class="glasscard xrow" id="s3b" style="padding:28px 36px;display:flex;align-items:center;gap:28px;font-size:56px;font-weight:800"><span class="xi">✕</span>Sem pagamentos</div>
+    <div class="glasscard xrow" id="s3c" style="padding:28px 36px;display:flex;align-items:center;gap:28px;font-size:56px;font-weight:800"><span class="xi">✕</span>Sem indenização</div>
+  </div>
+  <div class="abs" id="s3money" style="left:60px;right:60px;top:1010px">
+    <div style="font-size:38px;font-weight:800;letter-spacing:2px;opacity:.8">SALDO CONTRATUAL</div>
+    <div style="position:relative;display:inline-block">
+      <div class="disp" id="s3val" style="font-size:176px;margin-top:10px">R$ 0,00</div>
+      <div id="s3strike" style="position:absolute;left:-10px;top:52%;height:16px;width:0;background:#ff2d48;border-radius:8px;transform:rotate(-3deg)"></div>
+    </div>
+    <div id="s3canc" style="margin-top:10px"><span class="chip red" style="font-size:40px">Cancelado</span></div>
+  </div>
+</div>
+
+<!-- S4: mapa -->
+<div class="scene" id="s4">
+  <div class="abs" id="s4map" style="left:0;top:0;width:1440px;height:2120px;transform-origin:0 0;background:url(sat.jpg) 0 0/100% 100%"></div>
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(7,9,14,.8) 0%,rgba(7,9,14,0) 20%,rgba(7,9,14,0) 50%,rgba(7,9,14,.9) 66%,#07090e 80%)"></div>
+  <svg class="abs" id="s4ring" width="400" height="400" style="left:0;top:0;overflow:visible"><circle id="c1" cx="200" cy="200" r="40" fill="none" stroke="#ffd400" stroke-width="8"/><circle id="c2" cx="200" cy="200" r="40" fill="none" stroke="#ffd400" stroke-width="8"/></svg>
+  <div class="abs" id="s4chip" style="left:60px;top:250px"><span class="chip red"><span class="dot"></span>Área prevista</span><div style="font-size:30px;font-weight:700;margin-top:16px;opacity:.85">-4.079992, -54.912855</div></div>
+  <div class="abs card" id="s4proj" style="right:50px;top:250px;width:420px;height:270px;border-radius:24px;box-shadow:0 0 0 4px #ffd400,0 30px 60px rgba(0,0,0,.6)"><img src="projeto.jpg"><div style="position:absolute;left:0;right:0;bottom:0;padding:8px 14px;background:rgba(0,0,0,.7);font-size:22px;font-weight:800">PROJETO · lotes em amarelo</div></div>
+  <div class="abs" id="s4big" style="left:60px;top:1330px"><div class="disp" style="font-size:150px">NENHUMA <span class="r">CASA</span></div></div>
+  <div class="abs" style="left:60px;top:1520px;font-size:24px;opacity:.6">Imagem: Google Maps</div>
+</div>
+
+<!-- S5: perguntas -->
+<div class="scene" id="s5">
+  <div class="bgimg" style="background-image:url(house.jpg);filter:blur(30px) brightness(.28) saturate(.3)"></div>
+  <div class="shade"></div>
+  <div class="abs" id="s5chip" style="left:60px;top:270px"><span class="chip red">As famílias querem saber</span></div>
+  <div class="abs glasscard" id="s5q1" style="left:60px;right:60px;top:400px;padding:44px 48px"><div class="disp y" style="font-size:80px">?</div><div style="font-size:58px;font-weight:800;line-height:1.15">Por que o contrato terminou <span class="y">sem execução?</span></div></div>
+  <div class="abs glasscard" id="s5q2" style="left:60px;right:60px;top:790px;padding:44px 48px"><div class="disp y" style="font-size:80px">?</div><div style="font-size:58px;font-weight:800;line-height:1.15">Quando as famílias terão uma <span class="y">previsão concreta?</span></div></div>
+  <div class="abs" id="s5note" style="left:60px;right:60px;top:1210px;font-size:30px;line-height:1.4;opacity:.8;border-left:6px solid #ffd400;padding-left:24px">A rescisão encerra o contrato, mas não comprova o cancelamento do projeto nem a perda dos recursos federais.</div>
+</div>
+
+<!-- S6: CTA -->
+<div class="scene" id="s6">
+  <div class="bgimg" style="background-image:url(house.jpg);filter:blur(22px) brightness(.35)"></div>
+  <div class="shade"></div>
+  <div class="abs" id="s6t1" style="left:0;right:0;top:420px;text-align:center"><span class="chip red">Sonho adiado</span></div>
+  <div class="abs disp" id="s6t2" style="left:0;right:0;top:540px;text-align:center;font-size:210px">50 CASAS</div>
+  <div class="abs disp" id="s6t3" style="left:0;right:0;top:730px;text-align:center;font-size:150px" ><span class="y">SEGUEM NO PAPEL</span></div>
+  <div class="abs glasscard" id="s6prof" style="left:120px;right:120px;top:990px;padding:34px 40px;display:flex;align-items:center;gap:30px">
+    <img src="logo.png" style="height:100px;border-radius:16px">
+    <div style="flex:1"><div style="font-size:38px;font-weight:800">@ruropolisnoticias</div><div style="font-size:28px;opacity:.7">Notícias de Rurópolis</div></div>
+    <div id="s6btn" style="background:#e3122d;border-radius:16px;padding:18px 30px;font-size:32px;font-weight:800">Seguir</div>
+  </div>
+  <div class="abs" id="s6hand" style="left:0;top:0;font-size:110px">👆</div>
+</div>
+
+<div id="top"><div id="bars"></div>
+  <div id="brand"><img src="logo.png"><div><b>Rurópolis Notícias</b><small>Cidades</small></div></div>
+  <div id="live"><span class="chip glass" style="font-size:24px;padding:10px 20px"><span class="dot" style="background:#ff2d48;width:14px;height:14px"></span>Reportagem</span></div>
+</div>
+<div id="cap"></div>
+<div id="vig"></div><div id="grain"></div><div id="flash"></div>
+</div>
+<script>
+const VO=0.5; // atraso da narração
+const WORDS=__WORDS__;
+const SC=[['s1',0,7.9],['s2',7.9,13.55],['s3',13.55,20.75],['s4',20.75,23.4],['s5',23.4,27.2],['s6',27.2,30.2]];
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const io=(t,a,d=.5)=>eo((t-a)/d);
+function pop(el,t,a,dy=50,d=.55){const p=cl((t-a)/d);el.style.opacity=eo(p*1.6);el.style.transform=`translateY(${(1-back(p))*dy}px)`}
+// barras de progresso
+SC.forEach(()=>{const d=document.createElement('div');d.appendChild(document.createElement('i'));$('bars').appendChild(d)});
+// legendas: agrupa palavras
+const chunks=[];let cur=[];
+const STARTS=[0,4,8,11,16,21,25,29,31,33,35,38,40,43,47,50,52,57,60,63];STARTS.forEach((a,k)=>chunks.push(WORDS.slice(a,STARTS[k+1]||WORDS.length)));
+function caption(t){const tt=t-VO;let c=null;
+  for(let i=0;i<chunks.length;i++){const a=chunks[i][0].start,b=(i+1<chunks.length?chunks[i+1][0].start:chunks[i].at(-1).end+.6);if(tt>=a-.05&&tt<b){c=chunks[i];break}}
+  const cap=$('cap');if(!c){cap.innerHTML='';return}
+  const key=c[0].start; if(cap.dataset.k!=key){cap.dataset.k=key;cap.innerHTML=c.map(w=>`<span>${w.text.replace(/[.,]$/,'')}</span>`).join('')}
+  const p=cl((tt-c[0].start)/.18);cap.style.transform=`scale(${.85+.15*back(p)})`;cap.style.opacity=p;
+  [...cap.children].forEach((s,i)=>{const w=c[i];const on=tt>=w.start-.03;s.className=on&&tt<(c[i+1]?c[i+1].start:w.end+.4)?'on':'';s.style.opacity=on?1:.55;s.style.transform=s.className?'scale(1.08)':'scale(1)'})}
+function fmt(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function render(t){
+  // cenas: entrada com zoom-out e saída com blur
+  SC.forEach(([id,a,b],i)=>{const el=$(id);const fi=i==0?1:eo((t-a)/.4),fo=cl((b-t)/.3);
+    const vis=t>=a-.01&&t<b+.01;el.style.display=vis?'block':'none';if(!vis)return;
+    el.style.opacity=Math.min(fi,i==SC.length-1?1:1);
+    const s=1.08-.08*fi+ (1-fo)*.06;el.style.transform=`scale(${s})`;el.style.filter=fo<1?`blur(${(1-fo)*14}px)`:'none';
+    const bar=$('bars').children[i].firstChild;bar.style.width=(cl((t-a)/(b-a))*100)+'%'});
+  $('flash').style.opacity=0;
+  SC.slice(1).forEach(([id,a])=>{const d=t-a;if(d>=0&&d<.15)$('flash').style.opacity=.22*(1-d/.15)});
+  // S1
+  pop($('s1chip'),t,.2);
+  {const p=io(t,0,.9);$('s1card').style.opacity=p;$('s1card').style.transform=`translateY(${(1-p)*120}px) rotate(${(1-p)*-4}deg)`;
+   $('s1img').style.transform=`scale(${1.02+.12*t/8}) translateX(${-t*4}px)`}
+  pop($('s1tag'),t,.8,20);
+  pop($('s1big'),t,4.6,80);
+  $('s1num').textContent=Math.round(50*eio((t-4.7)/1.1));
+  pop($('s1mcmv'),t,5.9,40);
+  // S2
+  pop($('s2tl'),t,8.0,30);
+  {const p=eio((t-8.1)/1.1);$('s2fill').style.width=(p*100)+'%';$('s2knob').style.left=`calc(${p*100}% - 15px)`}
+  pop($('s2doc'),t,9.4,90,.6);
+  pop($('s2r1'),t,9.9,20);pop($('s2r2'),t,10.25,20);pop($('s2r3'),t,10.6,20);
+  {const p=cl((t-11.1)/.28);const el=$('s2stamp');el.style.opacity=p;el.style.transform=`scale(${2.2-1.2*eo(p)})`}
+  // S3
+  pop($('s3lbl'),t,13.6,20);
+  [['s3a',13.65],['s3b',14.95],['s3c',15.7]].forEach(([id,a])=>{const el=$(id);pop(el,t,a,0,.4);const p=cl((t-a)/.4);el.style.transform=`translateX(${(1-back(p))*-200}px)`;
+     const x=el.querySelector('.xi');x.style.cssText=`display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:#e3122d;font-size:46px;transform:scale(${back(cl((t-a-.15)/.35))})`});
+  pop($('s3money'),t,16.0,60);
+  $('s3val').textContent=fmt(4811100*eio((t-16.3)/2.4));
+  $('s3strike').style.width=(eo((t-19.75)/.35)*105)+'%';
+  pop($('s3canc'),t,19.95,30);
+  // S4 mapa (zoom até o alfinete)
+  {const PX=760,PY=1153;const p=eio((t-20.75)/2.6);const z=0.98+0.9*p;
+   const fx=720+(PX-720)*p, fy=1060+(PY-120-1060)*p; // foco
+   const tx=540-fx*z, ty=960-fy*z;$('s4map').style.transform=`translate(${tx}px,${ty}px) scale(${z})`;
+   const sx=PX*z+tx, sy=PY*z+ty;$('s4ring').style.left=(sx-200)+'px';$('s4ring').style.top=(sy-200)+'px';
+   ['c1','c2'].forEach((c,k)=>{const ph=((t*1.3)+k*.5)%1;$(c).setAttribute('r',30+150*ph);$(c).style.opacity=1-ph})}
+  pop($('s4chip'),t,20.9,30);
+  {const p=cl((t-21.3)/.5);$('s4proj').style.opacity=eo(p*1.5);$('s4proj').style.transform=`translateX(${(1-back(p))*300}px) rotate(${3*(1-p)+2}deg)`}
+  {const p=cl((t-22.5)/.35);$('s4big').style.opacity=p;$('s4big').style.transform=`scale(${1.5-.5*eo(p)})`;$('s4big').style.transformOrigin='left center'}
+  // S5
+  pop($('s5chip'),t,23.5,30);pop($('s5q1'),t,23.55,80,.6);pop($('s5q2'),t,24.95,80,.6);pop($('s5note'),t,25.8,30);
+  // S6
+  pop($('s6t1'),t,27.3,30);pop($('s6t2'),t,27.4,60);pop($('s6t3'),t,27.55,60);pop($('s6prof'),t,27.8,60);
+  {const h=$('s6hand');const p=eio((t-28.3)/.6);const x0=900,y0=1350,x1=820,y1=1060;h.style.left=(x0+(x1-x0)*p)+'px';h.style.top=(y0+(y1-y0)*p)+'px';h.style.opacity=cl((t-28.2)/.2)*(t<29.7?1:0);
+   const tap=t>28.95&&t<29.15;h.style.transform=`scale(${tap?.85:1})`;
+   const b=$('s6btn');const fol=t>29.05;b.textContent=fol?'Seguindo ✓':'Seguir';b.style.background=fol?'rgba(255,255,255,.18)':'#e3122d';b.style.transform=`scale(${tap?.92:1})`}
+  caption(t);
+}
+window.render=render;
+</script></body></html>
