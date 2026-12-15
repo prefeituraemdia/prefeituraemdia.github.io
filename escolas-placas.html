@@ -373,6 +373,10 @@ main.conteudo{max-width:none;margin:0;padding:0}
   padding:9px 16px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
 .lista-abas button:hover{color:#fff;border-color:rgba(255,255,255,.4)}
 .lista-abas button[aria-selected="true"]{background:#fff;color:#0B1020;border-color:#fff}
+.lista-abas .aba-muni{flex:none;align-self:center;font-weight:800;font-size:14.5px;color:#fff;padding:8px 12px 8px 4px;white-space:nowrap}
+.abas.fixa.js>.lista-abas .aba-muni{position:sticky;left:-10px;z-index:1;margin-left:-10px;padding-left:14px;background:rgb(14,21,36);box-shadow:10px 0 10px -2px rgb(14,21,36)}
+.etq-muni{display:inline-block;vertical-align:middle;margin-left:10px;padding:2px 9px;border:1px solid var(--borda-2);border-radius:999px;
+  font-size:12px;font-weight:600;letter-spacing:0;color:var(--texto-2);white-space:nowrap}
 .lista-abas .ponto{width:7px;height:7px;border-radius:50%;flex:none}
 .lista-abas .ponto.ok{background:var(--ok-pt)} .lista-abas .ponto.atencao{background:var(--at-pt)}
 .lista-abas .ponto.pend{background:var(--pe-pt)} .lista-abas .ponto.diverg{background:var(--di-pt)} .lista-abas .ponto.info{background:var(--in-pt)}
@@ -669,7 +673,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <p class="lead">Alunos, etapas e estrutura de cada escola, ano a ano.</p>
   <p><a class="btn btn-2" href="placas.html#aba-censo">Voltar ao Censo Escolar</a></p>
 </div></section>
-<div class="dentro"><section class="card"><h2>73 escolas municipais de 2017 a 2025</h2>
+<div class="dentro"><section class="card"><h2>73 escolas municipais de 2017 a 2025<span class="etq-muni">Placas</span></h2>
 <p class="sub">Toque em uma escola para ver os alunos ano a ano, as etapas e a estrutura. A lista traz as escolas da rede municipal que funcionaram em pelo menos um ano do período: são os alunos delas que contam para o <abbr class="sigla" title="Fundo de Manutenção e Desenvolvimento da Educação Básica" data-sigla="FUNDEB" tabindex="0">FUNDEB</abbr> da Prefeitura. São as respostas das próprias escolas, sem conferência no local. Uma mudança grande de um ano para outro pode vir da obra ou do preenchimento.</p>
 <p class="sub"><b>Alerta de crescimento:</b> a barra fica <span class="esc-al amarelo">amarela</span> quando a escola tem mais de 30% de alunos a mais que no Censo anterior e <span class="esc-al vermelho">vermelha</span> quando mais que dobra (acima de 100%), sempre com pelo menos 10 alunos a mais. O alerta é só um indicador para olhar com atenção: um crescimento assim não é comum de um ano para o outro. Ele não aponta irregularidade nem a causa da mudança.</p>
 <p class="sub">O Censo de 2026 ainda não tem números por escola: o resultado preliminar publicado traz só o total do município. Os dados de cada escola entram quando o <abbr class="sigla" title="Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira" data-sigla="INEP" tabindex="0">INEP</abbr> publicar os microdados, previstos para depois do resultado final (01/02/2027).</p>
@@ -1291,10 +1295,10 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 <footer class="rodape"><div class="dentro">
   <img class="marca-rodape" src="marca.svg" alt="Prefeitura em Dia: dados, transparência, cidadania" width="300" height="100">
   <div class="colunas">
-    <div><h2>Metodologia</h2>
+    <div><h2>Metodologia<span class="etq-muni">Placas</span></h2>
       <p>Dados coletados de forma automática das fontes oficiais. Nenhum valor é estimado: o que não foi declarado aparece como "não declarado".</p>
       <p>Cada número traz a fonte, o exercício, o período e a data da coleta. <a href="metodologia.html">Como funciona</a>.</p></div>
-    <div><h2>Fontes oficiais</h2><ul><li><a href="https://apidatalake.tesouro.gov.br/docs/siconfi/">SICONFI, Tesouro Nacional</a></li><li><a href="https://www.fnde.gov.br/plataforma-antonieta-de-barros/dados/produtos-de-dados/visualizar/53">SIOPE, FNDE</a></li><li><a href="https://siops.saude.gov.br/">SIOPS, Ministério da Saúde</a></li><li><a href="https://consultafns.saude.gov.br/#/detalhada">Fundo Nacional de Saúde</a></li><li><a href="https://cadprev.previdencia.gov.br/">CADPREV</a></li><li><a href="https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/estatisticas-e-informacoes-dos-rpps">Ministério da Previdência</a></li><li><a href="https://www.diariomunicipal.com.br/famep/">Diário Oficial dos Municípios do Pará</a></li><li><a href="metodologia.html">Portais das Prefeituras</a></li></ul></div>
+    <div><h2>Fontes oficiais<span class="etq-muni">Placas</span></h2><ul><li><a href="https://apidatalake.tesouro.gov.br/docs/siconfi/">SICONFI, Tesouro Nacional</a></li><li><a href="https://www.fnde.gov.br/plataforma-antonieta-de-barros/dados/produtos-de-dados/visualizar/53">SIOPE, FNDE</a></li><li><a href="https://siops.saude.gov.br/">SIOPS, Ministério da Saúde</a></li><li><a href="https://consultafns.saude.gov.br/#/detalhada">Fundo Nacional de Saúde</a></li><li><a href="https://cadprev.previdencia.gov.br/">CADPREV</a></li><li><a href="https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/estatisticas-e-informacoes-dos-rpps">Ministério da Previdência</a></li><li><a href="https://www.diariomunicipal.com.br/famep/">Diário Oficial dos Municípios do Pará</a></li><li><a href="metodologia.html">Portais das Prefeituras</a></li></ul></div>
     
   </div>
   <div class="base"><span>Prefeitura em Dia · observatório independente de dados públicos</span><span>Última coleta: <span class="num">15/12/2026</span></span></div>
