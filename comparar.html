@@ -636,6 +636,13 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 .esc-num{text-align:right}
 .esc-num b{font-family:var(--f-num);font-size:17px;color:#fff}
 .esc-var{font-size:13px;color:var(--texto-2)}
+.esc-al{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;border:1px solid;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.esc-var .esc-al{display:block;margin:3px 0 0;width:max-content}
+.esc-al.amarelo{background:var(--at-bg);color:var(--at-tx);border-color:var(--at-bd)}
+.esc-al.vermelho{background:var(--pe-bg);color:var(--pe-tx);border-color:var(--pe-bd)}
+.esc-alerta{margin:10px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--at-bd);background:var(--at-bg);font-size:14px;color:var(--texto-2)}
+.esc-alerta p{margin:4px 0} .esc-alerta b{color:#fff}
+.esc-alerta ul{margin:4px 0;padding-left:18px} .esc-alerta li.vermelho::marker{color:var(--pe-pt)} .esc-alerta li.amarelo::marker{color:var(--at-pt)}
 .esc-corpo{padding:8px 16px 18px;border-top:1px solid var(--borda)}
 .esc-estrutura{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px 22px}
 .esc-estrutura h4{margin:8px 0 4px;font-size:13.5px}
