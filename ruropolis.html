@@ -400,6 +400,9 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .destaque-orc{background:var(--at-bg);border-color:var(--at-bd)}
 th{color:var(--texto-2)}
 td.n,th.n{font-family:var(--f-num);font-size:12.5px}
+/* no computador o cabeçalho das tabelas quebra em mais de uma linha ("Creche" em cima, "(até 3 anos)" embaixo),
+   para a tabela caber na largura sem barra de rolagem; no celular continua deslizando para o lado */
+@media (min-width:861px){thead th,thead th.n{white-space:normal;text-wrap:balance;vertical-align:bottom;min-width:5.5em}}
 tr.realce td{background:rgba(16,185,129,.1)}
 svg.chart{max-height:360px}
 .chart text{font-family:var(--f-num)}
@@ -671,8 +674,8 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <section class="arrecadometro" aria-label="Arrecadômetro">
   <div class="arrec-grade um"><div class="arrec-col" data-muni="ruropolis"><div class="arrec" data-arrec data-meta="285193707.60" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Rurópolis">
       <div class="arrec-cab"><p class="arrec-muni"><small>Prefeitura de</small>Rurópolis</p><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>272.275.364,59</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.470%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>272.314.688,18</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.484%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 285,2 mi</b></span>
         <span data-pct class="num">95,5% do ano</span>
         <span>cerca de <b class="num">R$ 9,04</b> por segundo, <b class="num">R$ 33 mil</b> por hora e <b class="num">R$ 781 mil</b> por dia</span></p>
