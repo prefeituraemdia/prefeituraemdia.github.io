@@ -360,7 +360,11 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .chave.orcado .nota{font-size:11.5px}
 .chave .nota a{color:inherit;text-decoration:underline}
 .chaves-aba .chave{background:var(--card-2)}
-.chaves-aba .chave .num{font-size:clamp(21px,2.3vw,26px);white-space:nowrap}
+.chaves-aba .chave{container-type:inline-size}
+.chaves-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.chaves-3{grid-template-columns:minmax(0,1fr)}}
+/* o número encolhe com a largura da caixa (cqi), para valores longos como R$ 10.395.105,18 não saírem da caixa */
+.chaves-aba .chave .num{font-size:clamp(21px,2.3vw,26px);font-size:clamp(15px,9.5cqi,26px);white-space:normal;text-wrap:balance}
 .rotulo-limite{fill:var(--texto-2)}
 /* abas em pílulas */
 .abas{margin:0}
@@ -686,7 +690,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <p class="lead">Aquisição de Escavadeira Hidráulica para o Município de Rurópolis/PA.</p>
   <p class="sub">Rurópolis/PA · Ministério da Agricultura e Pecuária · assinado em 30/12/2021</p>
   <p><a class="btn" href="#dinheiro">Dinheiro</a> <a class="btn" href="#plano">Plano de trabalho</a>
-  <a class="btn" href="#linha-do-tempo">Linha do tempo</a> <a class="btn btn-2" href="ruropolis.html#aba-convenios">Voltar aos convênios</a></p>
+  <a class="btn" href="#licitacao">Licitação e contrato</a> <a class="btn" href="#linha-do-tempo">Linha do tempo</a> <a class="btn btn-2" href="ruropolis.html#aba-convenios">Voltar aos convênios</a></p>
 </div></section>
 <div class="dentro">
 <section class="card" id="resumo">
@@ -697,7 +701,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 </section>
 <section class="card" id="dinheiro">
   <h2>Dinheiro<span class="etq-muni">Rurópolis</span></h2>
-  <div class="chaves chaves-aba"><div class="chave destaque"><p class="rot">Repasse previsto da União</p><p class="num">R$ 620.750,00</p><p class="nota">valor global R$ 633.165,00</p></div><div class="chave"><p class="rot">Empenhado pela União</p><p class="num">R$ 620.750,00</p><p class="nota">reserva no orçamento federal</p></div><div class="chave"><p class="rot">Liberado para a conta do convênio</p><p class="num">R$ 620.588,24</p><p class="nota">última liberação em 26/12/2023</p></div><div class="chave"><p class="rot">Contrapartida depositada</p><p class="num">R$ 12.415,00</p><p class="nota">prevista R$ 12.415,00</p></div><div class="chave"><p class="rot">Saldo na conta do convênio</p><p class="num">R$ 0,00</p><p class="nota">na carga de 16/12/2026</p></div><div class="chave"><p class="rot">Pago aos fornecedores</p><p class="num">R$ 633.000,00</p><p class="nota">1 pagamento(s)</p></div></div>
+  <div class="chaves chaves-aba chaves-3"><div class="chave destaque"><p class="rot">Repasse previsto da União</p><p class="num">R$ 620.750,00</p><p class="nota">valor global R$ 633.165,00</p></div><div class="chave"><p class="rot">Empenhado pela União</p><p class="num">R$ 620.750,00</p><p class="nota">reserva no orçamento federal</p></div><div class="chave"><p class="rot">Liberado para a conta do convênio</p><p class="num">R$ 620.588,24</p><p class="nota">última liberação em 26/12/2023</p></div><div class="chave"><p class="rot">Contrapartida depositada</p><p class="num">R$ 12.415,00</p><p class="nota">prevista R$ 12.415,00</p></div><div class="chave"><p class="rot">Saldo na conta do convênio</p><p class="num">R$ 0,00</p><p class="nota">na carga de 16/12/2026</p></div><div class="chave"><p class="rot">Pago aos fornecedores</p><p class="num">R$ 633.000,00</p><p class="nota">1 pagamento(s)</p></div></div>
   
   <h3>Liberações da União para a conta do convênio</h3>
   <div class="tabela"><table><thead><tr><th>Data</th><th class=n>Valor</th><th>Documento no SIAFI</th></tr></thead><tbody><tr><td>26/12/2023</td><td class=n>R$ 620.588,24</td><td>2023OB800779</td></tr></tbody></table></div>
@@ -716,9 +720,17 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   
   <p class="sub mini">Plano de trabalho lido em 16/12/2026.</p>
 </section>
+
+<section class="card" id="licitacao">
+  <h2>Licitação e contrato<span class="etq-muni">Rurópolis</span></h2>
+  <p class="sub mini">O que a Prefeitura licitou e contratou com o dinheiro deste convênio, registrado no Transferegov, com o contrato
+  conferido no Portal Nacional de Contratações Públicas (mesma empresa e mesmo valor). A vigência do contrato considera os termos
+  aditivos de prazo publicados no PNCP. As conferências apontam o que vale olhar; não afirmam irregularidade.</p>
+  <ul class="sub"><li><span class="selo atencao"><i aria-hidden="true">!</i>conferir</span> Os pagamentos a CARAJAS COMERCIO E DISTRIBUIDORA DE MAQUINAS, VEICULOS E COMBUSTIVEIS LTDA somam R$ 633.000,00, mais que o valor contratado com a empresa (R$ 630.000,00), contando os termos aditivos publicados no PNCP.</li></ul><h3>Licitação</h3><div class="tabela"><table><thead><tr><th>Modalidade</th><th>Número</th><th>Processo</th><th>Publicada em</th><th>Homologada em</th><th>Situação</th><th class=n>Valor</th></tr></thead><tbody><tr><td>Licitação</td><td>00162023</td><td>0162023</td><td>07/08/2023</td><td>31/08/2023</td><td>concluido</td><td class=n>R$ 633.000,00</td></tr></tbody></table></div><h3>Contrato</h3><div class="tabela"><table><thead><tr><th>Número</th><th>Empresa</th><th>Assinado em</th><th>Vigência</th><th class=n>Valor</th><th>Objeto</th><th>No PNCP</th></tr></thead><tbody><tr><td>013108</td><td>CARAJAS COMERCIO E DISTRIBUIDORA DE MAQUINAS, VEICULOS E COMBUSTIVEIS LTDA<br><span class="muted">CNPJ 24.392.296/0001-00</span></td><td>31/08/2023</td><td>31/08/2023 a 30/08/2024</td><td class=n>R$ 630.000,00</td><td>MARCA: XCMG MODELO: XE150BR ESCAVADEIRA HIDRAULICA: SOBREESTEIRA, POTENCIA LIQUIDA 121HP PESO OPERACIONAL DE 13.500</td><td><span class="muted">não encontrado</span></td></tr></tbody></table></div><h3>Vigências lado a lado</h3><div style="display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:6px 0"><span class="mini">Convênio</span><div style="position:relative;height:14px;background:var(--card-2);border-radius:7px"><div title="30/12/2021 a 31/12/2024" style="position:absolute;left:0.0%;width:100.0%;height:100%;border-radius:7px;background:var(--acento)"></div></div></div><p class="sub mini" style="margin:0 0 4px 160px">30/12/2021 a 31/12/2024</p><div style="display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:6px 0"><span class="mini">Contrato 013108</span><div style="position:relative;height:14px;background:var(--card-2);border-radius:7px"><div title="31/08/2023 a 30/08/2024" style="position:absolute;left:55.5%;width:33.3%;height:100%;border-radius:7px;background:var(--texto-2)"></div></div></div><p class="sub mini" style="margin:0 0 4px 160px">31/08/2023 a 30/08/2024</p>
+</section>
 <section class="card" id="linha-do-tempo">
   <h2>Linha do tempo<span class="etq-muni">Rurópolis</span></h2>
-  <ul class="sub"><li><span class="num">25/08/2021</span> Empenho 2021NE000573 de R$ 0,00</li><li><span class="num">25/08/2021</span> Empenho 2021NE800781 de R$ 620.750,00</li><li><span class="num">25/08/2021</span> Empenho 2021NE800806 de R$ 0,00</li><li><span class="num">30/12/2021</span> Convênio assinado</li><li><span class="num">23/06/2022</span> Cláusula suspensiva retirada</li><li><span class="num">26/12/2023</span> União libera R$ 620.588,24</li><li><span class="num">05/01/2024</span> Prefeitura deposita R$ 12.415,00 de contrapartida</li><li><span class="num">31/12/2024</span> Fim da vigência (prazo original 30/08/2024)</li><li><span class="num">01/03/2025</span> Prazo da prestação de contas</li></ul>
+  <ul class="sub"><li><span class="num">25/08/2021</span> Empenho 2021NE000573 de R$ 0,00</li><li><span class="num">25/08/2021</span> Empenho 2021NE800781 de R$ 620.750,00</li><li><span class="num">25/08/2021</span> Empenho 2021NE800806 de R$ 0,00</li><li><span class="num">30/12/2021</span> Convênio assinado</li><li><span class="num">23/06/2022</span> Cláusula suspensiva retirada</li><li><span class="num">07/08/2023</span> Licitação 00162023 publicada</li><li><span class="num">31/08/2023</span> Contrato 013108 assinado com CARAJAS COMERCIO E DISTRIBUIDORA DE MAQUINAS, VEICULOS E COMBUSTIVEIS LTDA (R$ 630.000,00)</li><li><span class="num">31/08/2023</span> Licitação 00162023 homologada</li><li><span class="num">26/12/2023</span> União libera R$ 620.588,24</li><li><span class="num">05/01/2024</span> Prefeitura deposita R$ 12.415,00 de contrapartida</li><li><span class="num">30/08/2024</span> Fim da vigência do contrato 013108 no Transferegov</li><li><span class="num">31/12/2024</span> Fim da vigência (prazo original 30/08/2024)</li><li><span class="num">01/03/2025</span> Prazo da prestação de contas</li></ul>
   <details><summary>Cada mudança de situação no Transferegov</summary><ul class="sub mini"><li><span class="num">22/07/2021</span> Proposta cadastrada</li><li><span class="num">09/08/2021</span> Proposta enviada análise</li><li><span class="num">19/08/2021</span> Plano trabalho em análise</li><li><span class="num">19/08/2021</span> Proposta em análise</li><li><span class="num">19/08/2021</span> Plano trabalho em análise</li><li><span class="num">10/12/2021</span> Plano trabalho em complementação</li><li><span class="num">13/12/2021</span> Plano trabalho aprovado</li><li><span class="num">13/12/2021</span> Plano trabalho complementado enviado análise</li><li><span class="num">14/12/2021</span> Plano trabalho complementado em análise</li><li><span class="num">04/04/2022</span> Assinada</li><li><span class="num">09/08/2022</span> Em execução</li><li><span class="num">09/04/2025</span> Prestação contas enviada análise</li></ul></details>
 </section>
 <section class="card" id="fonte">

@@ -360,7 +360,11 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .chave.orcado .nota{font-size:11.5px}
 .chave .nota a{color:inherit;text-decoration:underline}
 .chaves-aba .chave{background:var(--card-2)}
-.chaves-aba .chave .num{font-size:clamp(21px,2.3vw,26px);white-space:nowrap}
+.chaves-aba .chave{container-type:inline-size}
+.chaves-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.chaves-3{grid-template-columns:minmax(0,1fr)}}
+/* o número encolhe com a largura da caixa (cqi), para valores longos como R$ 10.395.105,18 não saírem da caixa */
+.chaves-aba .chave .num{font-size:clamp(21px,2.3vw,26px);font-size:clamp(15px,9.5cqi,26px);white-space:normal;text-wrap:balance}
 .rotulo-limite{fill:var(--texto-2)}
 /* abas em pílulas */
 .abas{margin:0}
@@ -686,7 +690,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <p class="lead">Implantação de Sistema de Abastecimento de Água no Município de Rurópolis/PA.</p>
   <p class="sub">Rurópolis/PA · Ministério da Integração e do Desenvolvimento Regional · assinado em 29/12/2025</p>
   <p><a class="btn" href="#dinheiro">Dinheiro</a> <a class="btn" href="#plano">Plano de trabalho</a>
-  <a class="btn" href="#linha-do-tempo">Linha do tempo</a> <a class="btn btn-2" href="ruropolis.html#aba-convenios">Voltar aos convênios</a></p>
+  <a class="btn" href="#licitacao">Licitação e contrato</a> <a class="btn" href="#linha-do-tempo">Linha do tempo</a> <a class="btn btn-2" href="ruropolis.html#aba-convenios">Voltar aos convênios</a></p>
 </div></section>
 <div class="dentro">
 <section class="card" id="resumo">
@@ -697,7 +701,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 </section>
 <section class="card" id="dinheiro">
   <h2>Dinheiro<span class="etq-muni">Rurópolis</span></h2>
-  <div class="chaves chaves-aba"><div class="chave destaque"><p class="rot">Repasse previsto da União</p><p class="num">R$ 477.500,00</p><p class="nota">valor global R$ 482.250,00</p></div><div class="chave"><p class="rot">Empenhado pela União</p><p class="num">R$ 477.500,00</p><p class="nota">reserva no orçamento federal</p></div><div class="chave"><p class="rot">Liberado para a conta do convênio</p><p class="num">R$ 0,00</p><p class="nota">nenhuma liberação registrada</p></div><div class="chave"><p class="rot">Contrapartida depositada</p><p class="num">R$ 0,00</p><p class="nota">prevista R$ 4.750,00</p></div><div class="chave"><p class="rot">Saldo na conta do convênio</p><p class="num">R$ 0,00</p><p class="nota">na carga de 16/12/2026</p></div><div class="chave"><p class="rot">Pago aos fornecedores</p><p class="num">R$ 0,00</p><p class="nota">0 pagamento(s)</p></div></div>
+  <div class="chaves chaves-aba chaves-3"><div class="chave destaque"><p class="rot">Repasse previsto da União</p><p class="num">R$ 477.500,00</p><p class="nota">valor global R$ 482.250,00</p></div><div class="chave"><p class="rot">Empenhado pela União</p><p class="num">R$ 477.500,00</p><p class="nota">reserva no orçamento federal</p></div><div class="chave"><p class="rot">Liberado para a conta do convênio</p><p class="num">R$ 0,00</p><p class="nota">nenhuma liberação registrada</p></div><div class="chave"><p class="rot">Contrapartida depositada</p><p class="num">R$ 0,00</p><p class="nota">prevista R$ 4.750,00</p></div><div class="chave"><p class="rot">Saldo na conta do convênio</p><p class="num">R$ 0,00</p><p class="nota">na carga de 16/12/2026</p></div><div class="chave"><p class="rot">Pago aos fornecedores</p><p class="num">R$ 0,00</p><p class="nota">0 pagamento(s)</p></div></div>
   <p class="sub"><b>Empenho não é repasse.</b> O empenho reserva o dinheiro no orçamento da União; o repasse só acontece quando o órgão federal libera o valor para a conta do convênio. Até a carga de 16/12/2026, o Transferegov não registra liberação para este convênio. O saldo da conta corresponde à contrapartida depositada pela Prefeitura e ao rendimento.</p>
   <h3>Liberações da União para a conta do convênio</h3>
   <p class="sub mini">Nenhuma liberação registrada até a carga de 16/12/2026.</p>
@@ -715,6 +719,14 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <div class="tabela"><table><thead><tr><th>Meta.etapa</th><th>Descrição</th><th class=n>Valor</th></tr></thead><tbody><tr><td>1.1</td><td>Implantação de Sistema de Abastecimento de Água no Município de Rurópolis/PA.</td><td class=n>R$ 482.250,00</td></tr></tbody></table></div>
   
   <p class="sub mini">Plano de trabalho lido em 16/12/2026.</p>
+</section>
+
+<section class="card" id="licitacao">
+  <h2>Licitação e contrato<span class="etq-muni">Rurópolis</span></h2>
+  <p class="sub mini">O que a Prefeitura licitou e contratou com o dinheiro deste convênio, registrado no Transferegov, com o contrato
+  conferido no Portal Nacional de Contratações Públicas (mesma empresa e mesmo valor). A vigência do contrato considera os termos
+  aditivos de prazo publicados no PNCP. As conferências apontam o que vale olhar; não afirmam irregularidade.</p>
+  <p class="sub">Nenhuma licitação nem contrato registrado no Transferegov para este convênio até a carga de 16/12/2026.</p>
 </section>
 <section class="card" id="linha-do-tempo">
   <h2>Linha do tempo<span class="etq-muni">Rurópolis</span></h2>

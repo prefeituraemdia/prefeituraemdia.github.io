@@ -360,7 +360,11 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .chave.orcado .nota{font-size:11.5px}
 .chave .nota a{color:inherit;text-decoration:underline}
 .chaves-aba .chave{background:var(--card-2)}
-.chaves-aba .chave .num{font-size:clamp(21px,2.3vw,26px);white-space:nowrap}
+.chaves-aba .chave{container-type:inline-size}
+.chaves-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.chaves-3{grid-template-columns:minmax(0,1fr)}}
+/* o número encolhe com a largura da caixa (cqi), para valores longos como R$ 10.395.105,18 não saírem da caixa */
+.chaves-aba .chave .num{font-size:clamp(21px,2.3vw,26px);font-size:clamp(15px,9.5cqi,26px);white-space:normal;text-wrap:balance}
 .rotulo-limite{fill:var(--texto-2)}
 /* abas em pílulas */
 .abas{margin:0}
@@ -688,8 +692,8 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <section class="arrecadometro" aria-label="Arrecadômetro">
     <div class="arrec-grade um"><div class="arrec" data-arrec data-meta="111926383.01" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Aveiro">
       <div class="arrec-cab"><p class="arrec-muni"><small>Prefeitura de</small>Aveiro</p><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>107.217.185,99</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.793%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>107.245.246,68</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.818%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 111,9 mi</b></span>
         <span data-pct class="num">95,8% do ano</span>
         <span>cerca de <b class="num">R$ 3,55</b> por segundo, <b class="num">R$ 13 mil</b> por hora e <b class="num">R$ 307 mil</b> por dia</span></p>
