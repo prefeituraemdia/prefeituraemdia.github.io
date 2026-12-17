@@ -200,9 +200,35 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .js .exp-grupo h3,.js details.exp-grupo>summary{display:none}
 details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
 /* celular: o primeiro número (arrecadômetro) logo depois da escolha do município, antes dos temas */
+/* celular: início curto (pedido do Renato, 17/12/2026: os assuntos só começavam depois de duas telas). Ordem: apresentação
+   enxuta, assuntos em duas colunas, arrecadômetro curto do município escolhido, painéis, legenda e "Para quem é" */
+.arrec-celular{display:none}
+.arrec-celular>div:not([hidden])~div:not([hidden]){display:none}  /* com "Comparar todos", só o primeiro */
 @media (max-width:760px){.hero-inicio>.dentro{display:flex;flex-direction:column}
-  .hero-inicio .intro{order:1}.hero-inicio .arrecadometro{order:2}.hero-inicio .explorar{order:3;margin-top:8px}
-  .hero-inicio .legenda{order:4}.hero-inicio .publicos-topo{order:5;margin-top:24px}}
+  .hero-inicio .intro{order:1;margin-bottom:18px}.hero-inicio .explorar{display:contents}
+  .hero-inicio .arrec-celular{order:4;display:block;margin-top:22px}.hero-inicio>.dentro>.arrecadometro{display:none}
+  .hero-inicio .legenda{order:7;margin-top:22px}.hero-inicio .publicos-topo{order:8;margin-top:24px}
+  .hero-inicio{padding-top:104px}
+  .hero-inicio .selo-topo{margin-bottom:14px;font-size:12.5px}.hero-inicio .coleta-velha{display:none}
+  .hero-inicio .intro h1{font-size:34px;margin-bottom:8px}
+  .hero-inicio .intro .lead{font-size:15.5px;line-height:1.45}
+  .hero-inicio .identidade{border:0;padding:0;margin:4px 0 0;font-size:12.5px;font-weight:500;color:var(--texto-3)}
+  .hero-inicio .dica-sigla{display:none}
+  .hero-inicio .escolha{margin-top:14px}
+  .explorar .exp-cab{order:2;margin-bottom:10px}.explorar .exp-grupo{order:3}
+  .explorar .exp-tit{order:5;margin-top:26px;font-size:20px}.explorar .paineis{order:6;margin-bottom:0}
+  .explorar .exp-sel{display:none}
+  .js .explorar .exp-grupo h3{display:block;margin-bottom:8px}
+  .hero-inicio .perguntas,.hero-inicio .perguntas.destaques{grid-template-columns:1fr 1fr;gap:8px}
+  .hero-inicio .perguntas.destaques{margin-bottom:8px}
+  .hero-inicio .pergunta,.hero-inicio .pergunta.destaque{grid-template-columns:1fr;align-content:start;gap:6px;padding:11px 12px}
+  .hero-inicio .pergunta .ic,.hero-inicio .pergunta.destaque .ic{width:30px;height:30px;border-radius:9px}
+  .hero-inicio .pergunta .ic svg{width:17px;height:17px}
+  .hero-inicio .pergunta b,.hero-inicio .pergunta.destaque b{font-size:14.5px;letter-spacing:0}
+  .hero-inicio .pergunta small{display:none}
+  .hero-inicio .pergunta .motivo-curto{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:12px}
+  .hero-inicio .pergunta .vai{display:none}
+  .hero-inicio .pergunta .selo{white-space:normal;font-size:11.5px}}
 .perguntas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:0;padding:0;list-style:none}
 .pergunta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;height:100%;box-sizing:border-box;
   background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:15px 16px;text-decoration:none;color:inherit;
@@ -779,7 +805,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 .and-vazio{border:1px dashed var(--borda-2);border-radius:12px;padding:12px 16px;color:var(--texto-2)}
 </style>
 </head>
-<body><a class="pular" href="#conteudo">Ir para o conteúdo principal</a><header class="topo"><div class="dentro"><div class="barra"><a class="marca-site" href="index.html"><svg width="38" height="40" viewBox="20 17 150 156" aria-hidden="true"><g transform="translate(15, 10)"><path fill="#F8FAFC" d="M80,10 C110,20 135,12 145,15 C148,40 152,80 135,115 C120,145 90,158 80,160 C70,158 40,145 25,115 C8,80 12,40 15,15 C25,12 50,20 80,10 Z"/><path fill="#0F172A" d="M80,15 C107,24 131,17 140,20 C143,42 146,78 131,110 C117,137 89,149 80,151 C71,149 43,137 29,110 C14,78 17,42 20,20 C29,17 53,24 80,15 Z"/><path fill="#E2E8F0" d="M80,21 C104,29 125,23 133,26 C136,46 138,76 125,105 C112,129 88,140 80,142 C72,140 48,129 35,105 C22,76 24,46 27,26 C35,23 56,29 80,21 Z"/><g transform="translate(48, 48)" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round"><rect x="0" y="0" width="8" height="6" stroke="none"/><line x1="14" y1="3" x2="60" y2="3"/><rect x="0" y="14" width="8" height="6" stroke="none"/><line x1="14" y1="17" x2="72" y2="17"/><rect x="0" y="28" width="8" height="6" stroke="none"/><line x1="14" y1="31" x2="52" y2="31"/><rect x="0" y="42" width="8" height="6" stroke="none"/><line x1="14" y1="45" x2="64" y2="45"/></g><path fill="#10B981" d="M72,118 L55,101 L61,95 L72,106 L101,77 L107,83 Z"/><g transform="translate(68, 115)" fill="#0F172A"><rect x="0" y="14" width="5" height="10" rx="1"/><rect x="8" y="7" width="5" height="17" rx="1"/><rect x="16" y="0" width="5" height="24" rx="1"/></g></g></svg><span class="nome-marca">Prefeitura <b>em Dia</b><small>Dados • Transparência • Cidadania</small></span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><nav id="nav-principal" aria-label="Páginas"><a href="index.html">Início</a><details class="munis-menu atual"><summary>Municípios</summary><div class="munis-lista"><a href="ruropolis.html" aria-current="page">Rurópolis</a><a href="placas.html">Placas</a><a href="aveiro.html">Aveiro</a></div></details><a href="comparar.html">Comparar</a><a href="metodologia.html">Como funciona</a><a href="sobre.html">Quem faz</a><a class="cta" href="index.html#explorar">Ver municípios</a></nav></div></div></header>
+<body><a class="pular" href="#conteudo">Ir para o conteúdo principal</a><header class="topo"><div class="dentro"><div class="barra"><a class="marca-site" href="index.html"><svg width="38" height="40" viewBox="20 17 150 156" aria-hidden="true"><g transform="translate(15, 10)"><path fill="#F8FAFC" d="M80,10 C110,20 135,12 145,15 C148,40 152,80 135,115 C120,145 90,158 80,160 C70,158 40,145 25,115 C8,80 12,40 15,15 C25,12 50,20 80,10 Z"/><path fill="#0F172A" d="M80,15 C107,24 131,17 140,20 C143,42 146,78 131,110 C117,137 89,149 80,151 C71,149 43,137 29,110 C14,78 17,42 20,20 C29,17 53,24 80,15 Z"/><path fill="#E2E8F0" d="M80,21 C104,29 125,23 133,26 C136,46 138,76 125,105 C112,129 88,140 80,142 C72,140 48,129 35,105 C22,76 24,46 27,26 C35,23 56,29 80,21 Z"/><g transform="translate(48, 48)" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round"><rect x="0" y="0" width="8" height="6" stroke="none"/><line x1="14" y1="3" x2="60" y2="3"/><rect x="0" y="14" width="8" height="6" stroke="none"/><line x1="14" y1="17" x2="72" y2="17"/><rect x="0" y="28" width="8" height="6" stroke="none"/><line x1="14" y1="31" x2="52" y2="31"/><rect x="0" y="42" width="8" height="6" stroke="none"/><line x1="14" y1="45" x2="64" y2="45"/></g><path fill="#10B981" d="M72,118 L55,101 L61,95 L72,106 L101,77 L107,83 Z"/><g transform="translate(68, 115)" fill="#0F172A"><rect x="0" y="14" width="5" height="10" rx="1"/><rect x="8" y="7" width="5" height="17" rx="1"/><rect x="16" y="0" width="5" height="24" rx="1"/></g></g></svg><span class="nome-marca">Prefeitura <b>em Dia</b><small>Dados • Transparência • Cidadania</small></span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><nav id="nav-principal" aria-label="Páginas"><a href="index.html">Início</a><details class="munis-menu atual"><summary>Municípios</summary><div class="munis-lista"><a href="ruropolis.html" aria-current="page">Rurópolis</a><a href="placas.html">Placas</a><a href="aveiro.html">Aveiro</a></div></details><a href="comparar.html">Comparar</a><a href="metodologia.html">Como funciona</a><a class="cta" href="index.html#explorar">Ver municípios</a></nav></div></div></header>
 <main class="conteudo" id="conteudo" tabindex="-1">
 <section class="hero hero-mun"><div class="dentro">
   <p class="migalha"><a href="index.html">Início</a> / <a href="ruropolis.html">Rurópolis</a> / Arrecadômetro</p>
@@ -789,8 +815,8 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <section class="arrecadometro" aria-label="Arrecadômetro">
     <div class="arrec-grade um"><div class="arrec" data-arrec data-meta="285193707.60" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Rurópolis">
       <div class="arrec-cab"><p class="arrec-muni"><small>Prefeitura de</small>Rurópolis</p><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>274.132.282,22</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.121%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>274.142.168,93</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.125%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 285,2 mi</b></span>
         <span data-pct class="num">96,1% do ano</span>
         <span>cerca de <b class="num">R$ 9,04</b> por segundo, <b class="num">R$ 33 mil</b> por hora e <b class="num">R$ 781 mil</b> por dia</span></p>
@@ -809,48 +835,48 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
     <p class="secao-sub">As 8 áreas com mais recursos e as demais somadas. Cada contador corre no mesmo ritmo do orçamento total.</p>
     <div class="arrec-grade areas"><div class="arrec area" data-arrec data-meta="133616859.60" data-ano="2026" role="group" aria-label="Educação, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Educação</span><span class="area-pct num">46,9% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>128.434.441,89</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.121%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>128.439.073,93</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.125%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 133,6 mi</b></span><span>cerca de <b class="num">R$ 4,24</b> por segundo, <b class="num">R$ 15 mil</b> por hora e <b class="num">R$ 366 mil</b> por dia</span></p><p class="area-det"><abbr class="sigla" title="Lei Orçamentária Anual" data-sigla="LOA">LOA</abbr> R$ 61,7 mi + Lei nº 511/2026 R$ 3,0 mi + Lei nº 523/2026 R$ 68,9 mi</p>
     </div><div class="arrec area" data-arrec data-meta="44137298.00" data-ano="2026" role="group" aria-label="Saúde, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Saúde</span><span class="area-pct num">15,5% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>42.425.403,89</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.121%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>42.426.933,98</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.125%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 44,1 mi</b></span><span>cerca de <b class="num">R$ 1,40</b> por segundo, <b class="num">R$ 5,0 mil</b> por hora e <b class="num">R$ 121 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="32555281.31" data-ano="2026" role="group" aria-label="Administração, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Administração</span><span class="area-pct num">11,4% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>31.292.603,33</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.121%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>31.293.731,91</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.125%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 32,6 mi</b></span><span>cerca de <b class="num">R$ 1,03</b> por segundo, <b class="num">R$ 3,7 mil</b> por hora e <b class="num">R$ 89 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="20035806.00" data-ano="2026" role="group" aria-label="Urbanismo, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Urbanismo</span><span class="area-pct num">7,0% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>19.258.704,10</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.121%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>19.259.398,67</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.125%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 20,0 mi</b></span><span>cerca de <b class="num">R$ 0,64</b> por segundo, <b class="num">R$ 2,3 mil</b> por hora e <b class="num">R$ 55 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="16188980.00" data-ano="2026" role="group" aria-label="Previdência Social, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Previdência Social</span><span class="area-pct num">5,7% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>15.561.079,77</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.121%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>15.561.640,99</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.125%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 16,2 mi</b></span><span>cerca de <b class="num">R$ 0,51</b> por segundo, <b class="num">R$ 1,8 mil</b> por hora e <b class="num">R$ 44 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="6957150.69" data-ano="2026" role="group" aria-label="Câmara Municipal (função Legislativa), Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Câmara Municipal (função Legislativa)</span><span class="area-pct num">2,4% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>6.687.313,03</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.121%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>6.687.554,21</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.125%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 7,0 mi</b></span><span>cerca de <b class="num">R$ 0,22</b> por segundo, <b class="num">R$ 794,20</b> por hora e <b class="num">R$ 19 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="6770000.00" data-ano="2026" role="group" aria-label="Transporte, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Transporte</span><span class="area-pct num">2,4% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>6.507.421,10</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.121%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>6.507.655,79</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.125%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 6,8 mi</b></span><span>cerca de <b class="num">R$ 0,21</b> por segundo, <b class="num">R$ 772,83</b> por hora e <b class="num">R$ 19 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="6162000.00" data-ano="2026" role="group" aria-label="Assistência Social, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Assistência Social</span><span class="area-pct num">2,2% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>5.923.002,78</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.121%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>5.923.216,40</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.125%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 6,2 mi</b></span><span>cerca de <b class="num">R$ 0,20</b> por segundo, <b class="num">R$ 703,42</b> por hora e <b class="num">R$ 17 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="18770332.00" data-ano="2026" role="group" aria-label="Demais áreas, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Demais áreas</span><span class="area-pct num">6,6% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>18.042.312,34</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.121%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>18.042.963,04</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.125%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 18,8 mi</b></span><span>cerca de <b class="num">R$ 0,60</b> por segundo, <b class="num">R$ 2,1 mil</b> por hora e <b class="num">R$ 51 mil</b> por dia</span></p><details class="area-lista"><summary>Ver cada área (9)</summary><ul><li><span>Saneamento</span><span class="num">R$ 4,7 mi</span><span class="num pct">1,6%</span></li><li><span>Energia</span><span class="num">R$ 3,8 mi</span><span class="num pct">1,3%</span></li><li><span>Agricultura</span><span class="num">R$ 3,4 mi</span><span class="num pct">1,2%</span></li><li><span>Reserva de Contingência</span><span class="num">R$ 1,7 mi</span><span class="num pct">0,6%</span></li><li><span>Gestão Ambiental</span><span class="num">R$ 1,6 mi</span><span class="num pct">0,6%</span></li><li><span>Cultura</span><span class="num">R$ 1,4 mi</span><span class="num pct">0,5%</span></li><li><span>Desporto e Lazer</span><span class="num">R$ 933 mil</span><span class="num pct">0,3%</span></li><li><span>Ciência e Tecnologia</span><span class="num">R$ 726 mil</span><span class="num pct">0,3%</span></li><li><span>Habitação</span><span class="num">R$ 440 mil</span><span class="num pct">0,2%</span></li></ul></details>
     </div></div>
     <p class="arrec-nota">Valores por área: <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 02 do 4º bimestre de 2026 (<abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>), dotação inicial por função de governo, coleta em 30/11/2026 <span class="coleta-velha">(última coleta há 17 dias)</span>, mais os créditos adicionais das leis posteriores, na área indicada
