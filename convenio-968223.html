@@ -181,6 +181,12 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .intro{max-width:860px;margin:0 0 30px}
 .intro h1{font-size:clamp(32px,4.8vw,54px);margin:0 0 14px}
 .intro .lead{margin:0 0 6px}
+.identidade{display:inline-block;margin:10px 0 0;padding:6px 12px;border:1px solid var(--borda);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--texto-2)}
+.publicos-topo{margin:0 0 30px}
+.dica-sigla{margin:10px 0 0;font-size:13.5px;color:var(--texto-3)}
+.dica-rolagem{margin:8px 0 -2px;font-size:12.5px;font-weight:600;color:var(--acento-2)}
+.publicos-topo .publico{padding:18px;gap:8px}
+@media (max-width:900px){.publicos-topo .publico{grid-template-columns:auto 1fr;column-gap:14px}.publicos-topo .publico .ic{grid-row:span 3}}
 /* "Consulte por assunto": painéis e atalhos diretos para as abas de cada município */
 .explorar{margin:30px 0 0}
 .exp-cab{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:0 0 16px}
@@ -289,6 +295,11 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .cab-cidade h2 svg{color:var(--acento-2)}
 .cab-cidade .meta{margin:0;font-size:14px;color:var(--texto-2);font-weight:500}
 .placar{display:flex;flex-wrap:wrap;gap:6px}
+.card.resposta{border-color:rgba(16,185,129,.35)}
+.resposta .cab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.resposta .sobre-titulo{margin:0}
+.resposta .manchete{font-size:clamp(18px,2.2vw,22px);font-weight:800;color:#fff;margin:10px 0 6px;letter-spacing:-.02em}
+.placar-total{align-self:center;font-size:12.5px;color:var(--texto-3)}
 .pilares{display:grid;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
 .pilar{padding:18px 22px;border-bottom:1px solid var(--borda);display:grid;gap:10px;min-width:0}
 .pilar .cab{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -341,6 +352,7 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .chave .nota{margin:0;font-size:13px;color:var(--texto-2)}
 .chave.destaque{border-color:var(--at-bd);background:linear-gradient(180deg,rgba(245,158,11,.14),rgba(14,21,36,.85))}
 .chave.destaque .num{color:var(--at-tx)}
+.chave .selo-chave{float:right;margin:-2px 0 4px 8px;font-size:11.5px}
 .chave-link{display:block;text-decoration:none;transition:border-color .15s,transform .15s}
 .chave-link:hover,.chave-link:focus-visible{border-color:var(--verde,#10B981);transform:translateY(-1px)}
 .chave-link .nota+.nota{margin-top:4px}
@@ -701,7 +713,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 </section>
 <section class="card" id="dinheiro">
   <h2>Dinheiro<span class="etq-muni">Placas</span></h2>
-  <div class="chaves chaves-aba chaves-3"><div class="chave destaque"><p class="rot">Repasse previsto da União</p><p class="num">R$ 10.025.680,72</p><p class="nota">valor global R$ 10.046.680,72</p></div><div class="chave"><p class="rot">Empenhado pela União</p><p class="num">R$ 601.540,84</p><p class="nota">reserva no orçamento federal</p></div><div class="chave"><p class="rot">Liberado para a conta do convênio</p><p class="num">R$ 0,00</p><p class="nota">nenhuma liberação registrada</p></div><div class="chave"><p class="rot">Contrapartida depositada</p><p class="num">R$ 0,00</p><p class="nota">prevista R$ 21.000,00</p></div><div class="chave"><p class="rot">Saldo na conta do convênio</p><p class="num">R$ 0,00</p><p class="nota">na carga de 16/12/2026</p></div><div class="chave"><p class="rot">Pago aos fornecedores</p><p class="num">R$ 0,00</p><p class="nota">0 pagamento(s)</p></div></div>
+  <div class="chaves chaves-aba chaves-3"><div class="chave destaque"><span class="selo atencao selo-chave"><i aria-hidden="true">!</i>Atenção</span><p class="rot">Repasse previsto da União</p><p class="num">R$ 10.025.680,72</p><p class="nota">valor global R$ 10.046.680,72</p></div><div class="chave"><p class="rot">Empenhado pela União</p><p class="num">R$ 601.540,84</p><p class="nota">reserva no orçamento federal</p></div><div class="chave"><p class="rot">Liberado para a conta do convênio</p><p class="num">R$ 0,00</p><p class="nota">nenhuma liberação registrada</p></div><div class="chave"><p class="rot">Contrapartida depositada</p><p class="num">R$ 0,00</p><p class="nota">prevista R$ 21.000,00</p></div><div class="chave"><p class="rot">Saldo na conta do convênio</p><p class="num">R$ 0,00</p><p class="nota">na carga de 16/12/2026</p></div><div class="chave"><p class="rot">Pago aos fornecedores</p><p class="num">R$ 0,00</p><p class="nota">0 pagamento(s)</p></div></div>
   <p class="sub"><b>Empenho não é repasse.</b> O empenho reserva o dinheiro no orçamento da União; o repasse só acontece quando o órgão federal libera o valor para a conta do convênio. Até a carga de 16/12/2026, o Transferegov não registra liberação para este convênio. O saldo da conta corresponde à contrapartida depositada pela Prefeitura e ao rendimento.</p>
   <h3>Liberações da União para a conta do convênio</h3>
   <p class="sub mini">Nenhuma liberação registrada até a carga de 16/12/2026.</p>
@@ -726,7 +738,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <p class="sub mini">O que a Prefeitura licitou e contratou com o dinheiro deste convênio, registrado no Transferegov, com o contrato
   conferido no Portal Nacional de Contratações Públicas (mesma empresa e mesmo valor). A vigência do contrato considera os termos
   aditivos de prazo publicados no PNCP. As conferências apontam o que vale olhar; não afirmam irregularidade.</p>
-  <p class="sub"><span class="selo ok"><i aria-hidden="true">✓</i>sem divergência</span> Contratos dentro da vigência do convênio, valores dentro do valor global e pagamentos às empresas contratadas.</p><h3>Licitação</h3><div class="tabela"><table><thead><tr><th>Modalidade</th><th>Número</th><th>Processo</th><th>Publicada em</th><th>Homologada em</th><th>Situação</th><th class=n>Valor</th><th>Processo no site</th></tr></thead><tbody><tr><td>Concorrência</td><td>001/2026</td><td>0012026</td><td>24/07/2026</td><td>20/09/2026</td><td>em_elaboracao</td><td class=n>R$ 10.046.680,72</td><td><span class="muted">não encontrado</span></td></tr></tbody></table></div><p class="fonte">Toque no número da licitação ou em "Ver processo" para abrir a ficha do processo na página de licitações, com o objeto, as datas, os valores e os contratos publicados no PNCP. A ligação entre os dois sistemas é feita pelo contrato (mesma empresa e mesmo valor) ou pela modalidade, número, data de publicação, processo e valor; "não encontrado" quando nenhum processo do PNCP confere. A página de licitações começa em 2025.</p><h3>Contrato</h3><p class="sub mini">Nenhum contrato registrado no Transferegov.</p>
+  <p class="sub"><span class="selo ok"><i aria-hidden="true">✓</i>sem divergência</span> Contratos dentro da vigência do convênio, valores dentro do valor global e pagamentos às empresas contratadas.</p><h3>Licitação</h3><div class="tabela"><table><thead><tr><th>Modalidade</th><th>Número</th><th>Processo</th><th>Publicada em</th><th>Homologada em</th><th>Situação</th><th class=n>Valor</th><th>Processo no site</th></tr></thead><tbody><tr><td>Concorrência</td><td>001/2026</td><td>0012026</td><td>24/07/2026</td><td>20/09/2026</td><td>em elaboração</td><td class=n>R$ 10.046.680,72</td><td><span class="muted">não encontrado</span></td></tr></tbody></table></div><p class="fonte">Toque no número da licitação ou em "Ver processo" para abrir a ficha do processo na página de licitações, com o objeto, as datas, os valores e os contratos publicados no PNCP. A ligação entre os dois sistemas é feita pelo contrato (mesma empresa e mesmo valor) ou pela modalidade, número, data de publicação, processo e valor; "não encontrado" quando nenhum processo do PNCP confere. A página de licitações começa em 2025.</p><h3>Contrato</h3><p class="sub mini">Nenhum contrato registrado no Transferegov.</p>
 </section>
 <section class="card" id="linha-do-tempo">
   <h2>Linha do tempo<span class="etq-muni">Placas</span></h2>
@@ -752,7 +764,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
     <div><h2>Fontes oficiais<span class="etq-muni">Placas</span></h2><ul><li><a href="https://apidatalake.tesouro.gov.br/docs/siconfi/">SICONFI, Tesouro Nacional</a></li><li><a href="https://www.fnde.gov.br/plataforma-antonieta-de-barros/dados/produtos-de-dados/visualizar/53">SIOPE, FNDE</a></li><li><a href="https://siops.saude.gov.br/">SIOPS, Ministério da Saúde</a></li><li><a href="https://consultafns.saude.gov.br/#/detalhada">Fundo Nacional de Saúde</a></li><li><a href="https://cadprev.previdencia.gov.br/">CADPREV</a></li><li><a href="https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/estatisticas-e-informacoes-dos-rpps">Ministério da Previdência</a></li><li><a href="https://www.diariomunicipal.com.br/famep/">Diário Oficial dos Municípios do Pará</a></li><li><a href="metodologia.html">Portais das Prefeituras</a></li></ul></div>
     
   </div>
-  <div class="base"><span>Prefeitura em Dia · observatório independente de dados públicos</span><span>Última coleta: <span class="num">17/12/2026</span></span></div>
+  <div class="base"><span>Prefeitura em Dia · observatório independente de dados públicos</span><span>Última coleta: <span class="num">16/12/2026</span></span></div>
 </div></footer>
 <div id="tip" role="tooltip"></div>
 <div id="sigla-pop" role="tooltip" hidden></div>
@@ -871,9 +883,15 @@ document.querySelectorAll('a.email').forEach(function(a){
   var mm=document.querySelector('.munis-menu');
   if(mm){document.addEventListener('click',function(e){if(mm.open&&!mm.contains(e.target))mm.open=false;});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.open){mm.open=false;mm.querySelector('summary').focus();}});}
+  // tabela mais larga que a tela: aviso para deslizar (observa também as tabelas das abas quando aparecem)
+  if(window.ResizeObserver){var ro=new ResizeObserver(function(es){es.forEach(function(e){var t=e.target,p=t.previousElementSibling,
+      tem=p&&p.classList.contains('dica-rolagem'),precisa=t.clientWidth>0&&t.scrollWidth>t.clientWidth+4;
+      if(precisa&&!tem){var d=document.createElement('p');d.className='dica-rolagem';d.textContent='Deslize a tabela para o lado para ver todas as colunas →';t.parentNode.insertBefore(d,t);}
+      else if(!precisa&&tem&&t.clientWidth>0){p.parentNode.removeChild(p);}});});
+    [].forEach.call(document.querySelectorAll('.tabela,.tabela-rolagem'),function(t){ro.observe(t);});}
   // legenda aberta no computador, recolhida no celular
   var leg=document.querySelector('details.legenda');
-  if(leg&&window.matchMedia('(max-width:760px)').matches)leg.open=false;
+  if(leg&&!leg.hasAttribute('data-aberta')&&window.matchMedia('(max-width:760px)').matches)leg.open=false;
   // arrecadômetro: receita prevista do ano x fração do ano já decorrida (horário de Brasília, UTC-3)
   var reduz=window.matchMedia('(prefers-reduced-motion:reduce)').matches,pausado=false;
   document.querySelectorAll('[data-arrec-pausa]').forEach(function(b){
