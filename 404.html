@@ -715,10 +715,6 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 .execucao .valor small{display:block;font-size:12px;color:var(--texto-3);font-weight:400;white-space:normal}
 .linha-tempo{margin:6px 0 6px 18px;padding:0;font-size:14px}
 .linha-tempo li{margin:3px 0}
-.pago{font-size:14px}
-.pago.provavel{color:var(--texto-2);border-left:3px dashed var(--borda-2);padding-left:8px}
-.pago.nenhum{color:var(--texto-3)}
-.pagamentos ul{margin:6px 0 6px 18px;padding:0;font-size:13px}
 .leg-series{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--texto-2);margin:0 0 10px}
 .leg-series i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .lic-filtros{position:sticky;top:64px;z-index:5;background:var(--bg-1,#060A13);padding:8px 0;border-bottom:1px solid var(--borda)}
@@ -727,8 +723,11 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 .lic-sel label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--texto-2)}
 .lic-sel select{font:inherit;color:#fff;background:var(--bg-2);border:1px solid var(--borda-2);border-radius:10px;padding:8px 10px;max-width:100%}
 .lic-filtros .segmentado{flex-wrap:wrap}
-.legenda-pago{border-left:3px solid var(--borda-2);padding-left:10px}
-@media (max-width:760px){.lic-filtros{position:static}.execucao .hb{grid-template-columns:1fr auto}.execucao .hb .trilho{grid-column:1/-1;grid-row:2}
+.nota-pagamento{border-left:3px solid var(--borda-2);padding-left:10px}
+@media (max-width:760px){.card .processo>summary,.card .orgao>summary{grid-template-columns:minmax(0,1fr)}
+  .processo>summary>*,.orgao>summary>*{min-width:0;max-width:100%}.processo>summary .selo{justify-self:start}.processo .selo,.orgao .selo{white-space:normal;max-width:100%}
+  .processo .esc-num,.orgao .esc-num{text-align:left}
+  .lic-filtros{position:static}.execucao .hb{grid-template-columns:1fr auto}.execucao .hb .trilho{grid-column:1/-1;grid-row:2}
   .execucao .valor{text-align:right}}
 </style>
 </head>

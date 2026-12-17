@@ -713,10 +713,6 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 .execucao .valor small{display:block;font-size:12px;color:var(--texto-3);font-weight:400;white-space:normal}
 .linha-tempo{margin:6px 0 6px 18px;padding:0;font-size:14px}
 .linha-tempo li{margin:3px 0}
-.pago{font-size:14px}
-.pago.provavel{color:var(--texto-2);border-left:3px dashed var(--borda-2);padding-left:8px}
-.pago.nenhum{color:var(--texto-3)}
-.pagamentos ul{margin:6px 0 6px 18px;padding:0;font-size:13px}
 .leg-series{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--texto-2);margin:0 0 10px}
 .leg-series i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .lic-filtros{position:sticky;top:64px;z-index:5;background:var(--bg-1,#060A13);padding:8px 0;border-bottom:1px solid var(--borda)}
@@ -725,8 +721,11 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 .lic-sel label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--texto-2)}
 .lic-sel select{font:inherit;color:#fff;background:var(--bg-2);border:1px solid var(--borda-2);border-radius:10px;padding:8px 10px;max-width:100%}
 .lic-filtros .segmentado{flex-wrap:wrap}
-.legenda-pago{border-left:3px solid var(--borda-2);padding-left:10px}
-@media (max-width:760px){.lic-filtros{position:static}.execucao .hb{grid-template-columns:1fr auto}.execucao .hb .trilho{grid-column:1/-1;grid-row:2}
+.nota-pagamento{border-left:3px solid var(--borda-2);padding-left:10px}
+@media (max-width:760px){.card .processo>summary,.card .orgao>summary{grid-template-columns:minmax(0,1fr)}
+  .processo>summary>*,.orgao>summary>*{min-width:0;max-width:100%}.processo>summary .selo{justify-self:start}.processo .selo,.orgao .selo{white-space:normal;max-width:100%}
+  .processo .esc-num,.orgao .esc-num{text-align:left}
+  .lic-filtros{position:static}.execucao .hb{grid-template-columns:1fr auto}.execucao .hb .trilho{grid-column:1/-1;grid-row:2}
   .execucao .valor{text-align:right}}
 </style>
 </head>
@@ -742,13 +741,13 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 </div></section>
 <div class="dentro">
 <section class="card" id="resumo">
-  <h2>O que é<span class="etq-muni">Rurópolis</span></h2>
+  <h2>O que é <span class="etq-muni">Rurópolis</span></h2>
   <p><b>Objeto registrado:</b> Implantação de Sistema de Abastecimento de Água no Município de Rurópolis/PA.</p><p class="sub mini"><b>Público-alvo</b> (texto da Prefeitura no plano de trabalho): Moradores de áreas rurais e, indiretamente, toda apopulação da região.</p><p class="sub mini"><b>Problema a resolver</b> (texto da Prefeitura no plano de trabalho): O problema principal a ser resolvido por meio da implantação deste sistema de abastecimento de água potável é a falta de acesso a água limpa e segura nas comunidades rurais. A carência de fontes confiáveis de água potável coloca as pessoas em risco de doenças transmitidas pela água, desidratação e limitações significativas em suas atividades diárias.</p><p class="sub mini"><b>Resultados esperados</b> (texto da Prefeitura no plano de trabalho): Tal investimento constitui-se em meio de suprir asdemandas da população por água de boa qualidade, o quepermite fixar o cidadão no campo, através da redução doíndice de doenças de veiculação hídrica. Além disso, criauma alternativa de autogerenciamento de abastecimento deágua gerando a independência dos núcleos populacionais.Que permite aos seus habitantes viver de modo sustentávele saudável.,</p>
   <p class="sub mini">Convênio nº 982091 · Proposta 57894/2025 · Órgão: Ministério da Integração e do Desenvolvimento Regional · Concedente: Ministério da Integração e do Desenvolvimento Regional · Proponente: MUNICIPIO DE RUROPOLIS · Emenda: COM. DE INTEGRACAO NACIONAL E DES. REGIONAL (comissao) R$ 477.500,00</p>
   <p><span class="chip neutro"><b aria-hidden="true">–</b> Em execução</span><br><span class="muted">prestação de contas até 28/06/2029</span></p>
 </section>
 <section class="card" id="dinheiro">
-  <h2>Dinheiro<span class="etq-muni">Rurópolis</span></h2>
+  <h2>Dinheiro <span class="etq-muni">Rurópolis</span></h2>
   <div class="chaves chaves-aba chaves-3"><div class="chave destaque"><span class="selo atencao selo-chave"><i aria-hidden="true">!</i>Atenção</span><p class="rot">Repasse previsto da União</p><p class="num">R$ 477.500,00</p><p class="nota">valor global R$ 482.250,00</p></div><div class="chave"><p class="rot">Empenhado pela União</p><p class="num">R$ 477.500,00</p><p class="nota">reserva no orçamento federal</p></div><div class="chave"><p class="rot">Liberado para a conta do convênio</p><p class="num">R$ 0,00</p><p class="nota">nenhuma liberação registrada</p></div><div class="chave"><p class="rot">Contrapartida depositada</p><p class="num">R$ 0,00</p><p class="nota">prevista R$ 4.750,00</p></div><div class="chave"><p class="rot">Saldo na conta do convênio</p><p class="num">R$ 0,00</p><p class="nota">na carga de 17/12/2026</p></div><div class="chave"><p class="rot">Pago aos fornecedores</p><p class="num">R$ 0,00</p><p class="nota">0 pagamento(s)</p></div></div>
   <p class="sub"><b>Empenho não é repasse.</b> O empenho reserva o dinheiro no orçamento da União; o repasse só acontece quando o órgão federal libera o valor para a conta do convênio. Até a carga de 17/12/2026, o Transferegov não registra liberação para este convênio. O saldo da conta corresponde à contrapartida depositada pela Prefeitura e ao rendimento.</p>
   <h3>Liberações da União para a conta do convênio</h3>
@@ -763,26 +762,26 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <p class="sub mini">Nenhum pagamento registrado.</p>
 </section>
 <section class="card" id="plano">
-  <h2>Plano de trabalho<span class="etq-muni">Rurópolis</span></h2>
+  <h2>Plano de trabalho <span class="etq-muni">Rurópolis</span></h2>
   <div class="tabela"><table><thead><tr><th>Meta.etapa</th><th>Descrição</th><th class=n>Valor</th></tr></thead><tbody><tr><td>1.1</td><td>Implantação de Sistema de Abastecimento de Água no Município de Rurópolis/PA.</td><td class=n>R$ 482.250,00</td></tr></tbody></table></div>
   
   <p class="sub mini">Plano de trabalho lido em 16/12/2026.</p>
 </section>
 
 <section class="card" id="licitacao">
-  <h2>Licitação e contrato<span class="etq-muni">Rurópolis</span></h2>
+  <h2>Licitação e contrato <span class="etq-muni">Rurópolis</span></h2>
   <p class="sub mini">O que a Prefeitura licitou e contratou com o dinheiro deste convênio, registrado no Transferegov, com o contrato
   conferido no Portal Nacional de Contratações Públicas (mesma empresa e mesmo valor). A vigência do contrato considera os termos
   aditivos de prazo publicados no PNCP. As conferências apontam o que vale olhar; não afirmam irregularidade.</p>
   <p class="sub">Nenhuma licitação nem contrato registrado no Transferegov para este convênio até a carga de 17/12/2026.</p>
 </section>
 <section class="card" id="linha-do-tempo">
-  <h2>Linha do tempo<span class="etq-muni">Rurópolis</span></h2>
+  <h2>Linha do tempo <span class="etq-muni">Rurópolis</span></h2>
   <ul class="sub"><li><span class="num">16/10/2025</span> Empenho 2025NE000943 de R$ 477.500,00</li><li><span class="num">29/12/2025</span> Convênio assinado</li><li><span class="num">29/12/2028</span> Cláusula suspensiva registrada: Titularidade de Área, Projeto de Engenharia e Licenciamento Ambiental Prévio</li><li><span class="num">29/04/2029</span> Fim da vigência</li><li><span class="num">28/06/2029</span> Prazo da prestação de contas</li></ul>
   <details><summary>Cada mudança de situação no Transferegov</summary><ul class="sub mini"><li><span class="num">06/10/2025</span> Proposta cadastrada</li><li><span class="num">06/10/2025</span> Proposta enviada análise</li><li><span class="num">07/10/2025</span> Proposta em análise</li><li><span class="num">07/10/2025</span> Proposta em complementação</li><li><span class="num">08/10/2025</span> Proposta complementada enviada análise</li><li><span class="num">09/10/2025</span> Plano trabalho em análise</li><li><span class="num">09/10/2025</span> Proposta complementada em análise</li><li><span class="num">10/10/2025</span> Plano trabalho em análise</li><li><span class="num">14/11/2025</span> Plano trabalho em complementação</li><li><span class="num">25/11/2025</span> Plano trabalho complementado enviado análise</li><li><span class="num">26/11/2025</span> Plano trabalho aprovado</li><li><span class="num">27/11/2025</span> Plano trabalho complementado em análise</li><li><span class="num">30/12/2025</span> Assinada</li><li><span class="num">23/01/2026</span> Em execução</li></ul></details>
 </section>
 <section class="card" id="fonte">
-  <h2>Conferir na fonte<span class="etq-muni">Rurópolis</span></h2>
+  <h2>Conferir na fonte <span class="etq-muni">Rurópolis</span></h2>
   <p><a class="btn" href="https://portaldatransparencia.gov.br/convenios/982091" rel="noopener">Portal da Transparência</a>
   <a class="btn" href="https://api-publica.transferegov.gestao.gov.br/downloads" rel="noopener">Arquivos abertos do Transferegov</a>
   <a class="btn btn-2" href="convenio-982091.csv" download>Baixar o extrato em CSV</a></p>
@@ -794,11 +793,11 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 <footer class="rodape"><div class="dentro">
   <img class="marca-rodape" src="marca.svg" alt="Prefeitura em Dia: dados, transparência, cidadania" width="300" height="100">
   <div class="colunas">
-    <div><h2>Metodologia<span class="etq-muni">Rurópolis</span></h2>
+    <div><h2>Metodologia</h2>
       <p>Dados coletados de forma automática das fontes oficiais. Nenhum valor é estimado: o que não foi declarado aparece como "não declarado".</p>
       <p>Cada número traz a fonte, o exercício, o período e a data da coleta. <a href="metodologia.html">Como funciona</a>.</p></div>
-    <div><h2>Fontes oficiais<span class="etq-muni">Rurópolis</span></h2><ul><li><a href="https://apidatalake.tesouro.gov.br/docs/siconfi/">SICONFI, Tesouro Nacional</a></li><li><a href="https://www.fnde.gov.br/plataforma-antonieta-de-barros/dados/produtos-de-dados/visualizar/53">SIOPE, FNDE</a></li><li><a href="https://siops.saude.gov.br/">SIOPS, Ministério da Saúde</a></li><li><a href="https://consultafns.saude.gov.br/#/detalhada">Fundo Nacional de Saúde</a></li><li><a href="https://cadprev.previdencia.gov.br/">CADPREV</a></li><li><a href="https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/estatisticas-e-informacoes-dos-rpps">Ministério da Previdência</a></li><li><a href="https://www.diariomunicipal.com.br/famep/">Diário Oficial dos Municípios do Pará</a></li><li><a href="metodologia.html">Portais das Prefeituras</a></li></ul></div>
-    <div><h2>Fale conosco<span class="etq-muni">Rurópolis</span></h2>
+    <div><h2>Fontes oficiais</h2><ul><li><a href="https://apidatalake.tesouro.gov.br/docs/siconfi/">SICONFI, Tesouro Nacional</a></li><li><a href="https://www.fnde.gov.br/plataforma-antonieta-de-barros/dados/produtos-de-dados/visualizar/53">SIOPE, FNDE</a></li><li><a href="https://siops.saude.gov.br/">SIOPS, Ministério da Saúde</a></li><li><a href="https://consultafns.saude.gov.br/#/detalhada">Fundo Nacional de Saúde</a></li><li><a href="https://cadprev.previdencia.gov.br/">CADPREV</a></li><li><a href="https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/estatisticas-e-informacoes-dos-rpps">Ministério da Previdência</a></li><li><a href="https://www.diariomunicipal.com.br/famep/">Diário Oficial dos Municípios do Pará</a></li><li><a href="metodologia.html">Portais das Prefeituras</a></li></ul></div>
+    <div><h2>Fale conosco</h2>
       <p>Dúvidas, correções ou pedidos de informação sobre os dados:</p>
       <p><a class="email" href="metodologia.html#contato" data-u="prefeituraemdia.contato" data-d="gmail.com">prefeituraemdia.contato [arroba] gmail.com</a></p>
       <p><a href="metodologia.html#contato">Antes de escrever</a>.</p></div>
