@@ -358,8 +358,16 @@ details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-wei
 .chave .rot{margin:0;font-size:11.5px;color:var(--texto-3);text-transform:uppercase;letter-spacing:.1em;font-weight:800}
 .chave .num{display:block;margin:8px 0 4px;font-size:30px;line-height:1.05;color:#fff}
 .chave .nota{margin:0;font-size:13px;color:var(--texto-2)}
-.chave.destaque{border-color:var(--at-bd);background:linear-gradient(180deg,rgba(245,158,11,.14),rgba(14,21,36,.85))}
-.chave.destaque .num{color:var(--at-tx)}
+/* caixa destacada = número principal (verde); caixa em alerta = ponto de atenção com motivo (âmbar) */
+.chave.destaque{border-color:rgba(16,185,129,.45);background:linear-gradient(180deg,rgba(16,185,129,.10),rgba(14,21,36,.85))}
+.chave.alerta{border-color:var(--at-bd);background:linear-gradient(180deg,rgba(245,158,11,.14),rgba(14,21,36,.85))}
+.chave.alerta .num{color:var(--at-tx)}
+/* selo com motivo: toca e abre a explicação */
+.selo.tem-motivo{cursor:pointer}
+.pergunta .motivo-curto{display:block;margin-top:4px;font-size:12.5px;color:var(--at-tx)}
+.selo.tem-motivo:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.selo-q{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:2px;border-radius:50%;border:1px solid currentColor;font-size:10.5px;font-weight:800;line-height:1}
+#sigla-pop.motivo strong{text-transform:none}
 .chave .selo-chave{float:right;margin:-2px 0 4px 8px;font-size:11.5px}
 .chave-link{display:block;text-decoration:none;transition:border-color .15s,transform .15s}
 .chave-link:hover,.chave-link:focus-visible{border-color:var(--verde,#10B981);transform:translateY(-1px)}
@@ -627,6 +635,27 @@ main.conteudo:focus{outline:none}
 .arrec-fonte{font-size:13px}
 .arrec-nota{font-size:13.5px;color:var(--texto-2)}
 .arrec-det{margin:6px 0 0}
+/* topo curto da página do município: nome, uma linha de dados, contador e saldo do FUNDEB, e logo os temas */
+.hero-curto{padding-bottom:22px}
+.hero-curto h1{font-size:clamp(32px,4.6vw,50px);margin:0 0 6px}
+.meta-mun{margin:0 0 16px;font-size:13.5px;line-height:1.5;color:var(--texto-3)}
+.arrec-curto{max-width:760px;margin:0}
+.arrec-curto .arrec{padding:14px 18px 12px}
+.arrec-curto .arrec-rot{margin:0 0 2px}
+.arrec-curto .arrec-valor{font-size:clamp(26px,4.4vw,40px);margin:2px 0 8px}
+.arrec-curto .arrec-pe{margin-top:7px}
+.arrec-acoes{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px 18px;margin-top:8px}
+.arrec-acoes .arrec-det{flex:1 1 100%;order:2;margin:0}
+.arrec-acoes .arrec-det:not([open]){flex:0 1 auto;order:0}
+.arrec-acoes .arrec-link{margin:0}
+.arrec-curto .arrec-pausa{margin-top:4px}
+.fundeb-linha{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.35;
+  background:rgba(99,102,241,.12);border:1px solid rgba(129,140,248,.32);color:var(--texto);text-decoration:none}
+.fundeb-linha:hover,.fundeb-linha:focus-visible{border-color:rgba(165,180,252,.8)}
+.fundeb-linha .ic{display:grid;place-items:center;color:#C7D2FE;flex:none}
+.fundeb-linha b{color:#fff}
+.fundeb-linha .vai{margin-left:auto;color:#C7D2FE;flex:none}
+.hero-curto .dica-sigla{margin-top:12px;font-size:12.5px}
 .arrec-det summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--link)}
 .arrec-det .arrec-fonte{border-top:0;padding-top:0;margin-top:6px}
 .arrec-pausa{margin-left:6px;font:inherit;font-weight:700;color:var(--link);background:transparent;border:1px solid var(--borda-2);border-radius:999px;padding:2px 12px;cursor:pointer}
@@ -769,7 +798,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 </section>
 <section class="card" id="dinheiro">
   <h2>Dinheiro <span class="etq-muni">Placas</span></h2>
-  <div class="chaves chaves-aba chaves-3"><div class="chave destaque"><span class="selo atencao selo-chave"><i aria-hidden="true">!</i>Atenção</span><p class="rot">Repasse previsto da União</p><p class="num">R$ 11.522.957,99</p><p class="nota">valor global R$ 11.645.311,80</p></div><div class="chave"><p class="rot">Empenhado pela União</p><p class="num">R$ 1.728.443,70</p><p class="nota">reserva no orçamento federal</p></div><div class="chave"><p class="rot">Liberado para a conta do convênio</p><p class="num">R$ 1.728.443,70</p><p class="nota">última liberação em 10/04/2026</p></div><div class="chave"><p class="rot">Contrapartida depositada</p><p class="num">R$ 5.530,24</p><p class="nota">prevista R$ 122.353,81</p></div><div class="chave"><p class="rot">Saldo na conta do convênio</p><p class="num">R$ 1.403.312,15</p><p class="nota">na carga de 17/12/2026</p></div><div class="chave"><p class="rot">Pago aos fornecedores</p><p class="num">R$ 431.834,21</p><p class="nota">1 pagamento(s)</p></div></div>
+  <div class="chaves chaves-aba chaves-3"><div class="chave destaque"><p class="rot">Repasse previsto da União</p><p class="num">R$ 11.522.957,99</p><p class="nota">valor global R$ 11.645.311,80</p></div><div class="chave"><p class="rot">Empenhado pela União</p><p class="num">R$ 1.728.443,70</p><p class="nota">reserva no orçamento federal</p></div><div class="chave"><p class="rot">Liberado para a conta do convênio</p><p class="num">R$ 1.728.443,70</p><p class="nota">última liberação em 10/04/2026</p></div><div class="chave"><p class="rot">Contrapartida depositada</p><p class="num">R$ 5.530,24</p><p class="nota">prevista R$ 122.353,81</p></div><div class="chave"><p class="rot">Saldo na conta do convênio</p><p class="num">R$ 1.403.312,15</p><p class="nota">na carga de 17/12/2026</p></div><div class="chave"><p class="rot">Pago aos fornecedores</p><p class="num">R$ 431.834,21</p><p class="nota">1 pagamento(s)</p></div></div>
   
   <h3>Liberações da União para a conta do convênio</h3>
   <div class="tabela"><table><thead><tr><th>Data</th><th class=n>Valor</th><th>Documento no SIAFI</th></tr></thead><tbody><tr><td>10/04/2026</td><td class=n>R$ 1.728.443,70</td><td>2026OB001057</td></tr></tbody></table></div>
@@ -923,7 +952,7 @@ document.querySelectorAll('a.email').forEach(function(a){
   var pop=document.getElementById('sigla-pop'),fixa=null;
   function abrirSigla(el){
     var d=SIGLAS[el.getAttribute('data-sigla')];if(!d||!pop)return;
-    pop.textContent='';var b=document.createElement('strong');b.textContent=el.getAttribute('data-sigla')+': '+d[0];
+    pop.textContent='';pop.classList.remove('motivo');var b=document.createElement('strong');b.textContent=el.getAttribute('data-sigla')+': '+d[0];
     var t=document.createElement('span');t.textContent=d[1];pop.appendChild(b);pop.appendChild(t);pop.hidden=false;
     var r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
     pop.style.left=Math.min(window.innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2))+'px';
@@ -938,6 +967,22 @@ document.querySelectorAll('a.email').forEach(function(a){
     el.addEventListener('focus',function(){abrirSigla(el);});
     el.addEventListener('blur',function(){if(fixa!==el)fecharSigla();});
     el.addEventListener('click',function(e){e.stopPropagation();if(fixa===el){fecharSigla();}else{abrirSigla(el);fixa=el;}});
+  });
+  // selos com motivo ("Atenção a quê?"): a mesma caixa das siglas, com o motivo do selo
+  function abrirMotivo(el){
+    if(!pop)return;pop.textContent='';pop.classList.add('motivo');
+    var b=document.createElement('strong');var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll('i,b'),function(x){x.remove();});b.textContent=c.textContent.trim();
+    var t=document.createElement('span');t.textContent=el.getAttribute('data-motivo');pop.appendChild(b);pop.appendChild(t);pop.hidden=false;
+    var r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    pop.style.left=Math.min(window.innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2))+'px';
+    pop.style.top=(r.top-h-10<8?r.bottom+10:r.top-h-10)+'px';
+  }
+  document.querySelectorAll('.selo[data-motivo]').forEach(function(el){
+    function alterna(e){e.preventDefault();e.stopPropagation();if(fixa===el){fecharSigla();}else{abrirMotivo(el);fixa=el;}}
+    el.addEventListener('click',alterna);
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')alterna(e);});
+    el.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!fixa)abrirMotivo(el);});
+    el.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!fixa)fecharSigla();});
   });
   document.addEventListener('click',function(){if(fixa)fecharSigla();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharSigla();});
