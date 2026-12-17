@@ -406,12 +406,19 @@ details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-wei
 .lista-abas .ponto.ok{background:var(--ok-pt)} .lista-abas .ponto.atencao{background:var(--at-pt)}
 .lista-abas .ponto.pend{background:var(--pe-pt)} .lista-abas .ponto.diverg{background:var(--di-pt)} .lista-abas .ponto.info{background:var(--in-pt)}
 .abas.mini.js>.lista-abas{display:flex;flex-wrap:wrap;margin:4px 0 12px}
-/* barra principal: no computador as abas quebram linha em vez de sumir na borda; no celular deslizam para o lado,
-   com um esmaecimento na borda indicando que há mais abas */
+/* barra principal: no computador as abas quebram linha em vez de sumir na borda. No celular, todos os temas ficam à
+   vista em duas colunas, sem faixa que desliza para o lado (o Renato viu que no celular a faixa passava despercebida,
+   17/12/2026); a lista não fica presa no topo, e um botão "Temas" fixo no canto leva de volta a ela */
 @media (min-width:861px){.abas.fixa.js>.lista-abas{flex-wrap:wrap;overflow:visible}
   .abas.fixa .lista-abas button{font-size:14px;padding:8px 14px}}
-@media (max-width:860px){.abas.fixa.js>.lista-abas{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);
-  mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:36px}}
+@media (max-width:860px){.abas.fixa.js>.lista-abas{position:static;scroll-margin-top:84px;display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;padding:14px}
+  .abas.fixa.js>.lista-abas .aba-muni{grid-column:1/-1;padding:0 2px 4px;white-space:normal;font-size:15px}
+  .abas.fixa.js>.lista-abas .aba-muni::before{content:"Escolha o tema · ";color:var(--texto-2);font-weight:600}
+  .abas.fixa .lista-abas button{white-space:normal;text-align:left;justify-content:flex-start;font-size:14px;line-height:1.25;padding:10px 12px;border-radius:12px;min-height:44px}
+  .ir-temas{position:fixed;right:14px;bottom:18px;z-index:20;display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:14.5px;
+    color:#0B1020;background:#fff;border:0;border-radius:999px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer}
+  .ir-temas[hidden]{display:none}}
+@media (min-width:861px){.ir-temas{display:none}}
 .abas.mini .lista-abas button{font-size:13px;padding:6px 12px}
 .painel-aba>.titulo-aba{display:none}
 .abas:not(.js) .painel-aba>.titulo-aba{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;margin:28px 0 8px;color:#fff}
@@ -863,6 +870,11 @@ document.querySelectorAll('a.email').forEach(function(a){
   sels.forEach(function(b){b.addEventListener('click',function(){mostrarExp(b.getAttribute('data-exp'));});});
   if(sels.length)mostrarExp(sels[0].getAttribute('data-exp'));
   window.addEventListener('hashchange',seguir);seguir();
+  // celular: botão "Temas" aparece quando a lista de temas sai da tela e volta até ela
+  var faixa=document.querySelector('.abas.fixa>.lista-abas'),ir=document.querySelector('.ir-temas');
+  if(faixa&&ir&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(e){var r=e[0].boundingClientRect;ir.hidden=e[0].isIntersecting||r.top>0;}).observe(faixa);
+    ir.addEventListener('click',function(){faixa.scrollIntoView({block:'start'});});}
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click',function(){setTimeout(seguir,0);});});
   // menu do celular
