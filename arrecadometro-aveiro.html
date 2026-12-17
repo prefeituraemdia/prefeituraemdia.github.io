@@ -162,6 +162,7 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .hero .dentro{position:relative;z-index:1}
 .selo-topo{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--acento-2);background:rgba(16,185,129,.08);
   border:1px solid rgba(16,185,129,.35);border-radius:999px;padding:6px 14px 6px 12px;margin:0 0 22px}
+.coleta-velha{color:var(--texto-3);font-weight:400;white-space:nowrap}
 .selo-topo i{width:7px;height:7px;border-radius:50%;background:var(--ok-pt);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
 .hero h1{font-weight:800;font-size:clamp(40px,6.4vw,72px);line-height:1.06;letter-spacing:-.015em;word-spacing:.04em;margin:0 0 20px;text-wrap:balance;color:#fff}
 .hero h1 .destaque{color:var(--acento-2)}
@@ -196,7 +197,12 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .exp-grupo+.exp-grupo{margin-top:22px}
 .exp-grupo[hidden]{display:none}
 .exp-grupo h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
-.js .exp-grupo h3{display:none}
+.js .exp-grupo h3,.js details.exp-grupo>summary{display:none}
+details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
+/* celular: o primeiro número (arrecadômetro) logo depois da escolha do município, antes dos temas */
+@media (max-width:760px){.hero-inicio>.dentro{display:flex;flex-direction:column}
+  .hero-inicio .intro{order:1}.hero-inicio .arrecadometro{order:2}.hero-inicio .explorar{order:3;margin-top:8px}
+  .hero-inicio .legenda{order:4}.hero-inicio .publicos-topo{order:5;margin-top:24px}}
 .perguntas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:0;padding:0;list-style:none}
 .pergunta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;height:100%;box-sizing:border-box;
   background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:15px 16px;text-decoration:none;color:inherit;
@@ -706,10 +712,10 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <section class="arrecadometro" aria-label="Arrecadômetro">
     <div class="arrec-grade um"><div class="arrec" data-arrec data-meta="111926383.01" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Aveiro">
       <div class="arrec-cab"><p class="arrec-muni"><small>Prefeitura de</small>Aveiro</p><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>107.336.767,82</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.899%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>107.431.853,07</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.984%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 111,9 mi</b></span>
-        <span data-pct class="num">95,9% do ano</span>
+        <span data-pct class="num">96,0% do ano</span>
         <span>cerca de <b class="num">R$ 3,55</b> por segundo, <b class="num">R$ 13 mil</b> por hora e <b class="num">R$ 307 mil</b> por dia</span></p>
       <p class="arrec-fonte">Fonte: <abbr class="sigla" title="Lei Orçamentária Anual" data-sigla="LOA" tabindex="0">LOA</abbr> de 2026.</p>
       <details class="arrec-det"><summary>Ver fonte e metodologia<span class="sr-only"> do arrecadômetro de Aveiro</span></summary>
@@ -815,7 +821,7 @@ document.querySelectorAll('a.email').forEach(function(a){
   var sels=[].slice.call(document.querySelectorAll('[data-exp]'));
   function mostrarExp(v){
     sels.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-exp')===v?'true':'false');});
-    document.querySelectorAll('[data-exp-grupo]').forEach(function(g){g.hidden=g.getAttribute('data-exp-grupo')!==v;});
+    document.querySelectorAll('[data-exp-grupo]').forEach(function(g){g.hidden=g.getAttribute('data-exp-grupo')!==v;if(!g.hidden&&g.tagName==='DETAILS')g.open=true;});
   }
   sels.forEach(function(b){b.addEventListener('click',function(){mostrarExp(b.getAttribute('data-exp'));});});
   if(sels.length)mostrarExp(sels[0].getAttribute('data-exp'));
@@ -827,13 +833,12 @@ document.querySelectorAll('a.email').forEach(function(a){
   if(menu&&nav)menu.addEventListener('click',function(){
     var aberto=nav.classList.toggle('aberto');menu.setAttribute('aria-expanded',aberto?'true':'false');});
   // município escolhido (seletor do topo e filtro do painel andam juntos e a escolha fica guardada no aparelho)
-  var expSel=document.querySelector('.exp-sel');
   function filtrar(v,guardar){
     document.querySelectorAll('[data-filtro]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-filtro')===v?'true':'false');});
     document.querySelectorAll('[data-muni]').forEach(function(c){c.hidden=!(v==='todos'||c.getAttribute('data-muni')===v);});
     document.querySelectorAll('.arrec-grade').forEach(function(g){
       g.classList.toggle('um',[].filter.call(g.children,function(c){return !c.hidden;}).length===1);});
-    if(sels.length){if(v!=='todos')mostrarExp(v);if(expSel)expSel.hidden=v!=='todos';}
+    if(sels.length&&v!=='todos')mostrarExp(v);  // o seletor dos temas fica sempre à vista
     if(guardar)try{localStorage.setItem('pd-municipio',v);}catch(e){}
   }
   var filtros=[].slice.call(document.querySelectorAll('[data-filtro]'));

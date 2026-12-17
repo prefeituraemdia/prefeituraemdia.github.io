@@ -162,6 +162,7 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .hero .dentro{position:relative;z-index:1}
 .selo-topo{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--acento-2);background:rgba(16,185,129,.08);
   border:1px solid rgba(16,185,129,.35);border-radius:999px;padding:6px 14px 6px 12px;margin:0 0 22px}
+.coleta-velha{color:var(--texto-3);font-weight:400;white-space:nowrap}
 .selo-topo i{width:7px;height:7px;border-radius:50%;background:var(--ok-pt);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
 .hero h1{font-weight:800;font-size:clamp(40px,6.4vw,72px);line-height:1.06;letter-spacing:-.015em;word-spacing:.04em;margin:0 0 20px;text-wrap:balance;color:#fff}
 .hero h1 .destaque{color:var(--acento-2)}
@@ -196,7 +197,12 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .exp-grupo+.exp-grupo{margin-top:22px}
 .exp-grupo[hidden]{display:none}
 .exp-grupo h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
-.js .exp-grupo h3{display:none}
+.js .exp-grupo h3,.js details.exp-grupo>summary{display:none}
+details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
+/* celular: o primeiro número (arrecadômetro) logo depois da escolha do município, antes dos temas */
+@media (max-width:760px){.hero-inicio>.dentro{display:flex;flex-direction:column}
+  .hero-inicio .intro{order:1}.hero-inicio .arrecadometro{order:2}.hero-inicio .explorar{order:3;margin-top:8px}
+  .hero-inicio .legenda{order:4}.hero-inicio .publicos-topo{order:5;margin-top:24px}}
 .perguntas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:0;padding:0;list-style:none}
 .pergunta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;height:100%;box-sizing:border-box;
   background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:15px 16px;text-decoration:none;color:inherit;
@@ -706,12 +712,12 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <section class="arrecadometro" aria-label="Arrecadômetro">
     <div class="arrec-grade um"><div class="arrec" data-arrec data-meta="285193707.60" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Rurópolis">
       <div class="arrec-cab"><p class="arrec-muni"><small>Prefeitura de</small>Rurópolis</p><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>273.499.145,08</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.899%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>273.741.413,21</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.984%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 285,2 mi</b></span>
-        <span data-pct class="num">95,9% do ano</span>
+        <span data-pct class="num">96,0% do ano</span>
         <span>cerca de <b class="num">R$ 9,04</b> por segundo, <b class="num">R$ 33 mil</b> por hora e <b class="num">R$ 781 mil</b> por dia</span></p>
-      <p class="arrec-fonte">Fonte: <abbr class="sigla" title="Lei Orçamentária Anual" data-sigla="LOA" tabindex="0">LOA</abbr> de 2026 e 2 leis de crédito adicional.</p>
+      <p class="arrec-fonte">Fonte: <abbr class="sigla" title="Lei Orçamentária Anual" data-sigla="LOA" tabindex="0">LOA</abbr> de 2026 e 2 leis de crédito adicional. Coleta em 24/11/2026 <span class="coleta-velha">(última coleta há 23 dias)</span>.</p>
       <details class="arrec-det"><summary>Ver fonte e metodologia<span class="sr-only"> do arrecadômetro de Rurópolis</span></summary>
         <p class="arrec-fonte"><abbr class="sigla" title="Lei Orçamentária Anual" data-sigla="LOA">LOA</abbr>, Lei nº 502/2025, de 12/12/2025 (R$ 213,3 mi) + Lei nº 511/2026 (R$ 3,0 mi) + Lei nº 523/2026 (R$ 68,9 mi).<br>Arrecadação efetiva declarada até 31/08/2026: <b class="num">R$ 162,1 mi</b>. Esse valor chega com atraso: depende de a contabilidade da Prefeitura registrar as receitas e enviar o <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO" tabindex="0">RREO</abbr> ao <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI" tabindex="0">SICONFI</abbr>, e o último <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> de 2026 entregue por Rurópolis é o do 4º bimestre.</p></details>
       
@@ -726,51 +732,51 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
     <p class="secao-sub">As 8 áreas com mais recursos e as demais somadas. Cada contador corre no mesmo ritmo do orçamento total.</p>
     <div class="arrec-grade areas"><div class="arrec area" data-arrec data-meta="133616859.60" data-ano="2026" role="group" aria-label="Educação, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Educação</span><span class="area-pct num">46,9% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>128.137.809,13</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.899%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>128.251.314,81</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.984%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 133,6 mi</b></span><span>cerca de <b class="num">R$ 4,24</b> por segundo, <b class="num">R$ 15 mil</b> por hora e <b class="num">R$ 366 mil</b> por dia</span></p><p class="area-det"><abbr class="sigla" title="Lei Orçamentária Anual" data-sigla="LOA">LOA</abbr> R$ 61,7 mi + Lei nº 511/2026 R$ 3,0 mi + Lei nº 523/2026 R$ 68,9 mi</p>
     </div><div class="arrec area" data-arrec data-meta="44137298.00" data-ano="2026" role="group" aria-label="Saúde, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Saúde</span><span class="area-pct num">15,5% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>42.327.417,99</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.899%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>42.364.912,02</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.984%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 44,1 mi</b></span><span>cerca de <b class="num">R$ 1,40</b> por segundo, <b class="num">R$ 5,0 mil</b> por hora e <b class="num">R$ 121 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="32555281.31" data-ano="2026" role="group" aria-label="Administração, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Administração</span><span class="area-pct num">11,4% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>31.220.329,79</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.899%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>31.247.985,06</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.984%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 32,6 mi</b></span><span>cerca de <b class="num">R$ 1,03</b> por segundo, <b class="num">R$ 3,7 mil</b> por hora e <b class="num">R$ 89 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="20035806.00" data-ano="2026" role="group" aria-label="Urbanismo, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Urbanismo</span><span class="area-pct num">7,0% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>19.214.224,11</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.899%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>19.231.244,25</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.984%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 20,0 mi</b></span><span>cerca de <b class="num">R$ 0,64</b> por segundo, <b class="num">R$ 2,3 mil</b> por hora e <b class="num">R$ 55 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="16188980.00" data-ano="2026" role="group" aria-label="Previdência Social, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Previdência Social</span><span class="area-pct num">5,7% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>15.525.139,83</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.899%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>15.538.892,15</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.984%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 16,2 mi</b></span><span>cerca de <b class="num">R$ 0,51</b> por segundo, <b class="num">R$ 1,8 mil</b> por hora e <b class="num">R$ 44 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="6957150.69" data-ano="2026" role="group" aria-label="Câmara Municipal (função Legislativa), Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Câmara Municipal (função Legislativa)</span><span class="area-pct num">2,4% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>6.671.867,98</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.899%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>6.677.777,98</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.984%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 7,0 mi</b></span><span>cerca de <b class="num">R$ 0,22</b> por segundo, <b class="num">R$ 794,20</b> por hora e <b class="num">R$ 19 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="6770000.00" data-ano="2026" role="group" aria-label="Transporte, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Transporte</span><span class="area-pct num">2,4% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>6.492.391,53</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.899%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>6.498.142,55</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.984%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 6,8 mi</b></span><span>cerca de <b class="num">R$ 0,21</b> por segundo, <b class="num">R$ 772,83</b> por hora e <b class="num">R$ 19 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="6162000.00" data-ano="2026" role="group" aria-label="Assistência Social, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Assistência Social</span><span class="area-pct num">2,2% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>5.909.322,99</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.899%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>5.914.557,52</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.984%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 6,2 mi</b></span><span>cerca de <b class="num">R$ 0,20</b> por segundo, <b class="num">R$ 703,42</b> por hora e <b class="num">R$ 17 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="18770332.00" data-ano="2026" role="group" aria-label="Demais áreas, Rurópolis">
       <div class="arrec-cab"><span class="area-nome">Demais áreas</span><span class="area-pct num">6,6% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>18.000.641,73</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.899%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>18.016.586,87</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:95.984%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 18,8 mi</b></span><span>cerca de <b class="num">R$ 0,60</b> por segundo, <b class="num">R$ 2,1 mil</b> por hora e <b class="num">R$ 51 mil</b> por dia</span></p><details class="area-lista"><summary>Ver cada área (9)</summary><ul><li><span>Saneamento</span><span class="num">R$ 4,7 mi</span><span class="num pct">1,6%</span></li><li><span>Energia</span><span class="num">R$ 3,8 mi</span><span class="num pct">1,3%</span></li><li><span>Agricultura</span><span class="num">R$ 3,4 mi</span><span class="num pct">1,2%</span></li><li><span>Reserva de Contingência</span><span class="num">R$ 1,7 mi</span><span class="num pct">0,6%</span></li><li><span>Gestão Ambiental</span><span class="num">R$ 1,6 mi</span><span class="num pct">0,6%</span></li><li><span>Cultura</span><span class="num">R$ 1,4 mi</span><span class="num pct">0,5%</span></li><li><span>Desporto e Lazer</span><span class="num">R$ 933 mil</span><span class="num pct">0,3%</span></li><li><span>Ciência e Tecnologia</span><span class="num">R$ 726 mil</span><span class="num pct">0,3%</span></li><li><span>Habitação</span><span class="num">R$ 440 mil</span><span class="num pct">0,2%</span></li></ul></details>
     </div></div>
-    <p class="arrec-nota">Valores por área: <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 02 do 4º bimestre de 2026 (<abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>), dotação inicial por função de governo, coleta em 30/11/2026, mais os créditos adicionais das leis posteriores, na área indicada
+    <p class="arrec-nota">Valores por área: <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr> Anexo 02 do 4º bimestre de 2026 (<abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>), dotação inicial por função de governo, coleta em 30/11/2026 <span class="coleta-velha">(última coleta há 17 dias)</span>, mais os créditos adicionais das leis posteriores, na área indicada
     na própria lei. As áreas seguem a classificação por função de governo (Educação, Saúde, Administração e outras), a mesma dos
     relatórios oficiais; uma secretaria pode atuar em mais de uma função. Remanejamentos feitos por decreto só aparecem quando a
     Prefeitura os declara no <abbr class="sigla" title="Relatório Resumido da Execução Orçamentária" data-sigla="RREO">RREO</abbr>.</p>
@@ -865,7 +871,7 @@ document.querySelectorAll('a.email').forEach(function(a){
   var sels=[].slice.call(document.querySelectorAll('[data-exp]'));
   function mostrarExp(v){
     sels.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-exp')===v?'true':'false');});
-    document.querySelectorAll('[data-exp-grupo]').forEach(function(g){g.hidden=g.getAttribute('data-exp-grupo')!==v;});
+    document.querySelectorAll('[data-exp-grupo]').forEach(function(g){g.hidden=g.getAttribute('data-exp-grupo')!==v;if(!g.hidden&&g.tagName==='DETAILS')g.open=true;});
   }
   sels.forEach(function(b){b.addEventListener('click',function(){mostrarExp(b.getAttribute('data-exp'));});});
   if(sels.length)mostrarExp(sels[0].getAttribute('data-exp'));
@@ -877,13 +883,12 @@ document.querySelectorAll('a.email').forEach(function(a){
   if(menu&&nav)menu.addEventListener('click',function(){
     var aberto=nav.classList.toggle('aberto');menu.setAttribute('aria-expanded',aberto?'true':'false');});
   // município escolhido (seletor do topo e filtro do painel andam juntos e a escolha fica guardada no aparelho)
-  var expSel=document.querySelector('.exp-sel');
   function filtrar(v,guardar){
     document.querySelectorAll('[data-filtro]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-filtro')===v?'true':'false');});
     document.querySelectorAll('[data-muni]').forEach(function(c){c.hidden=!(v==='todos'||c.getAttribute('data-muni')===v);});
     document.querySelectorAll('.arrec-grade').forEach(function(g){
       g.classList.toggle('um',[].filter.call(g.children,function(c){return !c.hidden;}).length===1);});
-    if(sels.length){if(v!=='todos')mostrarExp(v);if(expSel)expSel.hidden=v!=='todos';}
+    if(sels.length&&v!=='todos')mostrarExp(v);  // o seletor dos temas fica sempre à vista
     if(guardar)try{localStorage.setItem('pd-municipio',v);}catch(e){}
   }
   var filtros=[].slice.call(document.querySelectorAll('[data-filtro]'));

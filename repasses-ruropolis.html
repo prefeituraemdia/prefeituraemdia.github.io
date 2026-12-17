@@ -162,6 +162,7 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .hero .dentro{position:relative;z-index:1}
 .selo-topo{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--acento-2);background:rgba(16,185,129,.08);
   border:1px solid rgba(16,185,129,.35);border-radius:999px;padding:6px 14px 6px 12px;margin:0 0 22px}
+.coleta-velha{color:var(--texto-3);font-weight:400;white-space:nowrap}
 .selo-topo i{width:7px;height:7px;border-radius:50%;background:var(--ok-pt);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
 .hero h1{font-weight:800;font-size:clamp(40px,6.4vw,72px);line-height:1.06;letter-spacing:-.015em;word-spacing:.04em;margin:0 0 20px;text-wrap:balance;color:#fff}
 .hero h1 .destaque{color:var(--acento-2)}
@@ -196,7 +197,12 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .exp-grupo+.exp-grupo{margin-top:22px}
 .exp-grupo[hidden]{display:none}
 .exp-grupo h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
-.js .exp-grupo h3{display:none}
+.js .exp-grupo h3,.js details.exp-grupo>summary{display:none}
+details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
+/* celular: o primeiro número (arrecadômetro) logo depois da escolha do município, antes dos temas */
+@media (max-width:760px){.hero-inicio>.dentro{display:flex;flex-direction:column}
+  .hero-inicio .intro{order:1}.hero-inicio .arrecadometro{order:2}.hero-inicio .explorar{order:3;margin-top:8px}
+  .hero-inicio .legenda{order:4}.hero-inicio .publicos-topo{order:5;margin-top:24px}}
 .perguntas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:0;padding:0;list-style:none}
 .pergunta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;height:100%;box-sizing:border-box;
   background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:15px 16px;text-decoration:none;color:inherit;
@@ -728,7 +734,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   registrou (receita menos dedução) e como a Secretaria da Fazenda do Pará informa que creditou. Diferenças pequenas de um mês
   para outro costumam ser de data de registro.</p>
   <p class="fonte">Fontes: <a href="https://siconfi.tesouro.gov.br/" rel="noopener">SICONFI</a>, Matriz de Saldos Contábeis (<abbr class="sigla" title="Matriz de Saldos Contábeis" data-sigla="MSC" tabindex="0">MSC</abbr>) da Prefeitura, receita
-  realizada e dedução para o <abbr class="sigla" title="Fundo de Manutenção e Desenvolvimento da Educação Básica" data-sigla="FUNDEB">FUNDEB</abbr>; o valor do mês é o acumulado do mês menos o do mês anterior; coleta em 30/11/2026.
+  realizada e dedução para o <abbr class="sigla" title="Fundo de Manutenção e Desenvolvimento da Educação Básica" data-sigla="FUNDEB">FUNDEB</abbr>; o valor do mês é o acumulado do mês menos o do mês anterior; coleta em 30/11/2026 <span class="coleta-velha">(última coleta há 17 dias)</span>.
   ICMS pela SEFA: <a href="https://antigo.sefa.pa.gov.br/69-receitas-despesas/tesouro-estadual/18415-rec-mu" rel="noopener">Secretaria da Fazenda do Pará, Repasse de ICMS aos Municípios</a>, tabelas semestrais (valores já deduzidos os 20% do <abbr class="sigla" title="Fundo de Manutenção e Desenvolvimento da Educação Básica" data-sigla="FUNDEB">FUNDEB</abbr>); cópia das páginas salva em 15/12/2026.</p>
 </section></div>
 </main>
@@ -811,7 +817,7 @@ document.querySelectorAll('a.email').forEach(function(a){
   var sels=[].slice.call(document.querySelectorAll('[data-exp]'));
   function mostrarExp(v){
     sels.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-exp')===v?'true':'false');});
-    document.querySelectorAll('[data-exp-grupo]').forEach(function(g){g.hidden=g.getAttribute('data-exp-grupo')!==v;});
+    document.querySelectorAll('[data-exp-grupo]').forEach(function(g){g.hidden=g.getAttribute('data-exp-grupo')!==v;if(!g.hidden&&g.tagName==='DETAILS')g.open=true;});
   }
   sels.forEach(function(b){b.addEventListener('click',function(){mostrarExp(b.getAttribute('data-exp'));});});
   if(sels.length)mostrarExp(sels[0].getAttribute('data-exp'));
@@ -823,13 +829,12 @@ document.querySelectorAll('a.email').forEach(function(a){
   if(menu&&nav)menu.addEventListener('click',function(){
     var aberto=nav.classList.toggle('aberto');menu.setAttribute('aria-expanded',aberto?'true':'false');});
   // município escolhido (seletor do topo e filtro do painel andam juntos e a escolha fica guardada no aparelho)
-  var expSel=document.querySelector('.exp-sel');
   function filtrar(v,guardar){
     document.querySelectorAll('[data-filtro]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-filtro')===v?'true':'false');});
     document.querySelectorAll('[data-muni]').forEach(function(c){c.hidden=!(v==='todos'||c.getAttribute('data-muni')===v);});
     document.querySelectorAll('.arrec-grade').forEach(function(g){
       g.classList.toggle('um',[].filter.call(g.children,function(c){return !c.hidden;}).length===1);});
-    if(sels.length){if(v!=='todos')mostrarExp(v);if(expSel)expSel.hidden=v!=='todos';}
+    if(sels.length&&v!=='todos')mostrarExp(v);  // o seletor dos temas fica sempre à vista
     if(guardar)try{localStorage.setItem('pd-municipio',v);}catch(e){}
   }
   var filtros=[].slice.call(document.querySelectorAll('[data-filtro]'));
