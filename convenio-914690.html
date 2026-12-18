@@ -221,6 +221,7 @@ details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-wei
   .js .explorar .exp-grupo h3{display:block;margin-bottom:8px}
   .hero-inicio .perguntas,.hero-inicio .perguntas.destaques{grid-template-columns:1fr 1fr;gap:8px}
   .hero-inicio .perguntas.destaques{margin-bottom:8px}
+  .hero-inicio .perguntas>li:last-child:nth-child(odd){grid-column:1/-1}
   .hero-inicio .pergunta,.hero-inicio .pergunta.destaque{grid-template-columns:1fr;align-content:start;gap:6px;padding:11px 12px}
   .hero-inicio .pergunta .ic,.hero-inicio .pergunta.destaque .ic{width:30px;height:30px;border-radius:9px}
   .hero-inicio .pergunta .ic svg{width:17px;height:17px}
@@ -682,6 +683,12 @@ main.conteudo:focus{outline:none}
 .fundeb-linha b{color:#fff}
 .fundeb-linha .vai{margin-left:auto;color:#C7D2FE;flex:none}
 .hero-curto .dica-sigla{margin-top:12px;font-size:12.5px}
+/* porcentagem do ano e ritmo na mesma linha, logo abaixo da barra, sem passar da largura dela */
+.arrec-linha{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;margin:7px 0 0;font-size:min(12.5px,3.2vw);color:var(--texto-3)}
+.arrec-linha [data-pct]{color:var(--texto-2)}
+.ritmo-curto{white-space:nowrap}
+.arrec-linha .num,.ritmo-curto b{font-family:inherit;letter-spacing:0}
+.ritmo-curto b{color:var(--texto-2);font-weight:600}
 .arrec-det summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--link)}
 .arrec-det .arrec-fonte{border-top:0;padding-top:0;margin-top:6px}
 .arrec-pausa{margin-left:6px;font:inherit;font-weight:700;color:var(--link);background:transparent;border:1px solid var(--borda-2);border-radius:999px;padding:2px 12px;cursor:pointer}

@@ -221,6 +221,7 @@ details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-wei
   .js .explorar .exp-grupo h3{display:block;margin-bottom:8px}
   .hero-inicio .perguntas,.hero-inicio .perguntas.destaques{grid-template-columns:1fr 1fr;gap:8px}
   .hero-inicio .perguntas.destaques{margin-bottom:8px}
+  .hero-inicio .perguntas>li:last-child:nth-child(odd){grid-column:1/-1}
   .hero-inicio .pergunta,.hero-inicio .pergunta.destaque{grid-template-columns:1fr;align-content:start;gap:6px;padding:11px 12px}
   .hero-inicio .pergunta .ic,.hero-inicio .pergunta.destaque .ic{width:30px;height:30px;border-radius:9px}
   .hero-inicio .pergunta .ic svg{width:17px;height:17px}
@@ -682,6 +683,12 @@ main.conteudo:focus{outline:none}
 .fundeb-linha b{color:#fff}
 .fundeb-linha .vai{margin-left:auto;color:#C7D2FE;flex:none}
 .hero-curto .dica-sigla{margin-top:12px;font-size:12.5px}
+/* porcentagem do ano e ritmo na mesma linha, logo abaixo da barra, sem passar da largura dela */
+.arrec-linha{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;margin:7px 0 0;font-size:min(12.5px,3.2vw);color:var(--texto-3)}
+.arrec-linha [data-pct]{color:var(--texto-2)}
+.ritmo-curto{white-space:nowrap}
+.arrec-linha .num,.ritmo-curto b{font-family:inherit;letter-spacing:0}
+.ritmo-curto b{color:var(--texto-2);font-weight:600}
 .arrec-det summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--link)}
 .arrec-det .arrec-fonte{border-top:0;padding-top:0;margin-top:6px}
 .arrec-pausa{margin-left:6px;font:inherit;font-weight:700;color:var(--link);background:transparent;border:1px solid var(--borda-2);border-radius:999px;padding:2px 12px;cursor:pointer}
@@ -814,9 +821,11 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   · Regime Próprio de Previdência · <abbr class="sigla" title="Certificado de Regularidade Previdenciária" data-sigla="CRP" tabindex="0">CRP</abbr> vencido desde 15/01/2013</p>
   <section class="arrecadometro arrec-curto" aria-label="Arrecadômetro"><div class="arrec" data-arrec data-meta="285193707.60" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Rurópolis">
       <span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span>
-      <p class="arrec-valor num" data-valor><small>R$</small>274.142.167,04</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.125%"></i></div>
-      <p class="arrec-pe"><span data-pct class="num">96,1% do ano</span><span>Orçamento do ano: <b class="num">R$ 285,2 mi</b></span></p>
+      <p class="arrec-valor num" data-valor><small>R$</small>274.159.617,34</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.131%"></i></div>
+      <p class="arrec-linha" aria-label="Ritmo: cerca de R$ 9,04 por segundo, R$ 33 mil por hora e R$ 781 mil por dia"><span data-pct class="num">96,1% do ano</span>
+        <span class="ritmo-curto" aria-hidden="true">R$ <b class="num">543</b>/min · <b class="num">32,6 mil</b>/h · <b class="num">781 mil</b>/dia</span></p>
+      <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 285,2 mi</b></span></p>
       <a class="fundeb-linha" href="ruropolis.html#edu-fundeb"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span>Saldo do FUNDEB: <b class="num">R$ 10,5 mi</b> em 15/12/2026, no Banco do Brasil</span><span class="vai" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
       <div class="arrec-acoes"><details class="arrec-det"><summary>Como é calculado<span class="sr-only"> o arrecadômetro de Rurópolis</span></summary>
         <p class="arrec-fonte">Estimativa: o orçamento do ano (lei orçamentária mais os créditos adicionais aprovados por lei com recurso novo) distribuído por igual entre 1º de janeiro e 31 de dezembro, no horário de Brasília. Não é a arrecadação efetiva, que entra em ritmo diferente ao longo dos meses.</p>
