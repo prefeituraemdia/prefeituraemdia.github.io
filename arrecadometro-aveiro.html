@@ -416,6 +416,14 @@ details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-wei
 .chave-link .nota+.nota{margin-top:4px}
 .chave-link .nota b{color:#fff;font-weight:700}
 .chave-link .ir{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--verde,#10B981)}
+/* saldo do FUNDEB: a caixa principal da subaba, na cor do FUNDEB (o âmbar é a cor de "Atenção" no site) */
+.chaves-aba .chave-saldo{border:2px solid #A5B4FC;background:linear-gradient(160deg,rgba(99,102,241,.34),var(--card-2) 75%);
+  box-shadow:0 0 0 4px rgba(129,140,248,.2),0 0 28px rgba(129,140,248,.28),var(--sombra)}
+.chave-saldo .rot{color:#C7D2FE}
+.chaves-aba .chave-saldo .num{color:#fff;font-weight:800}
+.chave-saldo .ir{color:#C7D2FE;white-space:nowrap}
+.chave-saldo:hover,.chave-saldo:focus-visible{border-color:#C7D2FE}
+@media (max-width:700px){.chaves-fundeb .chave-saldo{order:-1}}  /* no celular, o saldo abre a lista de caixas */
 .glossario{margin:6px 0 14px;padding-left:18px;color:var(--texto-2);font-size:14px;line-height:1.5}
 .glossario li{margin:0 0 6px}
 .chaves-aba{margin:6px 0 22px}
@@ -710,6 +718,17 @@ main.conteudo:focus{outline:none}
 .fundeb-linha .ic{display:grid;place-items:center;color:#C7D2FE;flex:none}
 .fundeb-linha b{color:#fff}
 .fundeb-linha .vai{margin-left:auto;color:#C7D2FE;flex:none}
+.topo-mun>.fundeb-caixa{display:none}
+@media (min-width:1000px){
+  .topo-mun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+  .topo-mun>.arrec-curto{max-width:none;margin:0;display:flex}
+  .topo-mun>.arrec-curto>.arrec{flex:1}
+  .topo-mun .fundeb-linha{display:none}
+  .topo-mun>.fundeb-caixa{display:grid;align-content:center;gap:8px 16px;padding:18px 22px;border-color:rgba(165,180,252,.55)}
+  .topo-mun>.fundeb-caixa .val{font-size:clamp(28px,3vw,40px)}
+  .topo-mun>.fundeb-caixa .ic{width:52px;height:52px}
+  .topo-mun>.fundeb-caixa .det{font-size:13.5px;line-height:1.5}
+}
 .hero-curto .dica-sigla{margin-top:12px;font-size:12.5px}
 /* porcentagem do ano e ritmo na mesma linha, logo abaixo da barra, sem passar da largura dela */
 .arrec-linha{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;margin:7px 0 0;font-size:min(12.5px,3.2vw);color:var(--texto-3)}
@@ -850,8 +869,8 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <section class="arrecadometro" aria-label="Arrecadômetro">
     <div class="arrec-grade um"><div class="arrec" data-arrec data-meta="111926383.01" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Aveiro">
       <div class="arrec-cab"><p class="arrec-muni"><small>Prefeitura de</small>Aveiro</p><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>107.780.924,72</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.296%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>107.784.718,05</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.300%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 111,9 mi</b></span>
         <span data-pct class="num">96,3% do ano</span>
         <span>cerca de <b class="num">R$ 3,55</b> por segundo, <b class="num">R$ 13 mil</b> por hora e <b class="num">R$ 307 mil</b> por dia</span></p>
