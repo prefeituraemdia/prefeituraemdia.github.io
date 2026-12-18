@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
+:root{--mun-4:#2EC4A0;--mun-5:#E3B341;--mun-6:#EC6FA9;--mun-7:#4FC3F7;--mun-8:#A3D977;--mun-9:#F26D6D;--mun-10:#C9A27E;--mun-11:#8EA4D2;--mun-12:#E8ECF4}
 :root{color-scheme:light;--surface-1:#fcfcfb;--page:#f9f9f7;--text-primary:#0b0b0b;--text-secondary:#52514e;--muted:#6b6a65;
 --grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,.10);--series-1:#2a78d6;--series-2:#eb6834;--series-3:#1baf7a;--series-4:#eda100;--series-5:#8a5cd6;
 --good:#0ca30c;--warning:#fab219;--serious:#ec835a;--critical:#d03b3b;--good-bg:#e3f4e3;--warning-bg:#fdf1d6;--serious-bg:#fbe6dd;--critical-bg:#f8e0e0;--neutro-bg:#efeee9}
@@ -115,6 +116,7 @@ footer a{color:var(--text-secondary)}
   --page:var(--bg); --surface-1:var(--card); --text-primary:var(--texto); --text-secondary:var(--texto-2); --muted:var(--texto-3);
   --grid:rgba(148,163,184,.12); --axis:#5B6478; --border:var(--borda);
   --series-1:#5B8DEF; --series-2:#F08A4B; --series-3:#2EC4A0; --series-4:#E3B341; --series-5:#B48CF2;
+  --mun-4:#2EC4A0; --mun-5:#E3B341; --mun-6:#EC6FA9; --mun-7:#4FC3F7; --mun-8:#A3D977; --mun-9:#F26D6D; --mun-10:#C9A27E; --mun-11:#8EA4D2; --mun-12:#E8ECF4;
   --good:#10B981; --warning:#F59E0B; --serious:#818CF8; --critical:#EF4444;
   --good-bg:var(--ok-bg); --warning-bg:var(--at-bg); --serious-bg:var(--di-bg); --critical-bg:var(--pe-bg); --neutro-bg:var(--in-bg)}
 *{box-sizing:border-box}
@@ -193,17 +195,30 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .exp-cab{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:0 0 16px}
 .exp-cab h2{margin:0;font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.03em;color:#fff}
 .exp-sel{display:none}
-.js .exp-sel{display:inline-flex}
+.js .exp-sel{display:inline-flex;align-items:center;gap:10px}
+.exp-sel .rot{font-family:var(--f-num);font-size:12.5px;font-weight:600;color:var(--texto-2);text-transform:uppercase;letter-spacing:.1em}
+/* lista suspensa de município (celular no topo; assuntos em qualquer tela) */
+.sel-muni,.exp-sel select{font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2334D399' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;
+  border:1px solid var(--borda-2);border-radius:12px;padding:10px 40px 10px 14px;appearance:none;-webkit-appearance:none;cursor:pointer;min-width:220px}
+.sel-muni:focus-visible,.exp-sel select:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.sel-muni{display:none}
+.escolha .ir-comparar{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--link);text-decoration:none}
+.escolha .ir-comparar:hover{text-decoration:underline}
+@media (max-width:760px){.segmentado.lista-munis{display:none}.sel-muni{display:block;width:100%}.escolha .rot{width:100%}}
+/* painéis: no computador todos, com o escolhido em destaque; no celular só o escolhido */
+.paineis li.escolhido .painel-card{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento) inset}
+@media (max-width:760px){.js .paineis li[data-painel]:not(.escolhido){display:none}}
+.publico .destinos a[data-muni]{margin-right:8px}
 .exp-grupo+.exp-grupo{margin-top:22px}
 .exp-grupo[hidden]{display:none}
 .exp-grupo h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
-.js .exp-grupo h3,.js details.exp-grupo>summary{display:none}
+.js .exp-grupo h3,.js details.exp-grupo>summary,details.exp-grupo h3{display:none}
 details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
 /* celular: o primeiro número (arrecadômetro) logo depois da escolha do município, antes dos temas */
 /* celular: início curto (pedido do Renato, 17/12/2026: os assuntos só começavam depois de duas telas). Ordem: apresentação
    enxuta, assuntos em duas colunas, arrecadômetro curto do município escolhido, painéis, legenda e "Para quem é" */
 .arrec-celular{display:none}
-.arrec-celular>div:not([hidden])~div:not([hidden]){display:none}  /* com "Comparar todos", só o primeiro */
+.arrec-celular>div:not([hidden])~div:not([hidden]){display:none}  /* sem JavaScript, só o primeiro */
 @media (max-width:760px){.hero-inicio>.dentro{display:flex;flex-direction:column}
   .hero-inicio .intro{order:1;margin-bottom:18px}.hero-inicio .explorar{display:contents}
   .hero-inicio .arrec-celular{order:4;display:block;margin-top:22px}.hero-inicio>.dentro>.arrecadometro{display:none}
@@ -526,6 +541,17 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
 .legenda-status{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--texto-2);margin:4px 0 8px}
 .legenda-status>span{display:inline-flex;align-items:center;gap:6px}
 .legenda-status i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cmp-filtro{display:none;margin:22px 0 0;padding:16px 18px;border:1px solid var(--borda-2);border-radius:16px;background:rgba(255,255,255,.02)}
+.js .cmp-filtro{display:block}
+.cmp-filtro legend{padding:0 6px;font-weight:700;color:#fff}
+.cmp-ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 14px;margin-top:6px}
+.cmp-op{display:flex;align-items:center;gap:8px;padding:6px 4px;font-weight:600;color:var(--texto-2);cursor:pointer;border-radius:8px}
+.cmp-op input{width:18px;height:18px;accent-color:var(--acento);margin:0;flex:none}
+.cmp-op .key-rect{flex:none}
+.cmp-op:has(input:checked){color:#fff}
+.cmp-op:has(input:disabled){opacity:.5;cursor:not-allowed}
+.cmp-aviso{margin:8px 0 0;font-size:13.5px;color:var(--texto-3);min-height:1.2em}
+@media (max-width:760px){.cmp-ops{grid-template-columns:1fr 1fr}}
 .multiplos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 28px}
 .multiplos h3{margin:8px 0 0;display:flex;align-items:center;gap:8px}
 /* como funciona */
@@ -606,6 +632,8 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
 .area-pct{font-size:12.5px;color:var(--acento-2)}
 .area-det{margin:6px 0 0;font-size:12px;color:var(--texto-3);line-height:1.5}
 .arrec-grade.areas{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.aviso-portal{background:var(--in-bg);border:1px solid var(--in-bd);color:var(--in-tx);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:14px;line-height:1.5}
+.aviso-portal a{color:var(--link)}
 .alerta-pend{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--pe-bg);border:1px solid var(--pe-bd);
   border-left:5px solid var(--pe-pt);border-radius:16px;padding:18px 20px;margin:4px 0 0;color:var(--texto)}
 .alerta-pend .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(239,68,68,.18);color:var(--pe-tx)}
@@ -700,7 +728,7 @@ main.conteudo:focus{outline:none}
 .munis-menu>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 .munis-menu[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 .munis-menu>summary:hover,.munis-menu[open]>summary,.munis-menu.atual>summary{color:#fff;background:rgba(255,255,255,.07)}
-.munis-lista{position:absolute;top:calc(100% + 8px);left:0;z-index:40;min-width:220px;display:flex;flex-direction:column;gap:2px;padding:6px;
+.munis-lista{position:absolute;top:calc(100% + 8px);left:0;z-index:40;min-width:360px;display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;padding:6px;
   background:var(--card);border:1px solid var(--borda-2);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .topo nav .munis-lista a{padding:10px 12px}
 @media (max-width:860px){.munis-lista{position:static;min-width:0;box-shadow:none;border:0;background:transparent;padding:0 0 4px 14px}}
@@ -962,14 +990,11 @@ document.querySelectorAll('a.email').forEach(function(a){
     // painel de aba: mostra a barra de abas junto; elemento dentro de um painel: vai até ele
     if(caminho.length)(alvo===caminho[caminho.length-1]?alvo.closest('[data-abas]'):alvo).scrollIntoView();
   }
-  // "Consulte por assunto": um município por vez
-  var sels=[].slice.call(document.querySelectorAll('[data-exp]'));
+  // "Consulte por assunto": um município por vez (o mesmo escolhido no topo)
+  var grupos=[].slice.call(document.querySelectorAll('[data-exp-grupo]'));
   function mostrarExp(v){
-    sels.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-exp')===v?'true':'false');});
-    document.querySelectorAll('[data-exp-grupo]').forEach(function(g){g.hidden=g.getAttribute('data-exp-grupo')!==v;if(!g.hidden&&g.tagName==='DETAILS')g.open=true;});
+    grupos.forEach(function(g){g.hidden=g.getAttribute('data-exp-grupo')!==v;if(!g.hidden&&g.tagName==='DETAILS')g.open=true;});
   }
-  sels.forEach(function(b){b.addEventListener('click',function(){mostrarExp(b.getAttribute('data-exp'));});});
-  if(sels.length)mostrarExp(sels[0].getAttribute('data-exp'));
   window.addEventListener('hashchange',seguir);seguir();
   // celular: botão "Temas" aparece quando a lista de temas sai da tela e volta até ela
   var faixa=document.querySelector('.abas.fixa>.lista-abas'),ir=document.querySelector('.ir-temas');
@@ -982,19 +1007,25 @@ document.querySelectorAll('a.email').forEach(function(a){
   var menu=document.querySelector('.menu'),nav=document.getElementById('nav-principal');
   if(menu&&nav)menu.addEventListener('click',function(){
     var aberto=nav.classList.toggle('aberto');menu.setAttribute('aria-expanded',aberto?'true':'false');});
-  // município escolhido (seletor do topo e filtro do painel andam juntos e a escolha fica guardada no aparelho)
+  // município escolhido: a lista do topo (botões no computador, lista suspensa no celular), a lista dos assuntos,
+  // o arrecadômetro e os atalhos andam juntos, e a escolha fica guardada no aparelho
+  var filtros=[].slice.call(document.querySelectorAll('[data-filtro]')),listas=[].slice.call(document.querySelectorAll('[data-sel-muni]'));
   function filtrar(v,guardar){
-    document.querySelectorAll('[data-filtro]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-filtro')===v?'true':'false');});
-    document.querySelectorAll('[data-muni]').forEach(function(c){c.hidden=!(v==='todos'||c.getAttribute('data-muni')===v);});
+    filtros.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-filtro')===v?'true':'false');});
+    listas.forEach(function(s){s.value=v;});
+    document.querySelectorAll('[data-muni]').forEach(function(c){c.hidden=c.getAttribute('data-muni')!==v;});
+    document.querySelectorAll('[data-painel]').forEach(function(c){c.classList.toggle('escolhido',c.getAttribute('data-painel')===v);});
     document.querySelectorAll('.arrec-grade').forEach(function(g){
       g.classList.toggle('um',[].filter.call(g.children,function(c){return !c.hidden;}).length===1);});
-    if(sels.length&&v!=='todos')mostrarExp(v);  // o seletor dos temas fica sempre à vista
+    if(grupos.length)mostrarExp(v);
     if(guardar)try{localStorage.setItem('pd-municipio',v);}catch(e){}
   }
-  var filtros=[].slice.call(document.querySelectorAll('[data-filtro]'));
   filtros.forEach(function(b){b.addEventListener('click',function(){filtrar(b.getAttribute('data-filtro'),true);});});
-  if(filtros.length){var salvo=null;try{salvo=localStorage.getItem('pd-municipio');}catch(e){}
-    if(salvo&&document.querySelector('[data-filtro="'+salvo+'"]'))filtrar(salvo,false);}
+  listas.forEach(function(s){s.addEventListener('change',function(){filtrar(s.value,true);});});
+  var opcoes=filtros.map(function(b){return b.getAttribute('data-filtro');});
+  if(!opcoes.length&&listas.length)opcoes=[].map.call(listas[0].options,function(o){return o.value;});
+  if(opcoes.length){var salvo=null;try{salvo=localStorage.getItem('pd-municipio');}catch(e){}
+    filtrar(opcoes.indexOf(salvo)>=0?salvo:opcoes[0],false);}
   // siglas: nome por extenso e explicação ao passar o mouse, tocar ou focar
   var pop=document.getElementById('sigla-pop'),fixa=null;
   function abrirSigla(el){
@@ -1034,6 +1065,24 @@ document.querySelectorAll('a.email').forEach(function(a){
   document.addEventListener('click',function(){if(fixa)fecharSigla();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharSigla();});
   window.addEventListener('scroll',function(){if(pop&&!pop.hidden)fecharSigla();},{passive:true});
+  // página Comparar: até N municípios marcados; o resto some dos gráficos, legendas e tabelas
+  var cf=document.querySelector('[data-cmp-filtro]');
+  if(cf){var max=+cf.getAttribute('data-max'),caixas=[].slice.call(cf.querySelectorAll('input[type=checkbox]')),
+      avisoCmp=cf.querySelector('[data-cmp-aviso]');
+    function aplicarCmp(guardar){
+      var marcados=caixas.filter(function(c){return c.checked;}).map(function(c){return c.value;});
+      caixas.forEach(function(c){c.disabled=!c.checked&&marcados.length>=max;});
+      document.querySelectorAll('[data-cmp]').forEach(function(el){el.style.display=marcados.indexOf(el.getAttribute('data-cmp'))>=0?'':'none';});
+      avisoCmp.textContent=marcados.length>=max?'Limite de '+max+' municípios. Desmarque um para escolher outro.':
+        (marcados.length?'':'Marque ao menos um município.');
+      if(guardar)try{localStorage.setItem('pd-comparar',marcados.join(','));}catch(e){}
+    }
+    var ini=null;try{ini=(localStorage.getItem('pd-comparar')||'').split(',').filter(Boolean);}catch(e){}
+    if(!ini||!ini.length){var esc_=null;try{esc_=localStorage.getItem('pd-municipio');}catch(e){}
+      var prim=caixas.filter(function(c){return c.getAttribute('data-slug')===esc_;});
+      ini=prim.concat(caixas.filter(function(c){return prim.indexOf(c)<0;})).slice(0,Math.min(3,max)).map(function(c){return c.value;});}
+    caixas.forEach(function(c){c.checked=ini.indexOf(c.value)>=0;c.addEventListener('change',function(){aplicarCmp(true);});});
+    aplicarCmp(false);}
   // menu Municípios: fecha ao clicar fora ou com Esc
   var mm=document.querySelector('.munis-menu');
   if(mm){document.addEventListener('click',function(e){if(mm.open&&!mm.contains(e.target))mm.open=false;});

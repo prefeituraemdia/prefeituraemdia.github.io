@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
+:root{--mun-4:#2EC4A0;--mun-5:#E3B341;--mun-6:#EC6FA9;--mun-7:#4FC3F7;--mun-8:#A3D977;--mun-9:#F26D6D;--mun-10:#C9A27E;--mun-11:#8EA4D2;--mun-12:#E8ECF4}
 :root{color-scheme:light;--surface-1:#fcfcfb;--page:#f9f9f7;--text-primary:#0b0b0b;--text-secondary:#52514e;--muted:#6b6a65;
 --grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,.10);--series-1:#2a78d6;--series-2:#eb6834;--series-3:#1baf7a;--series-4:#eda100;--series-5:#8a5cd6;
 --good:#0ca30c;--warning:#fab219;--serious:#ec835a;--critical:#d03b3b;--good-bg:#e3f4e3;--warning-bg:#fdf1d6;--serious-bg:#fbe6dd;--critical-bg:#f8e0e0;--neutro-bg:#efeee9}
@@ -115,6 +116,7 @@ footer a{color:var(--text-secondary)}
   --page:var(--bg); --surface-1:var(--card); --text-primary:var(--texto); --text-secondary:var(--texto-2); --muted:var(--texto-3);
   --grid:rgba(148,163,184,.12); --axis:#5B6478; --border:var(--borda);
   --series-1:#5B8DEF; --series-2:#F08A4B; --series-3:#2EC4A0; --series-4:#E3B341; --series-5:#B48CF2;
+  --mun-4:#2EC4A0; --mun-5:#E3B341; --mun-6:#EC6FA9; --mun-7:#4FC3F7; --mun-8:#A3D977; --mun-9:#F26D6D; --mun-10:#C9A27E; --mun-11:#8EA4D2; --mun-12:#E8ECF4;
   --good:#10B981; --warning:#F59E0B; --serious:#818CF8; --critical:#EF4444;
   --good-bg:var(--ok-bg); --warning-bg:var(--at-bg); --serious-bg:var(--di-bg); --critical-bg:var(--pe-bg); --neutro-bg:var(--in-bg)}
 *{box-sizing:border-box}
@@ -193,17 +195,30 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .exp-cab{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:0 0 16px}
 .exp-cab h2{margin:0;font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.03em;color:#fff}
 .exp-sel{display:none}
-.js .exp-sel{display:inline-flex}
+.js .exp-sel{display:inline-flex;align-items:center;gap:10px}
+.exp-sel .rot{font-family:var(--f-num);font-size:12.5px;font-weight:600;color:var(--texto-2);text-transform:uppercase;letter-spacing:.1em}
+/* lista suspensa de município (celular no topo; assuntos em qualquer tela) */
+.sel-muni,.exp-sel select{font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2334D399' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;
+  border:1px solid var(--borda-2);border-radius:12px;padding:10px 40px 10px 14px;appearance:none;-webkit-appearance:none;cursor:pointer;min-width:220px}
+.sel-muni:focus-visible,.exp-sel select:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.sel-muni{display:none}
+.escolha .ir-comparar{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--link);text-decoration:none}
+.escolha .ir-comparar:hover{text-decoration:underline}
+@media (max-width:760px){.segmentado.lista-munis{display:none}.sel-muni{display:block;width:100%}.escolha .rot{width:100%}}
+/* painéis: no computador todos, com o escolhido em destaque; no celular só o escolhido */
+.paineis li.escolhido .painel-card{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento) inset}
+@media (max-width:760px){.js .paineis li[data-painel]:not(.escolhido){display:none}}
+.publico .destinos a[data-muni]{margin-right:8px}
 .exp-grupo+.exp-grupo{margin-top:22px}
 .exp-grupo[hidden]{display:none}
 .exp-grupo h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
-.js .exp-grupo h3,.js details.exp-grupo>summary{display:none}
+.js .exp-grupo h3,.js details.exp-grupo>summary,details.exp-grupo h3{display:none}
 details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
 /* celular: o primeiro número (arrecadômetro) logo depois da escolha do município, antes dos temas */
 /* celular: início curto (pedido do Renato, 17/12/2026: os assuntos só começavam depois de duas telas). Ordem: apresentação
    enxuta, assuntos em duas colunas, arrecadômetro curto do município escolhido, painéis, legenda e "Para quem é" */
 .arrec-celular{display:none}
-.arrec-celular>div:not([hidden])~div:not([hidden]){display:none}  /* com "Comparar todos", só o primeiro */
+.arrec-celular>div:not([hidden])~div:not([hidden]){display:none}  /* sem JavaScript, só o primeiro */
 @media (max-width:760px){.hero-inicio>.dentro{display:flex;flex-direction:column}
   .hero-inicio .intro{order:1;margin-bottom:18px}.hero-inicio .explorar{display:contents}
   .hero-inicio .arrec-celular{order:4;display:block;margin-top:22px}.hero-inicio>.dentro>.arrecadometro{display:none}
@@ -526,6 +541,17 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
 .legenda-status{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--texto-2);margin:4px 0 8px}
 .legenda-status>span{display:inline-flex;align-items:center;gap:6px}
 .legenda-status i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cmp-filtro{display:none;margin:22px 0 0;padding:16px 18px;border:1px solid var(--borda-2);border-radius:16px;background:rgba(255,255,255,.02)}
+.js .cmp-filtro{display:block}
+.cmp-filtro legend{padding:0 6px;font-weight:700;color:#fff}
+.cmp-ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 14px;margin-top:6px}
+.cmp-op{display:flex;align-items:center;gap:8px;padding:6px 4px;font-weight:600;color:var(--texto-2);cursor:pointer;border-radius:8px}
+.cmp-op input{width:18px;height:18px;accent-color:var(--acento);margin:0;flex:none}
+.cmp-op .key-rect{flex:none}
+.cmp-op:has(input:checked){color:#fff}
+.cmp-op:has(input:disabled){opacity:.5;cursor:not-allowed}
+.cmp-aviso{margin:8px 0 0;font-size:13.5px;color:var(--texto-3);min-height:1.2em}
+@media (max-width:760px){.cmp-ops{grid-template-columns:1fr 1fr}}
 .multiplos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 28px}
 .multiplos h3{margin:8px 0 0;display:flex;align-items:center;gap:8px}
 /* como funciona */
@@ -606,6 +632,8 @@ details.ver-tabela>summary,.card details>summary{font-weight:700;color:var(--ace
 .area-pct{font-size:12.5px;color:var(--acento-2)}
 .area-det{margin:6px 0 0;font-size:12px;color:var(--texto-3);line-height:1.5}
 .arrec-grade.areas{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.aviso-portal{background:var(--in-bg);border:1px solid var(--in-bd);color:var(--in-tx);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:14px;line-height:1.5}
+.aviso-portal a{color:var(--link)}
 .alerta-pend{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--pe-bg);border:1px solid var(--pe-bd);
   border-left:5px solid var(--pe-pt);border-radius:16px;padding:18px 20px;margin:4px 0 0;color:var(--texto)}
 .alerta-pend .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(239,68,68,.18);color:var(--pe-tx)}
@@ -700,7 +728,7 @@ main.conteudo:focus{outline:none}
 .munis-menu>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 .munis-menu[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 .munis-menu>summary:hover,.munis-menu[open]>summary,.munis-menu.atual>summary{color:#fff;background:rgba(255,255,255,.07)}
-.munis-lista{position:absolute;top:calc(100% + 8px);left:0;z-index:40;min-width:220px;display:flex;flex-direction:column;gap:2px;padding:6px;
+.munis-lista{position:absolute;top:calc(100% + 8px);left:0;z-index:40;min-width:360px;display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;padding:6px;
   background:var(--card);border:1px solid var(--borda-2);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .topo nav .munis-lista a{padding:10px 12px}
 @media (max-width:860px){.munis-lista{position:static;min-width:0;box-shadow:none;border:0;background:transparent;padding:0 0 4px 14px}}
@@ -821,8 +849,8 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   · Servidores no INSS · <abbr class="sigla" title="Certificado de Regularidade Previdenciária" data-sigla="CRP" tabindex="0">CRP</abbr> válido até 08/03/2027</p>
   <section class="arrecadometro arrec-curto" aria-label="Arrecadômetro"><div class="arrec" data-arrec data-meta="111926383.01" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Aveiro">
       <span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span>
-      <p class="arrec-valor num" data-valor><small>R$</small>107.753.354,41</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.272%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>107.754.946,57</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.273%"></i></div>
       <p class="arrec-linha" aria-label="Ritmo: cerca de R$ 3,55 por segundo, R$ 13 mil por hora e R$ 307 mil por dia"><span data-pct class="num">96,3% do ano</span>
         <span class="ritmo-curto" aria-hidden="true">R$ <b class="num">213</b>/min · <b class="num">12,8 mil</b>/h · <b class="num">307 mil</b>/dia</span></p>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 111,9 mi</b></span></p>
@@ -982,8 +1010,8 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <div class="tabela"><table><thead><tr><th>Ano</th><th class=n>Efetivos e comissionados</th><th class=n>Contratados por tempo determinado</th><th class=n>Obrigações patronais</th><th class=n>Terceirização (contratos)</th><th class=n>Pessoal e encargos, total pago</th><th class=n>Temporários no total</th></tr></thead><tbody><tr><td>2025</td><td class=n>R$ 32.432.687,77</td><td class=n>R$ 17.875.508,70</td><td class=n>R$ 1.202.235,43</td><td class=n>-</td><td class=n>R$ 51.510.431,90</td><td class=n>34,7%</td></tr><tr><td>2024</td><td class=n>R$ 9.968.884,53</td><td class=n>R$ 4.343.257,52</td><td class=n>R$ 1.681.012,49</td><td class=n>-</td><td class=n>R$ 15.993.154,54</td><td class=n>27,2%</td></tr><tr><td>2023</td><td class=n>R$ 22.407.061,32</td><td class=n>R$ 11.547.501,74</td><td class=n>R$ 3.670.655,38</td><td class=n>-</td><td class=n>R$ 37.625.218,44</td><td class=n>30,7%</td></tr><tr><td>2022</td><td class=n>R$ 19.395.043,08</td><td class=n>R$ 9.593.981,24</td><td class=n>R$ 1.452.241,99</td><td class=n>-</td><td class=n>R$ 30.441.266,31</td><td class=n>31,5%</td></tr><tr><td>2021</td><td class=n>R$ 17.065.523,34</td><td class=n>R$ 6.393.302,87</td><td class=n>R$ 2.844.323,20</td><td class=n>-</td><td class=n>R$ 26.303.149,41</td><td class=n>24,3%</td></tr></tbody></table></div>
   
   <h3>Folha mês a mês, 2026</h3>
-  <p class="sub mini">Despesa paga com pessoal em cada mês, pela Matriz de Saldos Contábeis enviada ao Tesouro, e o quadro de servidores
-  que a Prefeitura publica no portal da transparência.</p>
+  <p class="sub mini">Despesa paga com pessoal em cada mês, pela Matriz de Saldos Contábeis enviada ao Tesouro, e o quadro de servidores que a Prefeitura publica no portal da transparência.</p>
+  
   
   
   <details class="ver-tabela"><summary>Ver mês a mês</summary><div class="tabela"><table><thead><tr><th>Mês</th><th class=n>Pessoal pago (<abbr class="sigla" title="Matriz de Saldos Contábeis" data-sigla="MSC">MSC</abbr>)</th><th class=n>Efetivos e comissionados</th><th class=n>Temporários</th><th class=n>Matrículas no portal</th><th>Trabalhando / licença / demitidos</th><th class=n>Remuneração bruta publicada no portal</th></tr></thead><tbody><tr><td>janeiro de 2026</td><td class=n>-</td><td class=n>-</td><td class=n>-</td><td class=n>633</td><td>563 / 66 / 4</td><td class=n>R$ 2.989.313,43</td></tr><tr><td>fevereiro de 2026</td><td class=n>-</td><td class=n>-</td><td class=n>-</td><td class=n>704</td><td>638 / 62 / 4</td><td class=n>R$ 3.165.447,91</td></tr><tr><td>março de 2026</td><td class=n>-</td><td class=n>-</td><td class=n>-</td><td class=n>1.225</td><td>1153 / 65 / 7</td><td class=n>R$ 4.577.507,74</td></tr><tr><td>abril de 2026</td><td class=n>-</td><td class=n>-</td><td class=n>-</td><td class=n>1.330</td><td>1246 / 64 / 20</td><td class=n>R$ 4.775.491,63</td></tr><tr><td>maio de 2026</td><td class=n>-</td><td class=n>-</td><td class=n>-</td><td class=n>1.341</td><td>1260 / 62 / 19</td><td class=n>R$ 4.666.888,50</td></tr><tr><td>junho de 2026</td><td class=n>-</td><td class=n>-</td><td class=n>-</td><td class=n>1.355</td><td>1283 / 52 / 11</td><td class=n>R$ 5.329.717,56</td></tr><tr><td>julho de 2026</td><td class=n>-</td><td class=n>-</td><td class=n>-</td><td class=n>1.361</td><td>1291 / 53 / 13</td><td class=n>R$ 4.834.261,62</td></tr><tr><td>agosto de 2026</td><td class=n>-</td><td class=n>-</td><td class=n>-</td><td class=n>1.369</td><td>1303 / 50 / 15</td><td class=n>R$ 4.858.023,56</td></tr><tr><td>setembro de 2026</td><td class=n>-</td><td class=n>-</td><td class=n>-</td><td class=n>1.377</td><td>1297 / 65 / 15</td><td class=n>R$ 4.989.038,01</td></tr><tr><td>outubro de 2026</td><td class=n>-</td><td class=n>-</td><td class=n>-</td><td class=n>1.367</td><td>1282 / 72 / 13</td><td class=n>R$ 4.909.718,84</td></tr></tbody></table></div></details>
@@ -1559,16 +1587,12 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
 </section>
 <section class="card" id="saude-fornecedores">
   <h2>Fornecedores e diárias da saúde <span class="etq-muni">Aveiro</span></h2>
-  <p class="sub">As empresas que mais receberam do fundo ou da secretaria de saúde, pelos empenhos do portal da transparência da
-  Prefeitura, e as diárias pagas na saúde.</p>
+  <p class="sub">As empresas que mais receberam do fundo ou da secretaria de saúde, pelos empenhos do portal da transparência da Prefeitura, e as diárias pagas na saúde.</p>
   <h3>Quem mais recebeu da saúde</h3><p class="sub mini">Secretaria Municipal de Saúde: R$ 8,1 mi pagos a 64 empresas nos empenhos de 2026 até agora. Último empenho lançado em 15/10/2026.</p><div class="hbarras" role="list" aria-label="Maiores fornecedores da saúde em 2026"><div class="hb realce" tabindex="0" data-tip="E S DA SILVA COMERCIO E SERVIÇOS LTDA|Pago pela saúde em 2026: R$ 1.212.982,04|Empenhado: R$ 1.375.472,04"><span class="nome">E S DA SILVA COMERCIO E SERVIÇOS LTDA</span><span class="trilho"><span class="barra" style="width:100.0%"></span></span><span class="valor"><b>R$ 1,2 mi</b> · 14,9%</span></div><div class="hb" tabindex="0" data-tip="A. R. DA SILVA COMERCIO E SERVICOS LTDA|Pago pela saúde em 2026: R$ 1.030.886,24|Empenhado: R$ 1.059.021,02"><span class="nome">A. R. DA SILVA COMERCIO E SERVICOS LTDA</span><span class="trilho"><span class="barra" style="width:85.0%"></span></span><span class="valor"><b>R$ 1,0 mi</b> · 12,7%</span></div><div class="hb" tabindex="0" data-tip="FOPAG-FMS-AGENTES COMUNITÁRIOS DE SAÚDE/EFETIVOS|Pago pela saúde em 2026: R$ 967.642,38|Empenhado: R$ 1.985.469,48"><span class="nome">FOPAG-FMS-AGENTES COMUNITÁRIOS DE SAÚDE/EFETIVOS</span><span class="trilho"><span class="barra" style="width:79.8%"></span></span><span class="valor"><b>R$ 968 mil</b> · 11,9%</span></div><div class="hb" tabindex="0" data-tip="J P CAMPOS COMERCIO DE COMBUSTIVEIS|Pago pela saúde em 2026: R$ 962.361,72|Empenhado: R$ 1.072.361,72"><span class="nome">J P CAMPOS COMERCIO DE COMBUSTIVEIS</span><span class="trilho"><span class="barra" style="width:79.3%"></span></span><span class="valor"><b>R$ 962 mil</b> · 11,8%</span></div><div class="hb" tabindex="0" data-tip="FREITAS COMERCIO E SERVICOS LTDA|Pago pela saúde em 2026: R$ 454.982,09|Empenhado: R$ 465.032,09"><span class="nome">FREITAS COMERCIO E SERVICOS LTDA</span><span class="trilho"><span class="barra" style="width:37.5%"></span></span><span class="valor"><b>R$ 455 mil</b> · 5,6%</span></div><div class="hb" tabindex="0" data-tip="F S DA SILVA COMERCIO E SERVIÇOS LTDA|Pago pela saúde em 2026: R$ 407.399,00|Empenhado: R$ 407.399,00"><span class="nome">F S DA SILVA COMERCIO E SERVIÇOS LTDA</span><span class="trilho"><span class="barra" style="width:33.6%"></span></span><span class="valor"><b>R$ 407 mil</b> · 5,0%</span></div><div class="hb" tabindex="0" data-tip="PH AGENCIA E TRANSPORTE LTDA|Pago pela saúde em 2026: R$ 350.443,65|Empenhado: R$ 350.873,29"><span class="nome">PH AGENCIA E TRANSPORTE LTDA</span><span class="trilho"><span class="barra" style="width:28.9%"></span></span><span class="valor"><b>R$ 350 mil</b> · 4,3%</span></div><div class="hb" tabindex="0" data-tip="FOPAG-FMS-POSTOS DE SAUDE/TEMPORARIOS|Pago pela saúde em 2026: R$ 327.488,81|Empenhado: R$ 600.000,00"><span class="nome">FOPAG-FMS-POSTOS DE SAUDE/TEMPORARIOS</span><span class="trilho"><span class="barra" style="width:27.0%"></span></span><span class="valor"><b>R$ 327 mil</b> · 4,0%</span></div><div class="hb" tabindex="0" data-tip="PROSEG SEGURANCA E RASTREAMENTO LTDA|Pago pela saúde em 2026: R$ 327.100,00|Empenhado: R$ 327.100,00"><span class="nome">PROSEG SEGURANCA E RASTREAMENTO LTDA</span><span class="trilho"><span class="barra" style="width:27.0%"></span></span><span class="valor"><b>R$ 327 mil</b> · 4,0%</span></div><div class="hb" tabindex="0" data-tip="F. CARDOSO &amp; CIA LTDA|Pago pela saúde em 2026: R$ 297.958,95|Empenhado: R$ 526.532,03"><span class="nome">F. CARDOSO &amp; CIA LTDA</span><span class="trilho"><span class="barra" style="width:24.6%"></span></span><span class="valor"><b>R$ 298 mil</b> · 3,7%</span></div></div><details class="ver-tabela"><summary>Ver as 30 maiores</summary><div class="tabela"><table><thead><tr><th class=n>#</th><th>Empresa</th><th class=n>Pago</th><th class=n>Empenhado</th><th class=n>% do pago a empresas</th></tr></thead><tbody><tr><td class=n>1</td><td>E S DA SILVA COMERCIO E SERVIÇOS LTDA</td><td class=n>R$ 1.212.982,04</td><td class=n>R$ 1.375.472,04</td><td class=n>14,9%</td></tr><tr><td class=n>2</td><td>A. R. DA SILVA COMERCIO E SERVICOS LTDA</td><td class=n>R$ 1.030.886,24</td><td class=n>R$ 1.059.021,02</td><td class=n>12,7%</td></tr><tr><td class=n>3</td><td>FOPAG-FMS-AGENTES COMUNITÁRIOS DE SAÚDE/EFETIVOS</td><td class=n>R$ 967.642,38</td><td class=n>R$ 1.985.469,48</td><td class=n>11,9%</td></tr><tr><td class=n>4</td><td>J P CAMPOS COMERCIO DE COMBUSTIVEIS</td><td class=n>R$ 962.361,72</td><td class=n>R$ 1.072.361,72</td><td class=n>11,8%</td></tr><tr><td class=n>5</td><td>FREITAS COMERCIO E SERVICOS LTDA</td><td class=n>R$ 454.982,09</td><td class=n>R$ 465.032,09</td><td class=n>5,6%</td></tr><tr><td class=n>6</td><td>F S DA SILVA COMERCIO E SERVIÇOS LTDA</td><td class=n>R$ 407.399,00</td><td class=n>R$ 407.399,00</td><td class=n>5,0%</td></tr><tr><td class=n>7</td><td>PH AGENCIA E TRANSPORTE LTDA</td><td class=n>R$ 350.443,65</td><td class=n>R$ 350.873,29</td><td class=n>4,3%</td></tr><tr><td class=n>8</td><td>FOPAG-FMS-POSTOS DE SAUDE/TEMPORARIOS</td><td class=n>R$ 327.488,81</td><td class=n>R$ 600.000,00</td><td class=n>4,0%</td></tr><tr><td class=n>9</td><td>PROSEG SEGURANCA E RASTREAMENTO LTDA</td><td class=n>R$ 327.100,00</td><td class=n>R$ 327.100,00</td><td class=n>4,0%</td></tr><tr><td class=n>10</td><td>F. CARDOSO &amp; CIA LTDA</td><td class=n>R$ 297.958,95</td><td class=n>R$ 526.532,03</td><td class=n>3,7%</td></tr><tr><td class=n>11</td><td>PORTELA &amp; LIMA LTDA - ODONTO LAB</td><td class=n>R$ 212.057,00</td><td class=n>R$ 216.500,00</td><td class=n>2,6%</td></tr><tr><td class=n>12</td><td>H. MACUYAMA LTDA</td><td class=n>R$ 203.275,40</td><td class=n>R$ 203.275,40</td><td class=n>2,5%</td></tr><tr><td class=n>13</td><td>E ALVES FEITOSA LTDA</td><td class=n>R$ 175.951,98</td><td class=n>R$ 175.951,98</td><td class=n>2,2%</td></tr><tr><td class=n>14</td><td>EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A</td><td class=n>R$ 143.090,36</td><td class=n>R$ 226.167,79</td><td class=n>1,8%</td></tr><tr><td class=n>15</td><td>FOPAG-FMS-POSTOS DE SAUDE/EFETIVOS</td><td class=n>R$ 138.772,62</td><td class=n>R$ 219.315,12</td><td class=n>1,7%</td></tr><tr><td class=n>16</td><td>ELIANO L. DE ALMEIDA ME</td><td class=n>R$ 96.648,00</td><td class=n>R$ 96.648,00</td><td class=n>1,2%</td></tr><tr><td class=n>17</td><td>NORTE ELETRO DIESEL COMERCIO DE PEÇAS E ACESSÓRIOS</td><td class=n>R$ 81.744,18</td><td class=n>R$ 83.330,18</td><td class=n>1,0%</td></tr><tr><td class=n>18</td><td>ITA VIAGENS LTDA</td><td class=n>R$ 81.200,00</td><td class=n>R$ 81.200,00</td><td class=n>1,0%</td></tr><tr><td class=n>19</td><td>A L S FARIAS LTDA</td><td class=n>R$ 75.810,00</td><td class=n>R$ 75.810,00</td><td class=n>0,9%</td></tr><tr><td class=n>20</td><td>CAMPOS ASSESSORIA E CONSULTORIA LTDA</td><td class=n>R$ 69.000,00</td><td class=n>R$ 69.000,00</td><td class=n>0,8%</td></tr><tr><td class=n>21</td><td>R K PEÇAS E SERVIÇOS LTDA</td><td class=n>R$ 61.535,81</td><td class=n>R$ 61.535,81</td><td class=n>0,8%</td></tr><tr><td class=n>22</td><td>L. COSTA SOCIEDADE INDIVIDUAL DE ADVOCACIA</td><td class=n>R$ 60.000,00</td><td class=n>R$ 60.000,00</td><td class=n>0,7%</td></tr><tr><td class=n>23</td><td>E S DA SILVA PAPELARIA LTDA</td><td class=n>R$ 56.400,00</td><td class=n>R$ 56.400,00</td><td class=n>0,7%</td></tr><tr><td class=n>24</td><td>OLHAR NATIVO DA AMAZÔNIA LTDA</td><td class=n>R$ 30.180,00</td><td class=n>R$ 35.000,00</td><td class=n>0,4%</td></tr><tr><td class=n>25</td><td>MARCIO JOSE GOMES DE SOUSA SOCIEDADE INDIVIDUAL DE ADVOCACIA</td><td class=n>R$ 30.000,00</td><td class=n>R$ 30.000,00</td><td class=n>0,4%</td></tr><tr><td class=n>26</td><td>FELIX CONCEIÇÃO SILVA ADVOCACIA SOCIEDADE INDIVIDUAL DE</td><td class=n>R$ 29.500,00</td><td class=n>R$ 37.500,00</td><td class=n>0,4%</td></tr><tr><td class=n>27</td><td>J &amp; H LIMITADA</td><td class=n>R$ 28.367,35</td><td class=n>R$ 31.188,41</td><td class=n>0,3%</td></tr><tr><td class=n>28</td><td>SAMUCA AUTO CENTER COMERCIO E SERVIÇOS LTDA</td><td class=n>R$ 25.997,00</td><td class=n>R$ 25.997,00</td><td class=n>0,3%</td></tr><tr><td class=n>29</td><td>COLARES, LISBOA &amp; MACHADO SOCIEDADE DE ADVOGADOS</td><td class=n>R$ 19.500,00</td><td class=n>R$ 19.500,00</td><td class=n>0,2%</td></tr><tr><td class=n>30</td><td>REGO &amp; FELIX NAVEGAÇÃO LTDA-ME</td><td class=n>R$ 18.500,00</td><td class=n>R$ 18.500,00</td><td class=n>0,2%</td></tr></tbody></table></div></details>
   <h3>Diárias pagas na saúde</h3>
   <p class="sub mini">Diárias de viagem pagas a servidores na função saúde, ano a ano.</p>
   <div class="tabela"><table><thead><tr><th>Ano</th><th class=n>Diárias pagas</th></tr></thead><tbody><tr><td>2021</td><td class=n>R$ 87.410,00</td></tr><tr><td>2022</td><td class=n>R$ 99.300,00</td></tr><tr><td>2023</td><td class=n>R$ 93.750,00</td></tr><tr><td>2024</td><td class=n>R$ 119.257,00</td></tr><tr><td>2025</td><td class=n>R$ 121.300,00</td></tr></tbody></table></div>
-  <p class="fonte">Fonte: Portal da Transparência da Prefeitura, consulta de empenhos (fornecedores: só empresas; pessoas físicas,
-  folha e repasses ficam de fora) e <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>/Tesouro Nacional, <abbr class="sigla" title="Matriz de Saldos Contábeis" data-sigla="MSC">MSC</abbr> Agregada (classe 6, função 10, elemento diárias, valor pago
-  acumulado no ano). A folha de pagamento da saúde não aparece porque o portal da folha não identifica a secretaria de cada servidor
-  de forma uniforme.</p>
+  <p class="fonte">Fonte: Portal da Transparência da Prefeitura, consulta de empenhos (fornecedores: só empresas; pessoas físicas, folha e repasses ficam de fora) e <abbr class="sigla" title="Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro" data-sigla="SICONFI">SICONFI</abbr>/Tesouro Nacional, <abbr class="sigla" title="Matriz de Saldos Contábeis" data-sigla="MSC">MSC</abbr> Agregada (classe 6, função 10, elemento diárias, valor pago acumulado no ano). A folha de pagamento da saúde não aparece porque o portal da folha não identifica a secretaria de cada servidor de forma uniforme.</p>
 </section>
 <section class="card" id="saude-despesa">
   <h2>Despesa total com saúde: conferência entre fontes <span class="etq-muni">Aveiro</span></h2>
@@ -2042,14 +2066,11 @@ document.querySelectorAll('a.email').forEach(function(a){
     // painel de aba: mostra a barra de abas junto; elemento dentro de um painel: vai até ele
     if(caminho.length)(alvo===caminho[caminho.length-1]?alvo.closest('[data-abas]'):alvo).scrollIntoView();
   }
-  // "Consulte por assunto": um município por vez
-  var sels=[].slice.call(document.querySelectorAll('[data-exp]'));
+  // "Consulte por assunto": um município por vez (o mesmo escolhido no topo)
+  var grupos=[].slice.call(document.querySelectorAll('[data-exp-grupo]'));
   function mostrarExp(v){
-    sels.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-exp')===v?'true':'false');});
-    document.querySelectorAll('[data-exp-grupo]').forEach(function(g){g.hidden=g.getAttribute('data-exp-grupo')!==v;if(!g.hidden&&g.tagName==='DETAILS')g.open=true;});
+    grupos.forEach(function(g){g.hidden=g.getAttribute('data-exp-grupo')!==v;if(!g.hidden&&g.tagName==='DETAILS')g.open=true;});
   }
-  sels.forEach(function(b){b.addEventListener('click',function(){mostrarExp(b.getAttribute('data-exp'));});});
-  if(sels.length)mostrarExp(sels[0].getAttribute('data-exp'));
   window.addEventListener('hashchange',seguir);seguir();
   // celular: botão "Temas" aparece quando a lista de temas sai da tela e volta até ela
   var faixa=document.querySelector('.abas.fixa>.lista-abas'),ir=document.querySelector('.ir-temas');
@@ -2062,19 +2083,25 @@ document.querySelectorAll('a.email').forEach(function(a){
   var menu=document.querySelector('.menu'),nav=document.getElementById('nav-principal');
   if(menu&&nav)menu.addEventListener('click',function(){
     var aberto=nav.classList.toggle('aberto');menu.setAttribute('aria-expanded',aberto?'true':'false');});
-  // município escolhido (seletor do topo e filtro do painel andam juntos e a escolha fica guardada no aparelho)
+  // município escolhido: a lista do topo (botões no computador, lista suspensa no celular), a lista dos assuntos,
+  // o arrecadômetro e os atalhos andam juntos, e a escolha fica guardada no aparelho
+  var filtros=[].slice.call(document.querySelectorAll('[data-filtro]')),listas=[].slice.call(document.querySelectorAll('[data-sel-muni]'));
   function filtrar(v,guardar){
-    document.querySelectorAll('[data-filtro]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-filtro')===v?'true':'false');});
-    document.querySelectorAll('[data-muni]').forEach(function(c){c.hidden=!(v==='todos'||c.getAttribute('data-muni')===v);});
+    filtros.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-filtro')===v?'true':'false');});
+    listas.forEach(function(s){s.value=v;});
+    document.querySelectorAll('[data-muni]').forEach(function(c){c.hidden=c.getAttribute('data-muni')!==v;});
+    document.querySelectorAll('[data-painel]').forEach(function(c){c.classList.toggle('escolhido',c.getAttribute('data-painel')===v);});
     document.querySelectorAll('.arrec-grade').forEach(function(g){
       g.classList.toggle('um',[].filter.call(g.children,function(c){return !c.hidden;}).length===1);});
-    if(sels.length&&v!=='todos')mostrarExp(v);  // o seletor dos temas fica sempre à vista
+    if(grupos.length)mostrarExp(v);
     if(guardar)try{localStorage.setItem('pd-municipio',v);}catch(e){}
   }
-  var filtros=[].slice.call(document.querySelectorAll('[data-filtro]'));
   filtros.forEach(function(b){b.addEventListener('click',function(){filtrar(b.getAttribute('data-filtro'),true);});});
-  if(filtros.length){var salvo=null;try{salvo=localStorage.getItem('pd-municipio');}catch(e){}
-    if(salvo&&document.querySelector('[data-filtro="'+salvo+'"]'))filtrar(salvo,false);}
+  listas.forEach(function(s){s.addEventListener('change',function(){filtrar(s.value,true);});});
+  var opcoes=filtros.map(function(b){return b.getAttribute('data-filtro');});
+  if(!opcoes.length&&listas.length)opcoes=[].map.call(listas[0].options,function(o){return o.value;});
+  if(opcoes.length){var salvo=null;try{salvo=localStorage.getItem('pd-municipio');}catch(e){}
+    filtrar(opcoes.indexOf(salvo)>=0?salvo:opcoes[0],false);}
   // siglas: nome por extenso e explicação ao passar o mouse, tocar ou focar
   var pop=document.getElementById('sigla-pop'),fixa=null;
   function abrirSigla(el){
@@ -2114,6 +2141,24 @@ document.querySelectorAll('a.email').forEach(function(a){
   document.addEventListener('click',function(){if(fixa)fecharSigla();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharSigla();});
   window.addEventListener('scroll',function(){if(pop&&!pop.hidden)fecharSigla();},{passive:true});
+  // página Comparar: até N municípios marcados; o resto some dos gráficos, legendas e tabelas
+  var cf=document.querySelector('[data-cmp-filtro]');
+  if(cf){var max=+cf.getAttribute('data-max'),caixas=[].slice.call(cf.querySelectorAll('input[type=checkbox]')),
+      avisoCmp=cf.querySelector('[data-cmp-aviso]');
+    function aplicarCmp(guardar){
+      var marcados=caixas.filter(function(c){return c.checked;}).map(function(c){return c.value;});
+      caixas.forEach(function(c){c.disabled=!c.checked&&marcados.length>=max;});
+      document.querySelectorAll('[data-cmp]').forEach(function(el){el.style.display=marcados.indexOf(el.getAttribute('data-cmp'))>=0?'':'none';});
+      avisoCmp.textContent=marcados.length>=max?'Limite de '+max+' municípios. Desmarque um para escolher outro.':
+        (marcados.length?'':'Marque ao menos um município.');
+      if(guardar)try{localStorage.setItem('pd-comparar',marcados.join(','));}catch(e){}
+    }
+    var ini=null;try{ini=(localStorage.getItem('pd-comparar')||'').split(',').filter(Boolean);}catch(e){}
+    if(!ini||!ini.length){var esc_=null;try{esc_=localStorage.getItem('pd-municipio');}catch(e){}
+      var prim=caixas.filter(function(c){return c.getAttribute('data-slug')===esc_;});
+      ini=prim.concat(caixas.filter(function(c){return prim.indexOf(c)<0;})).slice(0,Math.min(3,max)).map(function(c){return c.value;});}
+    caixas.forEach(function(c){c.checked=ini.indexOf(c.value)>=0;c.addEventListener('change',function(){aplicarCmp(true);});});
+    aplicarCmp(false);}
   // menu Municípios: fecha ao clicar fora ou com Esc
   var mm=document.querySelector('.munis-menu');
   if(mm){document.addEventListener('click',function(e){if(mm.open&&!mm.contains(e.target))mm.open=false;});
