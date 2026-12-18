@@ -416,6 +416,7 @@ details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-wei
 .chave-link .nota+.nota{margin-top:4px}
 .chave-link .nota b{color:#fff;font-weight:700}
 .chave-link .ir{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--verde,#10B981)}
+.graf-estreito{max-width:620px}  /* gráfico de apoio, sem ocupar a largura toda no computador */
 /* saldo do FUNDEB: a caixa principal da subaba, na cor do FUNDEB (o âmbar é a cor de "Atenção" no site) */
 .chaves-aba .chave-saldo{border:2px solid #A5B4FC;background:linear-gradient(160deg,rgba(99,102,241,.34),var(--card-2) 75%);
   box-shadow:0 0 0 4px rgba(129,140,248,.2),0 0 28px rgba(129,140,248,.28),var(--sombra)}
@@ -478,6 +479,14 @@ details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-wei
   .ir-temas[hidden]{display:none}}
 @media (min-width:861px){.ir-temas{display:none}}
 .abas.mini .lista-abas button{font-size:13px;padding:6px 12px}
+/* subabas de assunto (Censo, FUNDEB, Despesas, Licitações): numa faixa com rótulo, para não passarem despercebidas
+   como as pílulas de ano (o professor que testou o site não achou a subaba Escolas, 18/12/2026) */
+.abas.mini.sub.js>.lista-abas{align-items:center;gap:8px;padding:10px 12px;margin:0 0 16px;border:1px solid rgba(129,140,248,.4);
+  border-radius:14px;background:linear-gradient(90deg,rgba(99,102,241,.14),rgba(14,21,36,.6))}
+.abas.mini.sub.js>.lista-abas::before{content:"Neste tema:";font-size:13px;font-weight:800;color:#C7D2FE;margin-right:2px}
+.abas.mini.sub .lista-abas button{font-size:14px;padding:8px 14px;border-color:rgba(165,180,252,.45);color:#E0E7FF}
+.abas.mini.sub .lista-abas button[aria-selected="true"]{color:#0B1020}
+@media (max-width:860px){.abas.mini.sub.js>.lista-abas::before{flex-basis:100%}}
 .painel-aba>.titulo-aba{display:none}
 .abas:not(.js) .painel-aba>.titulo-aba{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;margin:28px 0 8px;color:#fff}
 /* blocos herdados do painel */
@@ -1629,6 +1638,7 @@ document.querySelectorAll('a.email').forEach(function(a){
   function seguir(){
     var id=decodeURIComponent(location.hash.slice(1));if(!id)return;
     var alvo=document.getElementById(id);if(!alvo)return;
+    if(alvo.tagName==='DETAILS')alvo.open=true;
     var p=alvo.closest('.painel-aba'),caminho=[];
     while(p){caminho.unshift(p);p=p.parentElement&&p.parentElement.closest('.painel-aba');}
     caminho.forEach(function(painel){

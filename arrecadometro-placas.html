@@ -416,6 +416,7 @@ details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-wei
 .chave-link .nota+.nota{margin-top:4px}
 .chave-link .nota b{color:#fff;font-weight:700}
 .chave-link .ir{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--verde,#10B981)}
+.graf-estreito{max-width:620px}  /* gráfico de apoio, sem ocupar a largura toda no computador */
 /* saldo do FUNDEB: a caixa principal da subaba, na cor do FUNDEB (o âmbar é a cor de "Atenção" no site) */
 .chaves-aba .chave-saldo{border:2px solid #A5B4FC;background:linear-gradient(160deg,rgba(99,102,241,.34),var(--card-2) 75%);
   box-shadow:0 0 0 4px rgba(129,140,248,.2),0 0 28px rgba(129,140,248,.28),var(--sombra)}
@@ -478,6 +479,14 @@ details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-wei
   .ir-temas[hidden]{display:none}}
 @media (min-width:861px){.ir-temas{display:none}}
 .abas.mini .lista-abas button{font-size:13px;padding:6px 12px}
+/* subabas de assunto (Censo, FUNDEB, Despesas, Licitações): numa faixa com rótulo, para não passarem despercebidas
+   como as pílulas de ano (o professor que testou o site não achou a subaba Escolas, 18/12/2026) */
+.abas.mini.sub.js>.lista-abas{align-items:center;gap:8px;padding:10px 12px;margin:0 0 16px;border:1px solid rgba(129,140,248,.4);
+  border-radius:14px;background:linear-gradient(90deg,rgba(99,102,241,.14),rgba(14,21,36,.6))}
+.abas.mini.sub.js>.lista-abas::before{content:"Neste tema:";font-size:13px;font-weight:800;color:#C7D2FE;margin-right:2px}
+.abas.mini.sub .lista-abas button{font-size:14px;padding:8px 14px;border-color:rgba(165,180,252,.45);color:#E0E7FF}
+.abas.mini.sub .lista-abas button[aria-selected="true"]{color:#0B1020}
+@media (max-width:860px){.abas.mini.sub.js>.lista-abas::before{flex-basis:100%}}
 .painel-aba>.titulo-aba{display:none}
 .abas:not(.js) .painel-aba>.titulo-aba{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;margin:28px 0 8px;color:#fff}
 /* blocos herdados do painel */
@@ -869,7 +878,7 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   <section class="arrecadometro" aria-label="Arrecadômetro">
     <div class="arrec-grade um"><div class="arrec" data-arrec data-meta="205213565.62" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Placas">
       <div class="arrec-cab"><p class="arrec-muni"><small>Prefeitura de</small>Placas</p><span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>197.635.627,33</p>
+      <p class="arrec-valor num" data-valor><small>R$</small>197.635.660,23</p>
       <div class="arrec-trilho" aria-hidden="true"><i style="width:96.307%"></i></div>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 205,2 mi</b></span>
         <span data-pct class="num">96,3% do ano</span>
@@ -889,47 +898,47 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
     <p class="secao-sub">As 8 áreas com mais recursos e as demais somadas. Cada contador corre no mesmo ritmo do orçamento total.</p>
     <div class="arrec-grade areas"><div class="arrec area" data-arrec data-meta="91735902.00" data-ano="2026" role="group" aria-label="Educação, Placas">
       <div class="arrec-cab"><span class="area-nome">Educação</span><span class="area-pct num">44,7% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>88.348.362,77</p>
+      <p class="arrec-valor num" data-valor><small>R$</small>88.348.377,47</p>
       <div class="arrec-trilho" aria-hidden="true"><i style="width:96.307%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 91,7 mi</b></span><span>cerca de <b class="num">R$ 2,91</b> por segundo, <b class="num">R$ 10 mil</b> por hora e <b class="num">R$ 251 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="33201470.00" data-ano="2026" role="group" aria-label="Saúde, Placas">
       <div class="arrec-cab"><span class="area-nome">Saúde</span><span class="area-pct num">16,2% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>31.975.436,57</p>
+      <p class="arrec-valor num" data-valor><small>R$</small>31.975.441,90</p>
       <div class="arrec-trilho" aria-hidden="true"><i style="width:96.307%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 33,2 mi</b></span><span>cerca de <b class="num">R$ 1,05</b> por segundo, <b class="num">R$ 3,8 mil</b> por hora e <b class="num">R$ 91 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="27144656.95" data-ano="2026" role="group" aria-label="Administração, Placas">
       <div class="arrec-cab"><span class="area-nome">Administração</span><span class="area-pct num">13,2% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>26.142.283,96</p>
+      <p class="arrec-valor num" data-valor><small>R$</small>26.142.288,31</p>
       <div class="arrec-trilho" aria-hidden="true"><i style="width:96.307%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 27,1 mi</b></span><span>cerca de <b class="num">R$ 0,86</b> por segundo, <b class="num">R$ 3,1 mil</b> por hora e <b class="num">R$ 74 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="11094231.01" data-ano="2026" role="group" aria-label="Assistência Social, Placas">
       <div class="arrec-cab"><span class="area-nome">Assistência Social</span><span class="area-pct num">5,4% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>10.684.553,42</p>
+      <p class="arrec-valor num" data-valor><small>R$</small>10.684.555,20</p>
       <div class="arrec-trilho" aria-hidden="true"><i style="width:96.307%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 11,1 mi</b></span><span>cerca de <b class="num">R$ 0,35</b> por segundo, <b class="num">R$ 1,3 mil</b> por hora e <b class="num">R$ 30 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="7702000.00" data-ano="2026" role="group" aria-label="Urbanismo, Placas">
       <div class="arrec-cab"><span class="area-nome">Urbanismo</span><span class="area-pct num">3,8% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>7.417.587,61</p>
+      <p class="arrec-valor num" data-valor><small>R$</small>7.417.588,84</p>
       <div class="arrec-trilho" aria-hidden="true"><i style="width:96.307%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 7,7 mi</b></span><span>cerca de <b class="num">R$ 0,24</b> por segundo, <b class="num">R$ 879,22</b> por hora e <b class="num">R$ 21 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="6840000.00" data-ano="2026" role="group" aria-label="Transporte, Placas">
       <div class="arrec-cab"><span class="area-nome">Transporte</span><span class="area-pct num">3,3% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>6.587.418,75</p>
+      <p class="arrec-valor num" data-valor><small>R$</small>6.587.419,85</p>
       <div class="arrec-trilho" aria-hidden="true"><i style="width:96.307%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 6,8 mi</b></span><span>cerca de <b class="num">R$ 0,22</b> por segundo, <b class="num">R$ 780,82</b> por hora e <b class="num">R$ 19 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="5581000.00" data-ano="2026" role="group" aria-label="Desporto e Lazer, Placas">
       <div class="arrec-cab"><span class="area-nome">Desporto e Lazer</span><span class="area-pct num">2,7% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>5.374.909,95</p>
+      <p class="arrec-valor num" data-valor><small>R$</small>5.374.910,85</p>
       <div class="arrec-trilho" aria-hidden="true"><i style="width:96.307%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 5,6 mi</b></span><span>cerca de <b class="num">R$ 0,18</b> por segundo, <b class="num">R$ 637,10</b> por hora e <b class="num">R$ 15 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="5039200.00" data-ano="2026" role="group" aria-label="Gestão Ambiental, Placas">
       <div class="arrec-cab"><span class="area-nome">Gestão Ambiental</span><span class="area-pct num">2,5% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>4.853.117,05</p>
+      <p class="arrec-valor num" data-valor><small>R$</small>4.853.117,85</p>
       <div class="arrec-trilho" aria-hidden="true"><i style="width:96.307%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 5,0 mi</b></span><span>cerca de <b class="num">R$ 0,16</b> por segundo, <b class="num">R$ 575,25</b> por hora e <b class="num">R$ 14 mil</b> por dia</span></p>
     </div><div class="arrec area" data-arrec data-meta="16875105.66" data-ano="2026" role="group" aria-label="Demais áreas, Placas">
       <div class="arrec-cab"><span class="area-nome">Demais áreas</span><span class="area-pct num">8,2% do orçamento</span></div>
-      <p class="arrec-valor num" data-valor><small>R$</small>16.251.957,24</p>
+      <p class="arrec-valor num" data-valor><small>R$</small>16.251.959,94</p>
       <div class="arrec-trilho" aria-hidden="true"><i style="width:96.307%"></i></div>
       <p class="arrec-pe"><span>Orçamento da área: <b class="num">R$ 16,9 mi</b></span><span>cerca de <b class="num">R$ 0,54</b> por segundo, <b class="num">R$ 1,9 mil</b> por hora e <b class="num">R$ 46 mil</b> por dia</span></p><details class="area-lista"><summary>Ver cada área (6)</summary><ul><li><span>Câmara Municipal (função Legislativa)</span><span class="num">R$ 4,0 mi</span><span class="num pct">2,0%</span></li><li><span>Agricultura</span><span class="num">R$ 3,6 mi</span><span class="num pct">1,8%</span></li><li><span>Saneamento</span><span class="num">R$ 3,4 mi</span><span class="num pct">1,7%</span></li><li><span>Reserva de Contingência</span><span class="num">R$ 2,1 mi</span><span class="num pct">1,0%</span></li><li><span>Cultura</span><span class="num">R$ 1,9 mi</span><span class="num pct">0,9%</span></li><li><span>Energia</span><span class="num">R$ 1,8 mi</span><span class="num pct">0,9%</span></li></ul></details>
     </div></div>
@@ -1017,6 +1026,7 @@ document.querySelectorAll('a.email').forEach(function(a){
   function seguir(){
     var id=decodeURIComponent(location.hash.slice(1));if(!id)return;
     var alvo=document.getElementById(id);if(!alvo)return;
+    if(alvo.tagName==='DETAILS')alvo.open=true;
     var p=alvo.closest('.painel-aba'),caminho=[];
     while(p){caminho.unshift(p);p=p.parentElement&&p.parentElement.closest('.painel-aba');}
     caminho.forEach(function(painel){
