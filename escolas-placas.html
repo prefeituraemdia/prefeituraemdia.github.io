@@ -487,6 +487,22 @@ details.exp-grupo>summary{cursor:pointer;margin:0 0 10px;font-size:13px;font-wei
 .abas.mini.sub .lista-abas button{font-size:14px;padding:8px 14px;border-color:rgba(165,180,252,.45);color:#E0E7FF}
 .abas.mini.sub .lista-abas button[aria-selected="true"]{color:#0B1020}
 @media (max-width:860px){.abas.mini.sub.js>.lista-abas::before{flex-basis:100%}}
+/* no computador, um brilho passa de um botão a outro, em volta contínua e suave, para mostrar que há mais assuntos para
+   clicar (pedido do Renato, 18/12/2026); para ao passar o mouse e some para quem pede menos movimento no sistema */
+@media (min-width:861px){
+  .abas.mini.sub .lista-abas button{position:relative;overflow:hidden;font-weight:700;color:#fff}
+  .abas.mini.sub .lista-abas button[aria-selected="false"]::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(100deg,transparent 30%,rgba(199,210,254,.45) 50%,transparent 70%);transform:translateX(-120%);
+    animation:brilho-sub 7s ease-in-out infinite}
+  .abas.mini.sub .lista-abas button:nth-of-type(2)::after{animation-delay:.5s}
+  .abas.mini.sub .lista-abas button:nth-of-type(3)::after{animation-delay:1s}
+  .abas.mini.sub .lista-abas button:nth-of-type(4)::after{animation-delay:1.5s}
+  .abas.mini.sub .lista-abas button:nth-of-type(5)::after{animation-delay:2s}
+  .abas.mini.sub .lista-abas button:nth-of-type(6)::after{animation-delay:2.5s}
+  .abas.mini.sub .lista-abas:hover button::after{animation-play-state:paused;opacity:0}
+}
+@keyframes brilho-sub{0%{transform:translateX(-120%)}14%{transform:translateX(120%)}100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.abas.mini.sub .lista-abas button::after{animation:none!important;display:none}}
 .painel-aba>.titulo-aba{display:none}
 .abas:not(.js) .painel-aba>.titulo-aba{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;margin:28px 0 8px;color:#fff}
 /* blocos herdados do painel */
