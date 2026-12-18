@@ -163,9 +163,9 @@ main.conteudo{max-width:none;margin:0;padding:0}
 .hero::before{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hero .dentro{position:relative;z-index:1}
 .selo-topo{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--acento-2);background:rgba(16,185,129,.08);
-  border:1px solid rgba(16,185,129,.35);border-radius:999px;padding:6px 14px 6px 12px;margin:0 0 22px}
-.coleta-velha{color:var(--texto-3);font-weight:400;white-space:nowrap}
-.selo-topo i{width:7px;height:7px;border-radius:50%;background:var(--ok-pt);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+  border:1px solid rgba(16,185,129,.35);border-radius:999px;padding:6px 14px 6px 12px;margin:0 0 22px;max-width:100%;box-sizing:border-box}
+.coleta-velha{color:var(--texto-3);font-weight:400}
+.selo-topo i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--ok-pt);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
 .hero h1{font-weight:800;font-size:clamp(40px,6.4vw,72px);line-height:1.06;letter-spacing:-.015em;word-spacing:.04em;margin:0 0 20px;text-wrap:balance;color:#fff}
 .hero h1 .destaque{color:var(--acento-2)}
 .hero .lead{font-size:clamp(17px,2vw,19px);color:var(--texto-2);margin:0 0 28px;max-width:56ch}
@@ -849,12 +849,12 @@ abbr.sigla{text-decoration:underline dotted;text-decoration-color:rgba(148,163,1
   · Servidores no INSS · <abbr class="sigla" title="Certificado de Regularidade Previdenciária" data-sigla="CRP" tabindex="0">CRP</abbr> válido até 08/03/2027</p>
   <section class="arrecadometro arrec-curto" aria-label="Arrecadômetro"><div class="arrec" data-arrec data-meta="111926383.01" data-ano="2026" role="group" aria-label="Arrecadômetro 2026 de Aveiro">
       <span class="arrec-rot"><i aria-hidden="true"></i>Arrecadômetro 2026</span>
-      <p class="arrec-valor num" data-valor><small>R$</small>107.757.663,11</p>
-      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.275%"></i></div>
+      <p class="arrec-valor num" data-valor><small>R$</small>107.780.924,48</p>
+      <div class="arrec-trilho" aria-hidden="true"><i style="width:96.296%"></i></div>
       <p class="arrec-linha" aria-label="Ritmo: cerca de R$ 3,55 por segundo, R$ 13 mil por hora e R$ 307 mil por dia"><span data-pct class="num">96,3% do ano</span>
         <span class="ritmo-curto" aria-hidden="true">R$ <b class="num">213</b>/min · <b class="num">12,8 mil</b>/h · <b class="num">307 mil</b>/dia</span></p>
       <p class="arrec-pe"><span>Orçamento do ano: <b class="num">R$ 111,9 mi</b></span></p>
-      <a class="fundeb-linha" href="aveiro.html#edu-fundeb"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span>Saldo do FUNDEB: <b class="num">R$ 11 mil</b> em 16/12/2026, no Banco do Brasil</span><span class="vai" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+      <a class="fundeb-linha" href="aveiro.html#edu-fundeb" data-saldo-bb="2026-12-16"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span>Saldo do FUNDEB: <b class="num">R$ 11 mil</b> em 16/12/2026, no Banco do Brasil</span><span class="vai" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
       <div class="arrec-acoes"><details class="arrec-det"><summary>Como é calculado<span class="sr-only"> o arrecadômetro de Aveiro</span></summary>
         <p class="arrec-fonte">Estimativa: o orçamento do ano (lei orçamentária mais os créditos adicionais aprovados por lei com recurso novo) distribuído por igual entre 1º de janeiro e 31 de dezembro, no horário de Brasília. Não é a arrecadação efetiva, que entra em ritmo diferente ao longo dos meses.</p>
         <p class="arrec-fonte">Ritmo: cerca de <b class="num">R$ 3,55</b> por segundo, <b class="num">R$ 13 mil</b> por hora e <b class="num">R$ 307 mil</b> por dia.</p>
