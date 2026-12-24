@@ -1,24 +1,24 @@
 ﻿convenio;tipo;data;descricao;valor;fonte;data_carga
-786437;empenho;2013-09-11;2013NE800150 Empenho Original Enviado;216063,20;Transferegov, arquivos abertos;2026-12-23
-786437;empenho;2013-09-11;2013NE800151 Empenho Original Enviado;87110,50;Transferegov, arquivos abertos;2026-12-23
-786437;liberacao da Uniao;2013-11-18;SIAFI 2013OB801315;96523,70;Transferegov, arquivos abertos;2026-12-23
-786437;contrato;2013-12-23;contrato 000188 A M LOPES PAPELARIA E SERVICOS EIRELI 03830645000140 vigencia 2013-12-23 a 2014-06-23;5332,20;Transferegov, arquivos abertos;2026-12-23
-786437;contrato;2013-12-23;contrato 000189 R F DIOGENES COMERCIO E SERVICOS LTDA 05455294000160 vigencia 2013-12-23 a 2014-06-23;3560,00;Transferegov, arquivos abertos;2026-12-23
-786437;contrato;2013-12-24;contrato 000190 A M LOPES PAPELARIA E SERVICOS EIRELI 03830645000140 vigencia 2013-12-24 a 2014-06-24;9430,00;Transferegov, arquivos abertos;2026-12-23
-786437;contrato;2013-12-24;contrato 000191 R F DIOGENES COMERCIO E SERVICOS LTDA 05455294000160 vigencia 2013-12-24 a 2014-06-24;9950,00;Transferegov, arquivos abertos;2026-12-23
-786437;contrato;2013-12-26;contrato 000193 A M LOPES PAPELARIA E SERVICOS EIRELI 03830645000140 vigencia 2013-12-26 a 2014-06-26;180200,00;Transferegov, arquivos abertos;2026-12-23
-786437;contrapartida;2013-12-31;deposito da Prefeitura;6500,00;Transferegov, arquivos abertos;2026-12-23
-786437;contrato;2014-01-13;contrato 000021 C. M. CONSTRUTORA E TERRAPLENAGEM LTDA 04252529000153 vigencia 2014-01-13 a 2014-07-13;67000,00;Transferegov, arquivos abertos;2026-12-23
-786437;pagamento a fornecedor;2014-03-06;A M LOPES PAPELARIA E SERVICOS EIRELI 03.830.645/0001-40 NOTA FISCAL;9430,00;Transferegov, arquivos abertos;2026-12-23
-786437;pagamento a fornecedor;2014-03-06;C. M. CONSTRUTORA E TERRAPLENAGEM LTDA 04.252.529/0001-53 NOTA FISCAL;67000,00;Transferegov, arquivos abertos;2026-12-23
-786437;pagamento a fornecedor;2014-03-06;R F DIOGENES COMERCIO E SERVICOS LTDA 05.455.294/0001-60 NOTA FISCAL;9950,00;Transferegov, arquivos abertos;2026-12-23
-786437;pagamento a fornecedor;2014-06-05;A M LOPES PAPELARIA E SERVICOS EIRELI 03.830.645/0001-40 NOTA FISCAL;10000,00;Transferegov, arquivos abertos;2026-12-23
-786437;liberacao da Uniao;2014-06-24;SIAFI 2014OB800932;87110,50;Transferegov, arquivos abertos;2026-12-23
-786437;liberacao da Uniao;2014-06-24;SIAFI 2014OB800931;119539,50;Transferegov, arquivos abertos;2026-12-23
-786437;contrapartida;2014-07-04;deposito da Prefeitura;6500,00;Transferegov, arquivos abertos;2026-12-23
-786437;pagamento a fornecedor;2014-07-04;A M LOPES PAPELARIA E SERVICOS EIRELI 03.830.645/0001-40 NOTA FISCAL;5000,00;Transferegov, arquivos abertos;2026-12-23
-786437;pagamento a fornecedor;2014-07-04;A M LOPES PAPELARIA E SERVICOS EIRELI 03.830.645/0001-40 NOTA FISCAL;40375,00;Transferegov, arquivos abertos;2026-12-23
-786437;pagamento a fornecedor;2014-07-29;A M LOPES PAPELARIA E SERVICOS EIRELI 03.830.645/0001-40 NOTA FISCAL;9499,05;Transferegov, arquivos abertos;2026-12-23
-786437;pagamento a fornecedor;2014-11-07;A M LOPES PAPELARIA E SERVICOS EIRELI 03.830.645/0001-40 NOTA FISCAL;107065,95;Transferegov, arquivos abertos;2026-12-23
-786437;contrapartida;2021-03-09;deposito da Prefeitura;27263,84;Transferegov, arquivos abertos;2026-12-23
-786437;contrapartida;2021-04-08;deposito da Prefeitura;11252,47;Transferegov, arquivos abertos;2026-12-23
+786437;empenho;2013-09-11;2013NE800150 Empenho Original Enviado;216063,20;Transferegov, arquivos abertos;2026-12-24
+786437;empenho;2013-09-11;2013NE800151 Empenho Original Enviado;87110,50;Transferegov, arquivos abertos;2026-12-24
+786437;liberacao da Uniao;2013-11-18;SIAFI 2013OB801315;96523,70;Transferegov, arquivos abertos;2026-12-24
+786437;contrato;2013-12-23;contrato 000188 A M LOPES PAPELARIA E SERVICOS EIRELI 03830645000140 vigencia 2013-12-23 a 2014-06-23;5332,20;Transferegov, arquivos abertos;2026-12-24
+786437;contrato;2013-12-23;contrato 000189 R F DIOGENES COMERCIO E SERVICOS LTDA 05455294000160 vigencia 2013-12-23 a 2014-06-23;3560,00;Transferegov, arquivos abertos;2026-12-24
+786437;contrato;2013-12-24;contrato 000190 A M LOPES PAPELARIA E SERVICOS EIRELI 03830645000140 vigencia 2013-12-24 a 2014-06-24;9430,00;Transferegov, arquivos abertos;2026-12-24
+786437;contrato;2013-12-24;contrato 000191 R F DIOGENES COMERCIO E SERVICOS LTDA 05455294000160 vigencia 2013-12-24 a 2014-06-24;9950,00;Transferegov, arquivos abertos;2026-12-24
+786437;contrato;2013-12-26;contrato 000193 A M LOPES PAPELARIA E SERVICOS EIRELI 03830645000140 vigencia 2013-12-26 a 2014-06-26;180200,00;Transferegov, arquivos abertos;2026-12-24
+786437;contrapartida;2013-12-31;deposito da Prefeitura;6500,00;Transferegov, arquivos abertos;2026-12-24
+786437;contrato;2014-01-13;contrato 000021 C. M. CONSTRUTORA E TERRAPLENAGEM LTDA 04252529000153 vigencia 2014-01-13 a 2014-07-13;67000,00;Transferegov, arquivos abertos;2026-12-24
+786437;pagamento a fornecedor;2014-03-06;A M LOPES PAPELARIA E SERVICOS EIRELI 03.830.645/0001-40 NOTA FISCAL;9430,00;Transferegov, arquivos abertos;2026-12-24
+786437;pagamento a fornecedor;2014-03-06;C. M. CONSTRUTORA E TERRAPLENAGEM LTDA 04.252.529/0001-53 NOTA FISCAL;67000,00;Transferegov, arquivos abertos;2026-12-24
+786437;pagamento a fornecedor;2014-03-06;R F DIOGENES COMERCIO E SERVICOS LTDA 05.455.294/0001-60 NOTA FISCAL;9950,00;Transferegov, arquivos abertos;2026-12-24
+786437;pagamento a fornecedor;2014-06-05;A M LOPES PAPELARIA E SERVICOS EIRELI 03.830.645/0001-40 NOTA FISCAL;10000,00;Transferegov, arquivos abertos;2026-12-24
+786437;liberacao da Uniao;2014-06-24;SIAFI 2014OB800932;87110,50;Transferegov, arquivos abertos;2026-12-24
+786437;liberacao da Uniao;2014-06-24;SIAFI 2014OB800931;119539,50;Transferegov, arquivos abertos;2026-12-24
+786437;contrapartida;2014-07-04;deposito da Prefeitura;6500,00;Transferegov, arquivos abertos;2026-12-24
+786437;pagamento a fornecedor;2014-07-04;A M LOPES PAPELARIA E SERVICOS EIRELI 03.830.645/0001-40 NOTA FISCAL;5000,00;Transferegov, arquivos abertos;2026-12-24
+786437;pagamento a fornecedor;2014-07-04;A M LOPES PAPELARIA E SERVICOS EIRELI 03.830.645/0001-40 NOTA FISCAL;40375,00;Transferegov, arquivos abertos;2026-12-24
+786437;pagamento a fornecedor;2014-07-29;A M LOPES PAPELARIA E SERVICOS EIRELI 03.830.645/0001-40 NOTA FISCAL;9499,05;Transferegov, arquivos abertos;2026-12-24
+786437;pagamento a fornecedor;2014-11-07;A M LOPES PAPELARIA E SERVICOS EIRELI 03.830.645/0001-40 NOTA FISCAL;107065,95;Transferegov, arquivos abertos;2026-12-24
+786437;contrapartida;2021-03-09;deposito da Prefeitura;27263,84;Transferegov, arquivos abertos;2026-12-24
+786437;contrapartida;2021-04-08;deposito da Prefeitura;11252,47;Transferegov, arquivos abertos;2026-12-24
