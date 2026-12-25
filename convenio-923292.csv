@@ -1,24 +1,24 @@
 ﻿convenio;tipo;data;descricao;valor;fonte;data_carga
-923292;empenho;2021-12-26;2021NE004270 Global Enviado;115300,31;Transferegov, arquivos abertos;2026-12-24
-923292;contrato;2022-06-21;contrato 027/2022/SEMINFRA AVANCO CONSTRUCOES E COMERCIO DE ELETRONICOS EIRELI 18145858000100 vigencia 2022-06-21 a 2027-06-07;6072003,37;Transferegov, arquivos abertos;2026-12-24
-923292;liberacao da Uniao;2023-05-29;SIAFI 2023OB800817;941307,88;Transferegov, arquivos abertos;2026-12-24
-923292;liberacao da Uniao;2023-05-29;SIAFI 2023OB800819;2835222,87;Transferegov, arquivos abertos;2026-12-24
-923292;contrapartida;2023-06-15;deposito da Prefeitura;291605,19;Transferegov, arquivos abertos;2026-12-24
-923292;pagamento a fornecedor;2023-06-30;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;264048,51;Transferegov, arquivos abertos;2026-12-24
-923292;pagamento a fornecedor;2023-06-30;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;3350816,17;Transferegov, arquivos abertos;2026-12-24
-923292;liberacao da Uniao;2023-12-28;SIAFI 2023OB804390;1851941,93;Transferegov, arquivos abertos;2026-12-24
-923292;contrapartida;2024-01-10;deposito da Prefeitura;81264,39;Transferegov, arquivos abertos;2026-12-24
-923292;liberacao da Uniao;2024-01-18;SIAFI 2024OB000001;0,01;Transferegov, arquivos abertos;2026-12-24
-923292;contrapartida;2024-03-13;deposito da Prefeitura;9937,25;Transferegov, arquivos abertos;2026-12-24
-923292;pagamento a fornecedor;2024-03-26;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;77363,70;Transferegov, arquivos abertos;2026-12-24
-923292;pagamento a fornecedor;2024-03-26;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;981757,28;Transferegov, arquivos abertos;2026-12-24
-923292;contrapartida;2024-04-29;deposito da Prefeitura;11001,26;Transferegov, arquivos abertos;2026-12-24
-923292;pagamento a fornecedor;2024-06-14;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;9460,26;Transferegov, arquivos abertos;2026-12-24
-923292;pagamento a fornecedor;2024-06-14;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;120052,16;Transferegov, arquivos abertos;2026-12-24
-923292;licitacao;2024-09-17;Concorrência 002/2022-Ampliação de Objeto processo 20220131107 CONCLUIDO;6268658,63;Transferegov, arquivos abertos;2026-12-24
-923292;pagamento a fornecedor;2024-10-24;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;10473,20;Transferegov, arquivos abertos;2026-12-24
-923292;pagamento a fornecedor;2024-10-24;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;132906,48;Transferegov, arquivos abertos;2026-12-24
-923292;contrapartida;2025-01-22;deposito da Prefeitura;131077,54;Transferegov, arquivos abertos;2026-12-24
-923292;pagamento a fornecedor;2025-03-19;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;124785,82;Transferegov, arquivos abertos;2026-12-24
-923292;pagamento a fornecedor;2025-03-19;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;600699,99;Transferegov, arquivos abertos;2026-12-24
-923292;pagamento a fornecedor;2026-12-22;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;106883,39;Transferegov, arquivos abertos;2026-12-24
+923292;empenho;2021-12-26;2021NE004270 Global Enviado;115300,31;Transferegov, arquivos abertos;2026-12-25
+923292;contrato;2022-06-21;contrato 027/2022/SEMINFRA AVANCO CONSTRUCOES E COMERCIO DE ELETRONICOS EIRELI 18145858000100 vigencia 2022-06-21 a 2027-06-07;6072003,37;Transferegov, arquivos abertos;2026-12-25
+923292;liberacao da Uniao;2023-05-29;SIAFI 2023OB800817;941307,88;Transferegov, arquivos abertos;2026-12-25
+923292;liberacao da Uniao;2023-05-29;SIAFI 2023OB800819;2835222,87;Transferegov, arquivos abertos;2026-12-25
+923292;contrapartida;2023-06-15;deposito da Prefeitura;291605,19;Transferegov, arquivos abertos;2026-12-25
+923292;pagamento a fornecedor;2023-06-30;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;264048,51;Transferegov, arquivos abertos;2026-12-25
+923292;pagamento a fornecedor;2023-06-30;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;3350816,17;Transferegov, arquivos abertos;2026-12-25
+923292;liberacao da Uniao;2023-12-28;SIAFI 2023OB804390;1851941,93;Transferegov, arquivos abertos;2026-12-25
+923292;contrapartida;2024-01-10;deposito da Prefeitura;81264,39;Transferegov, arquivos abertos;2026-12-25
+923292;liberacao da Uniao;2024-01-18;SIAFI 2024OB000001;0,01;Transferegov, arquivos abertos;2026-12-25
+923292;contrapartida;2024-03-13;deposito da Prefeitura;9937,25;Transferegov, arquivos abertos;2026-12-25
+923292;pagamento a fornecedor;2024-03-26;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;77363,70;Transferegov, arquivos abertos;2026-12-25
+923292;pagamento a fornecedor;2024-03-26;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;981757,28;Transferegov, arquivos abertos;2026-12-25
+923292;contrapartida;2024-04-29;deposito da Prefeitura;11001,26;Transferegov, arquivos abertos;2026-12-25
+923292;pagamento a fornecedor;2024-06-14;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;9460,26;Transferegov, arquivos abertos;2026-12-25
+923292;pagamento a fornecedor;2024-06-14;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;120052,16;Transferegov, arquivos abertos;2026-12-25
+923292;licitacao;2024-09-17;Concorrência 002/2022-Ampliação de Objeto processo 20220131107 CONCLUIDO;6268658,63;Transferegov, arquivos abertos;2026-12-25
+923292;pagamento a fornecedor;2024-10-24;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;10473,20;Transferegov, arquivos abertos;2026-12-25
+923292;pagamento a fornecedor;2024-10-24;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;132906,48;Transferegov, arquivos abertos;2026-12-25
+923292;contrapartida;2025-01-22;deposito da Prefeitura;131077,54;Transferegov, arquivos abertos;2026-12-25
+923292;pagamento a fornecedor;2025-03-19;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;124785,82;Transferegov, arquivos abertos;2026-12-25
+923292;pagamento a fornecedor;2025-03-19;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;600699,99;Transferegov, arquivos abertos;2026-12-25
+923292;pagamento a fornecedor;2026-12-22;AVANCO S/A 18.145.858/0001-00 NOTA FISCAL;106883,39;Transferegov, arquivos abertos;2026-12-25
